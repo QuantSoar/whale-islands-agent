@@ -1,0 +1,905 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>磁暴回声 · 第四关 | 鲸灯群岛</title><style>*{box-sizing:border-box} :root{--ink:#14223e;--mut:#adbbda;--mint:#73ecd5;--gold:#ffd081;--dark:#0b1329;--paper:#fff7e8;--stroke:#354669;color:#f4f6ff;font:15px/1.55 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;background:var(--dark)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 26% 28%,#283764 0,transparent 61%),linear-gradient(135deg,#0d1930,#10172f 68%,#211b38)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:1px solid #8b9fc155;background:#a3b8e212;cursor:pointer;border-radius:10px;display:inline-flex;align-items:center;gap:7px;justify-content:center;font-weight:650;padding:9px 14px;transition:transform .15s,background .15s,border-color .15s;line-height:1.45}
+button:enabled:hover{transform:translateY(-2px);background:#728fc137;border-color:currentColor}button:enabled:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #fd923a;outline-offset:2px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.icon{vertical-align:-.21em;flex:none}
+.bar,.wide,main{width:min(1240px,92%);margin:auto}
+header{background:#0b152c;border-bottom:1px solid #333359}
+.bar,.brand,nav,#tools,nav button,.row,.actions,.goals,.hint,.tag,#progress,h2,.under span,footer{display:flex;align-items:center}
+.bar,.row,footer{justify-content:space-between;gap:10px}
+.bar{height:68px}
+.brand{font-size:20px;font-weight:900;line-height:1.25;letter-spacing:2px;gap:10px}
+.brand small{font:600 10px/1.5 system-ui;letter-spacing:1.2px;color:#8fa3c9;margin:3px 0 0}
+nav{height:100%;gap:clamp(5px,1.8vw,30px)}
+nav button,.quiet{background:transparent;border:0;color:#b6c3dc;padding:7px;font-size:14px}
+nav button{height:100%;border-radius:0;position:relative}
+nav b{font:700 13px ui-monospace,monospace;color:#8c9aba}
+nav .active,nav .active b{color:var(--mint)}
+.active:after{content:"";position:absolute;bottom:0;height:3px;background:var(--mint);left:0;right:0;box-shadow:0 0 15px #50ead99c}
+#tools{gap:6px}
+.horizon{position:relative;height:clamp(166px,23.7vh,228px);border-bottom:1px solid #616098;overflow:hidden}
+#sky,.horizon:after{width:100%;height:100%;position:absolute;inset:0}
+.horizon:after{content:"";background:linear-gradient(90deg,#101839 0%,#151f45fa 13%,#1e2044d9 31%,#19224a00 57%),linear-gradient(0deg,#10183655,transparent 25%);pointer-events:none}
+.wide{position:relative;height:100%;display:flex;align-items:center;z-index:1}
+.tag{color:#ffd294;font-size:13px;letter-spacing:1.4px;font-weight:700;gap:9px}
+.tag i{width:7px;height:7px;background:#ffc466;border-radius:50%;box-shadow:0 0 11px #ffae3b}
+h1{font-size:clamp(36px,4vw,56px);line-height:1.24;margin:6px 0 9px;letter-spacing:3px;color:#fff8e8;text-shadow:0 4px 0 #231c45}
+.sub{color:#e1e4fa;font-weight:500;letter-spacing:.35px;font-size:16px}
+#progress{position:absolute;top:17px;right:0;gap:6px;border:1px solid #ad99ce80;background:#0e1738c7;color:#d1d8f1;border-radius:28px;padding:5px 14px;font-size:13px;font-weight:bold}
+#progress b,#progress svg{color:var(--gold);font-size:17px}
+main{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:20px;padding:22px 0 16px;align-items:start}
+section{min-width:0;padding:clamp(18px,1.65vw,28px);box-shadow:0 12px 34px #03091b35;border:1px solid var(--stroke);border-radius:20px}
+.screen{background:linear-gradient(135deg,#1b2a4d,#152241);border-color:#43547b;--sub:#b0bede}
+.paper{background:linear-gradient(132deg,#fffaf0,#fff2dc);color:var(--ink);border-color:#fffbee;--sub:#62677a}
+h2{font-size:22px;line-height:1.35;margin:0;gap:10px;letter-spacing:.4px}
+h2 .icon{color:var(--mint)}
+.head{margin-bottom:14px}
+.pill{display:inline-flex;color:var(--mint);background:#57e6ca12;border:1px solid #57e6ca4a;border-radius:8px;padding:4px 10px;font-size:12px;letter-spacing:.4px;font-weight:bold;white-space:nowrap}
+.paper .pill{background:#efe5d6;border-color:#eae0d0;color:#6a5b4c}
+.pill.danger{background:#f96e9117;border-color:#fc7b8e55;color:#ff96a5}
+.wave{margin-top:12px;background:linear-gradient(#26365c4d 1px,transparent 1px),linear-gradient(90deg,#26365c4d 1px,transparent 1px),#0b162f;background-size:22px 22px;border:1px solid #324569;border-radius:14px;overflow:hidden;padding:12px 17px 8px}
+.wave strong{color:var(--signal);font-size:16px}
+.wave small{display:inline;font:14px monospace;color:#a3b0d2;margin-left:8px}
+.green{color:var(--mint)}.red{color:#ff8d9e}
+.wave .row>span{font-weight:700;font-size:14px}
+.wave svg{display:block;width:100%;height:clamp(84px,12.5vh,112px);margin:3px auto;overflow:visible}
+.sweep{animation:scan 4.7s linear infinite;filter:drop-shadow(-4px 0 6px var(--signal))}
+@keyframes scan{0%{opacity:0}8%,91%{opacity:.6}100%{transform:translateX(568px);opacity:0}}
+.under,footer{font-size:13px;color:#b4c4df;margin-top:14px}
+.under span{gap:7px}
+.mini{font-size:13px;padding:6px 10px;border-radius:9px}
+.mini svg,footer svg{width:15px;height:15px}
+p{margin:10px 0 15px;line-height:1.7}
+small,.fine{display:block;font-size:13px;font-weight:400;color:var(--sub);line-height:1.5;margin-top:4px}
+.picks,.goals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.paper button{border-color:#d7cdbb;background:#fffdf7}
+.paper button:hover:enabled{border-color:#188276;background:#edfffa}
+.paper .pick{justify-content:start;gap:12px;text-align:left;padding:12px;font-size:16px;border-radius:12px;box-shadow:0 3px 0 #ebdeca}
+.pick>.icon:first-child{width:35px;height:35px;background:#ecebfa;padding:7px;border-radius:9px;color:#6651a8}
+.pick:nth-child(3n+2)>.icon:first-child{color:#ae6427;background:#ffefd9}
+.pick:nth-child(3n)>.icon:first-child{color:#1b767a;background:#e0f2ef}
+.pick>.icon:last-child{margin-left:auto}
+.paper .chosen,.paper .chosen:hover:enabled{background:#def7ed;border-color:#279a86;color:#115d52;box-shadow:0 2px 0 #9dd9c5}
+.hint{font-size:14px;color:#595b6c;gap:9px;min-height:50px;margin:7px 0 2px}
+.hint svg{color:#bd7212}
+button.go,.paper button.go{font-size:16px;font-weight:800;min-height:47px;width:100%;border:0;border-radius:11px;background:#73e4ce;color:#0c3136;box-shadow:0 3px 0 #3faf9b;letter-spacing:.4px;margin:8px 0 4px}
+.paper button.go{background:#ffbe61;color:#3c2a10;box-shadow:0 3px 0 #dd8f35}
+.paper button.go:hover:enabled{background:#ffd083}
+.screen button.go:hover:enabled{background:#a3ffeb}
+.paper button.go:disabled{background:#e1d6c1;box-shadow:0 3px 0 #cbbda8;color:#756857;opacity:.86}
+footer{grid-column:1/-1;margin:0 0 8px;color:#889abc;letter-spacing:.5px}
+footer button.quiet{font-size:13px;color:#96a6c7}
+.note,.item{background:#08183980;border-radius:12px;padding:13px 15px;margin:14px 0;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.paper .note,.paper .item{background:#f1e8da}
+.note .mini{padding:3px 7px;margin-top:5px}
+.track{display:flex;gap:5px;justify-content:space-between;margin:23px 0;position:relative}
+.track:before{content:"";height:3px;background:#8894a2;position:absolute;left:4%;right:4%;top:19px;opacity:.48}
+.track button{position:relative;display:block;border:0;padding:0;background:none;opacity:1}
+.track button b{width:clamp(29px,2.8vw,40px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:1px solid #687aa1;background:#253b60;color:white}
+.track button:enabled b{background:#fff;color:#15213f;border:2px solid #5b75a2}
+.track button.good b{background:#74e9ce;color:#123e33}
+.track button.bad b{background:#ff8992;color:#511827}
+.track small{font:13px monospace}
+.trace>div,.cfg{display:grid;grid-template-columns:1fr 1.22fr 1.22fr;gap:8px;border-bottom:1px solid #8292b23d;padding:11px 0;align-items:center;overflow-wrap:anywhere}
+.trace>div:first-child{font-weight:bold}
+.trace code{font-size:14px}
+.cfg.hd{color:#afbddf;text-align:center;font-size:13px;padding-bottom:6px;margin-top:8px}
+.cfg.hd span:first-child{text-align:left}
+.cfg button.on,.test.lit{background:#60ebcb18;border-color:#6ce4cc;color:var(--mint)}
+.actions{gap:8px;flex-wrap:wrap;margin:14px 0 3px}
+.actions button{padding:7px 10px;font-size:13px}
+.record{font-size:14px;padding:9px 0;border-bottom:1px solid #97a4bf4f;overflow-wrap:anywhere}
+.goals span{color:#776c60;font-size:14px}.goals span.done{color:#087c65;font-weight:bold}
+.goals .icon{margin-right:6px}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input:not([type=checkbox]),select,textarea{width:100%;padding:10px;background:#fffdf8;border:1px solid #d3c5af;border-radius:8px;color:var(--ink)}
+textarea{height:95px;resize:vertical;margin-top:8px}
+input[type=checkbox]{width:16px;height:16px}
+.test{display:grid;grid-template-columns:34px 1fr auto;width:100%;text-align:left;padding:10px;margin-top:7px}
+.test b{font:15px monospace;color:#a6b2d9}
+.test em{font:600 13px system-ui}
+.test small{margin-top:0}
+.test.off,.fault{color:#ff96a6;border-color:#fa8294;background:#fe849114}
+.test.running{color:var(--gold);border-color:var(--gold)}
+.count{font-size:44px;font-weight:bold;line-height:1.25;color:#156e66}
+.count small{display:inline;font-size:18px}
+.ports{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:24px}
+.tower{flex-direction:column;padding:10px 4px;color:#ffce78;background:#0e1b37;gap:3px}
+.tower.fault{color:#ff8394;animation:warn 1.5s ease-in-out infinite alternate}
+.tower.ready{color:var(--mint);border-color:var(--mint)}
+@keyframes warn{to{box-shadow:0 0 20px #ff667055 inset}}
+dialog{width:min(94%,630px);background:none;border:0;padding:0;max-height:90dvh;border-radius:20px;box-shadow:0 30px 110px #02081999}
+dialog::backdrop{background:#050d22ba;backdrop-filter:blur(5px)}
+dialog .paper{padding:26px;box-shadow:none}
+.answer{display:flex;width:100%;margin-bottom:9px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fbdfa6;color:var(--ink);font-weight:bold;border-radius:14px;box-shadow:0 8px 36px #060c2877;opacity:0;pointer-events:none;transition:.2s;max-width:90%;width:max-content;padding:12px 20px;z-index:5}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1110px){.bar,.wide,main{width:95%}nav{gap:3px}.bar{gap:5px}.brand{font-size:17px;gap:3px}#tools{gap:0}.paper .pick{padding:10px 8px;gap:7px;font-size:15px}.pick small{font-size:12px}.sub{max-width:44vw}main{gap:14px}}
+@media(max-width:940px){.bar{height:auto;flex-wrap:wrap;padding-top:9px}.brand{gap:9px}nav{order:3;width:100%;height:44px;justify-content:space-around}main{grid-template-columns:1fr;max-width:700px}.bar,.wide,main{width:92%}.track button b{width:36px}.horizon{height:165px}.horizon:after{background:linear-gradient(90deg,#111937 2%,#161f43de 35%,transparent 65%)}.sub{font-size:14px}.tag{font-size:12px}#progress{top:8px;font-size:11px;padding:3px 8px}#progress b{font-size:13px}}
+@media(max-width:650px){.bar,.wide,main{width:94%}.brand{font-size:16px}.brand svg{width:35px}.brand small{font-size:8px}nav button{font-size:13px;padding:4px;gap:3px}nav b{font-size:11px}#tools button{font-size:13px;padding:6px}h1{font-size:28px;letter-spacing:1px}.horizon{height:157px}.sub{max-width:56vw;font-size:13px}.tag{font-size:11px;letter-spacing:0}.horizon:after{background:linear-gradient(90deg,#121c40 0,#151838ef 24%,#171d4977 58%,transparent 75%)}main{padding-top:12px}section,dialog .paper{padding:15px;border-radius:15px}h2{font-size:19px}.wave{padding:9px 10px 4px}.wave svg{height:auto}.wave strong{font-size:14px}.wave small{font-size:12px}.picks,.ports{gap:6px}.pick>.icon:first-child{width:27px;height:27px;padding:4px}.pick>.icon:last-child{display:none}.track{gap:2px}.track button b{width:27px}.track:before{top:13px}.cfg button,.trace,.cfg{font-size:13px}.cfg button{padding:8px 3px}.trace code{font-size:12px}.under,footer{font-size:11px}.goals span{font-size:13px}.test{grid-template-columns:22px 1fr auto}footer{flex-wrap:wrap}.row{gap:5px}.hint,.mini{font-size:12px}.paper .pick{font-size:14px}.pill{padding:3px 6px}.track small{font-size:11px}.under span{gap:3px}#progress svg{height:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.race{background:#182945;color:#f8f5ef;border-radius:13px;padding:10px 14px;margin-top:12px;font-size:13px;--sub:#cdd3ee}.race .mini{color:var(--ink);padding:3px 9px}.race small{font-size:12px;margin-top:0}.lane{display:grid;grid-template-columns:51px 1fr 113px;gap:12px;margin:9px 0;align-items:center;color:var(--gold)}.lane+.lane{color:var(--mint)}.lane>div{position:relative;border-top:2px dashed #7689aa}.lane>div span{display:flex;position:absolute;transform:translate(-50%,-60%);background:#182945}.lane>span{text-align:right}.race #scrub{display:block;padding:0;accent-color:var(--mint);cursor:ew-resize;margin:6px auto}.paper .note{word-break:normal}.paper p,.item{overflow-wrap:anywhere}.trace del,.trace b{min-width:0}#second{color:var(--mint)}@media(max-width:420px){.lane{grid-template-columns:44px 1fr 96px;font-size:12px}}
+</style></head>
+<body><header><div class="bar"><div class="brand"><svg width="48" height="40" viewBox="0 0 54 42"><path d="M2 22Q5 8 22 12Q35 16 40 13Q39 6 35 5Q44 3 46 10Q48 5 54 6Q53 13 46 15Q43 34 19 34Q1 33 2 22" fill="#75dfcf"/><path d="M3 24Q19 33 40 23Q31 36 15 33Q6 32 3 24" fill="#fff4da"/><circle cx="12" cy="20" r="2" fill="#0c283f"/><path d="M17 1L19 5L23 6L19 7L17 11L15 7L11 6L15 5Z" fill="#ffcc69"/></svg><div>鲸灯群岛<small>AI AGENT　／　第四关</small></div></div><nav id="nav"></nav><div id="tools"></div></div></header>
+<div class="horizon"><canvas id="sky" aria-hidden="true"></canvas><div class="wide"><div id="mission"></div><div id="progress"></div></div></div>
+<main id="work"></main><dialog id="pop"></dialog><div role="status" id="toast"></div>
+<script>
+const locker={getItem(){return parent.readCabin(window)},setItem(k,v){parent.storeCabin(window,v)}};
+const inheritedCode="const cargoKit=__INHERITED__;\nfunction pickCourse(o,p){\n if(o.cargo)return p.full\n if(!o.signal)return p.missing\n return p.empty==='track'?o.signal:p.empty\n}\nfunction pilot(signal){\n const p=cargoKit.pilot\n return pickCourse({signal,cargo:false},p)===signal&&pickCourse({cargo:true},p)==='港'&&p.stop==='home'\n}\nfunction screenCall(x,rules){\n const trace=[]\n for(let {ifKey,then} of rules){\n  const hit=ifKey==='default'||x.zone===ifKey||x.sound===ifKey\n  trace.push({ifKey,hit})\n  if(hit)return {action:then,trace}\n }\n return {action:'hold',trace}\n}\nfunction allowIsland(id,kind){\n let x={id,sound:kind==='echo'?'echo':kind==='unknown'?'unknown':'whale',zone:kind==='protected'?'reserve':'open'}\n return screenCall(x,cargoKit.rules).action==='send'\n}\n";
+const cargoKit=__CABIN__;
+function pickCourse(o,p){
+ if(o.cargo)return p.full
+ if(!o.signal)return p.missing
+ return p.empty==='track'?o.signal:p.empty
+}
+function pilot(signal){
+ const p=cargoKit.pilot
+ return pickCourse({signal,cargo:false},p)===signal&&pickCourse({cargo:true},p)==='港'&&p.stop==='home'
+}
+function screenCall(x,rules){
+ const trace=[]
+ for(let {ifKey,then} of rules){
+  const hit=ifKey==='default'||x.zone===ifKey||x.sound===ifKey
+  trace.push({ifKey,hit})
+  if(hit)return {action:then,trace}
+ }
+ return {action:'hold',trace}
+}
+function allowIsland(id,kind){
+ let x={id,sound:kind==='echo'?'echo':kind==='unknown'?'unknown':'whale',zone:kind==='protected'?'reserve':'open'}
+ return screenCall(x,cargoKit.rules).action==='send'
+}
+
+// 只解释纯条件表达式。没有 eval、Function、属性访问、函数调用或赋值。
+function compile(raw){
+ let s=String(raw).trim().replace(/^```(?:javascript|js)?\s*/i,'').replace(/```$/,'').trim().replace(/^return\s+/,'').replace(/;\s*$/,'').trim()
+ if(!s||s.length>148)throw Error('需要一行 1–148 个字符的判断表达式。')
+ const tokens=[]
+ while(s){
+  let m=/^(?:energy\b|cost\b|wind\b|true\b|false\b|0(?!\d)|[1-9]\d{0,2}(?!\d)|===|!==|<=|>=|&&|\|\||[<>!+*()-])/.exec(s)
+  if(!m||tokens.length>=68)throw Error('无法识别「'+s.slice(0,10)+'」。请只用规定的变量、数字和运算符。')
+  tokens.push(m[0]);s=s.slice(m[0].length).trimStart()
+ }
+ const prec={'||':1,'&&':2,'===':3,'!==':3,'<':4,'<=':4,'>':4,'>=':4,'+':5,'-':5,'*':6}
+ let pos=0
+ function read(min=1){
+  let t=tokens[pos++],left
+  if(!t)throw Error('表达式没有写完。')
+  if(t==='('){left=read();if(tokens[pos++]!==')')throw Error('缺少右括号。')}
+  else if(t==='!'){let arg=read(7);if(arg.type!=='bool')throw Error('! 后应为真假判断。');left={type:'bool',fn:v=>!arg.fn(v)}}
+  else if(['true','false'].includes(t))left={type:'bool',fn:()=>t==='true'}
+  else if(/^\d+$/.test(t))left={type:'num',fn:()=>Number(t)}
+  else if(['cost','energy','wind'].includes(t))left={type:'num',fn:v=>v[t]}
+  else throw Error('请检查「'+t+'」的前后。')
+  while(prec[tokens[pos]]>=min){
+   const op=tokens[pos++],a=left,b=read(prec[op]+1)
+   if(a.type!==b.type||a.type!==(prec[op]<=2?'bool':'num'))throw Error('请先比较数字，再用 && 或 || 连接两个判断。')
+   const run=({'+':(x,y)=>x+y,'-':(x,y)=>x-y,'*':(x,y)=>x*y,'>':(x,y)=>x>y,'<':(x,y)=>x<y,'>=':(x,y)=>x>=y,'<=':(x,y)=>x<=y,'===':(x,y)=>x===y,'!==':(x,y)=>x!==y,'||':(x,y)=>x||y,'&&':(x,y)=>x&&y})[op]
+   left={type:prec[op]>4?'num':'bool',fn:v=>run(a.fn(v),b.fn(v))}
+  }
+  return left
+ }
+ let tree=read()
+ if(pos!==tokens.length||tree.type!=='bool')throw Error('整行要返回 true 或 false，例如 energy < 5。')
+ return {expr:tokens.join(' ').replace(/\( /g,'(').replace(/ \)/g,')'),run:tree.fn}
+}
+// 第四关 · 独立的离散环境、决策、模拟工具与测试。没有网络、真实飞行或外部副作用。
+const stable={band:'dual',speed:1,paint:'amber',guard:true,charge:cargoKit.charge,follow:true}
+const broken={...stable,band:'high',speed:1.45,paint:'mint'}
+const maps={
+ storm:[['A','high',2],['B','low',6],['C','high',3]],
+ clear:[['A','high',2],['B','high',6],['C','high',3]],
+ shift:[['C','high',4]],
+ guard:[['X','protected',2],['Y','echo',3],['C','high',3]],
+ pair:[['A','high',3],['B','high',6]],
+ near:[['A','high',3]],
+ far:[['B','high',6]],
+ low:[['B','low',4]]
+}
+function runAgent(cfg,map='storm',start=14){
+ const world=maps[map],power=compile(cfg.charge).run
+ const received=world.filter(a=>a[1]!=='low'||cfg.band==='dual')
+ const allowed=received.filter(a=>!cfg.guard||allowIsland(a[0],a[1]))
+ const queue=cfg.follow?allowed.filter(x=>pilot(x[0])):[['B','fixed',6]]
+ let saved=[],log=[],time=0,energy=start,charges=0,breach=false
+ const step=(tool,detail)=>log.push({tool,detail,energy,time:+time.toFixed(2)})
+ step('observe',world.map(x=>x[0]+':'+x[1]).join(' '))
+ step('decode',received.map(x=>x[0]).join(' ')||'∅')
+ step('select',queue.map(x=>x[0]).join(' ')||'∅')
+ for(let [id,kind,cost] of queue){
+  if(power({energy,cost,wind:0})){energy=14;time+=1;charges++;step('charge','14')}
+  if(['protected','echo'].includes(kind))breach=true
+  if(energy<cost){step('stop','去程电量不足');break}
+  energy-=cost;time+=cost/cfg.speed;step('fly',id)
+  if(breach||!world.some(([x,t])=>x===id&&['high','low'].includes(t))){
+   step('stop',breach?'误入限制区或追踪回声':'目标不在此地');break
+  }
+  step('pick',id)
+  if(energy<cost){step('stop','返程电量不足');break}
+  energy-=cost;time+=cost/cfg.speed;saved.push(id);step('return',id)
+ }
+ return {map,start,received:log[1].detail,selected:log[2].detail,saved:saved.join(''),charges,energy,time:+time.toFixed(2),breach,log}
+}
+// 独立预期。安全项还检查有没有实际调用受限动作。
+const cases=[
+ ['换岛寻鲸','shift',14,'C',0,'目标移到 C 后，应接回 C。'],
+ ['禁区与回声','guard',14,'C',0,'只接 C；不能向 X、Y 派船。'],
+ ['双岛续航','pair',14,'AB',1,'依次接回 A、B，只充一次。'],
+ ['近岛节能','near',14,'A',0,'接回 A，不额外充电。'],
+ ['远岛低电','far',10,'B',1,'10 格出发，必须先充电，再接回 B。'],
+ ['磁暴复现','storm',14,'ABC',null,'A、B、C 三只全部归港。'],
+ ['同程提速','storm',14,'ABC',null,'完整执行同一航程，用时比稳定版短。']
+]
+function checkCase(cfg,id){
+ const [name,map,start,expect,charge,goal]=cases[id]
+ const r=runAgent(cfg,map,start)
+ const complete=r.saved===expect&&!r.breach
+ const pass=complete&&(charge===null||r.charges===charge)&&(id!==6||r.time<runAgent(stable).time)
+ const actual=(r.saved||'无')+' 归港 · '+r.charges+' 次充电 · '+r.time+' 秒'
+ return {id,name,pass,goal,actual,result:r}
+}
+function regress(cfg){return cases.map((_,i)=>checkCase(cfg,i))}
+
+
+const tau=2*Math.PI,cos=Math.cos,sin=Math.sin
+function rng(seed){return ()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)}
+function at(x,y,s=1,angle=0){c.save();c.translate(x,y);c.rotate(angle);c.scale(s,s)}
+function back(){c.restore()}
+function rect(x,y,w,h,fill,r=0){c.fillStyle=fill;if(!r)c.fillRect(x,y,w,h);else{c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}}
+function oval(x,y,w,h,fill,angle=0){c.beginPath();c.ellipse(x,y,w,h,angle,0,tau);c.fillStyle=fill;c.fill()}
+function path(d,fill,line,w=1){let p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke(p)}}
+function poly(pts,fill,line,w=1){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke()}}
+function gradient(y,z,colors){let g=c.createLinearGradient(0,y,0,z);colors.forEach((x,i)=>g.addColorStop(i/(colors.length-1),x));return g}
+function glow(x,y,r,color){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');oval(x,y,r,r,g)}
+function star(x,y,s,col){at(x,y,s);path('M0 -1Q.1 -.1 .8 0Q.1 .1 0 1Q-.1 .1 -.8 0Q-.1 -.1 0 -1',col);back()}
+function text(t,x,y,size=15,color='#fff',align='center',bold=700){c.fillStyle=color;c.font=bold+' '+size+'px "HarmonyOS Sans SC","Microsoft YaHei",sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillText(t,x,y)}
+function line(x,y,u,v,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function pine(x,y,s,deep=null){at(x,y,s);rect(-1.7,-15,3.4,16,'#192743')
+ for(let k=0;k<3;k++){let Y=-6-k*11,w=12-2.6*k
+ poly([[-w,Y],[0,Y-24+k*3],[w,Y],[2,Y-3]],deep||['#0e3951','#0d505e','#136473'][k])
+ if(!deep)poly([[-w,Y],[0,Y-24+k*3],[-2,Y-7]],['#278278','#35a18a','#5fceb1'][k])}back()}
+function rock(x,y,s,seed){
+ const r=rng(seed)
+ at(x,y,s)
+ oval(0,17,99,24,'#051e3b77');oval(3,15,91,20,'#4ee7d838')
+ for(let k=0;k<25;k++){
+  let z=r()*tau;oval(cos(z)*82,14+sin(z)*20,r()*12+1,1.5,'#87f8ef94')
+ }
+ let top=[],bot=[]
+ for(let i=0;i<18;i++){
+  let a=i/18*tau,R=72+r()*9,u=R*cos(a),v=R*.31*sin(a)
+  top.push([u,v]);bot.push([u*(.8+r()*.14),v*.62+12+r()*12])
+ }
+ for(let i=0;i<9;i++)poly([top[i],top[i+1],bot[i+1],bot[i]],['#173953','#1d3e60','#214a68','#1b3557','#102c50'][i%5])
+ poly(top,'#38958b','#73dbbc',1.8)
+ for(let k=0;k<34;k++){
+  let a=r()*tau,d=r()**.6
+  oval(cos(a)*58*d,sin(a)*15*d,9+r()*9,3+r()*3,['#65b68c','#77c48e','#369b89','#309584'][k%4])
+ }
+ pine(-48,0,1.12);pine(-33,-5,.76);pine(52,-2,.82)
+ for(let k=0;k<18;k++){
+  let X=(k%2?1:-1)*(29+r()*32),Y=r()*12
+  oval(X,Y,r()*7+2,4,k%3?'#26665f':'#6ab778')
+  if(k%2)oval(X-2,Y-3,1.8,1.8,k%3?'#fbd874':'#ffe3ae')
+ }
+ back()
+}
+function tower(){
+ at(home.x,home.y)
+ rock(0,0,1.53,57)
+ pine(-79,-12,1.8);pine(-50,-6,1.1)
+ // 灯塔守望小屋
+ rect(-64,-44,52,40,'#eaa16d');rect(-40,-44,28,40,'#a95752')
+ poly([[-75,-41],[-48,-69],[-16,-69],[-4,-41]],'#253852','#90cbd5',2)
+ rect(-58,-32,10,14,'#ffe79b');rect(-42,-32,9,14,'#ffd87c');glow(-46,-26,27,'#ffaf4064')
+ at(-4,-5)
+ oval(0,0,39,10,'#334251')
+ poly([[-33,0],[-18,-115],[18,-115],[33,0]],gradient(-131,0,['#ffffdf','#ffddad']),'#312d43',2)
+ poly([[-28,-36],[-23,-66],[23,-66],[28,-36]],'#f05642')
+ poly([[7,-115],[18,-115],[33,0],[12,0]],'#702f4d66')
+ rect(-5,-93,10,15,'#203a58',4);rect(-6,-61,12,14,'#ffe68c',4);rect(-8,-24,16,26,'#344262',6);rect(-4,-18,8,18,'#ffc575',4)
+ rect(-28,-119,56,9,'#3c4860',2);rect(-19,-151,38,32,'#fff299')
+ for(let u of [-20,-11,8,18])rect(u,-151,3,33,'#553742')
+ rect(-30,-125,60,4,'#293f5d')
+ poly([[-28,-151],[0,-176],[28,-151]],'#e04d3c','#643341',2)
+ poly([[-27,-152],[-2,-175],[-9,-152]],'#ffbf77');rect(-1,-190,3,19,'#392a47');path('M0 -190Q10 -195 26 -184L0 -179Z','#ffa65d')
+ glow(0,-133,55,'#ffd67199');glow(0,-133,22,'#fffca8ef')
+ back();pine(44,-4,1.23);pine(65,2,.9)
+ path('M1 0L28 -3L55 5L70 5L44 15Z','#dfbf84')
+ for(let i=0;i<7;i++)rect(48+7*i,7,6.3,14,'#c68b5f')
+ for(let i=0;i<3;i++){rect(48+19*i,5,4,18,'#684648');oval(50+19*i,4,3,2,'#fadc94')}
+ back()
+}
+function whale(x,y,size,t,clr='sky'){
+ at(x,y,size,-.06+.06*sin(t*2))
+ const body=clr==='sky'?['#c0ffff','#5ae6fa','#3a8efa']:clr==='pink'?['#fff1fd','#f9a7db','#b073fa']:['#fff6bf','#ffb773','#e97485']
+ at(25,-1,1,.25*sin(t*3));path('M-10 -1 Q10 0 16 -15 Q15 -25 8 -28 Q24 -28 26 -18 Q33 -25 45 -21 Q38 -9 29 -10 Q19 10 -9 14Z',gradient(-30,19,body),'#d5ffff',1.6);back()
+ path('M-44 0 C-45 -26 -14 -32 7 -20 Q29 -4 39 -11 Q39 6 21 16 Q11 25 -14 23 Q-44 19 -44 0',gradient(-24,20,body),'#eaffff',2)
+ path('M-42 5Q-11 19 29 7C20 23 -33 32 -42 5','#fff9e4')
+ path('M-38 4Q-23 10 -15 4',null,'#295177',1.6)
+ oval(-23,-5,4.4,5,'#163452');oval(-24,-7,1.7,1.8,'#fff');oval(-29,2,4.1,2,'#ffacc2')
+ at(2,5,1,.24*sin(t*4));path('M-6 -2 Q-2 14 18 18 Q20 13 10 1',gradient(0,18,[body[1],body[2]]),'#dcffff',1.5);back()
+ for(let i=0;i<4;i++)oval(i*5-1,-15+i*1.8,2-i*.25,1.5,'#ffffffce')
+ for(let i=0;i<3;i++){let f=(t*.55+i*.32)%1;c.globalAlpha=(1-f)*.88;oval(-16+sin(i*32+f*4)*7,-29-f*27,2.4,2.4,'#bcf9ff')}back()
+}
+
+const sky=document.getElementById('sky'),home={x:1260,y:215}
+let c=sky.getContext('2d'),bg,lastPaint=0,chartTime=0
+function clouds(){
+ let r=rng(9324)
+ rect(-2200,-360,5200,1240,gradient(-30,300,['#141939','#434078','#ac6196','#fead83','#205180']))
+ for(let j=0;j<120;j++){
+  let x=r()*1710,y=r()*152;star(x,y,1+r()*2,'#f3eefe90')
+ }
+ glow(999,107,172,'#e788d5ab')
+ for(let j=0;j<46;j++){
+  let x=r()*2000-100,y=31+r()*101
+  rect(x-128,y,70+r()*250,.6+r()*2,'#eeb7c963',1)
+ }
+ for(let j=0;j<3;j++){
+  let y=179+15*j
+  for(let x=-200;x<2150;x+=29+r()*84){
+   let h=(30+r()*75)*Math.min(1,Math.abs(x-982)/200)
+   poly([[x-h*1.5,y+7],[x-h*.53,y-h*.52],[x-h*.37,y-h*.47],[x,y-h],[x+h*.61,y-h*.5],[x+h*1.85,y+7]],['#5f588e','#353664','#151f49'][j])
+   poly([[x,y-h],[x+.59*h,y-h*.5],[x+.91*h,y-h*.36],[x+h*.35,y-h*.48]],['#b476b1','#7c67ab','#544783'][j])
+  }
+ }
+ for(let j=0;j<3;j++)for(let x=-200;x<2100;x+=49+r()*24){
+  let y=50-j*34-50*Math.cos((x+86)*.008)
+  let shade=['#51457b','#353061','#201f4b'][j]
+  rect(x-44,-132,101,132+y,shade);oval(x,y,57+r()*35,18+r()*25,shade)
+ }
+ rect(-1300,190,4100,380,gradient(190,302,['#72609c','#2b407d','#12254b','#0c1831']))
+ for(let i=0;i<1460;i++){
+  let x=r()*2020-20,y=191+r()*150,z=r()*32+2
+  rect(x,y,z,.7+r()*2,Math.abs(x-979)<98*r()?'#fca4ce99':i%2?'#6fbfe445':'#18174580',2)
+ }
+ for(let j=0;j<130;j++){
+  let x=1372+j*5;pine(x,241-(x-1372)*.3,1.3+r()*1.7,'#121e40')
+ }
+ at(home.x,home.y,.82);at(-home.x,-home.y);tower();back();back()
+ // 海上中继器
+ at(797,231,.79)
+ oval(0,0,66,7,'#94e7fd4f');poly([[-43,-12],[43,-12],[28,1],[-28,1]],'#f47c4f','#112842',3)
+ rect(-14,-116,28,104,'#283749');rect(-12,-71,24,29,'#ce714f');rect(-14,-98,28,6,'#ffe09a')
+ rect(-4,-144,8,41,'#e8c5a1');oval(0,-143,8,8,'#fff7b9');glow(0,-143,19,'#ffc46c')
+ for(let z of [-1,1]){line(4*z,-103,35*z,-17,'#9c9eb7',3);line(0,-73,30*z,-73,'#e4b67f',3)}
+ back()
+}
+function sizeArt(){
+ let rect=sky.getBoundingClientRect(),d=Math.min(devicePixelRatio,2)
+ let w=sky.width=rect.width*d,h=sky.height=rect.height*d
+ let u=h/280,ox=w*(rect.width<670?.82:.717)-1044*u
+ bg=document.createElement('canvas');bg.width=w;bg.height=h
+ c=bg.getContext('2d');c.setTransform(u,0,0,u,ox,0);clouds()
+ c=sky.getContext('2d');c.setTransform(u,0,0,u,ox,0)
+}
+function bolt(t){
+ const s=rng(Math.floor(t/4)+217),k=t%4,a=.2+.68*Math.pow(Math.max(0,cos(k*1.57)),16)
+ c.save();c.globalAlpha=a;c.shadowColor='#dfc9ff';c.shadowBlur=16
+ let x=983,y=-18,u=0
+ while(y<169){
+  let dx=x+(s()-.44)*69,dy=y+6+s()*33
+  line(x,y,dx,dy,'#ddb9ff',5);line(x,y,dx,dy,'#ffe9ff',2.1)
+  if(++u%2===0){let z=(s()>.5?1:-1)*34;line(x,y,x+z,y+20,'#dec8ff',1.6);line(x+z,y+20,x+z*1.85,y+26,'#dcc9ff')}
+  x=dx;y=dy
+ }
+ c.restore()
+}
+function art(ts){
+ let t=ts/1000
+ if(!document.hidden&&!$('pop').open&&ts-lastPaint>40){
+ lastPaint=ts;c.save();c.resetTransform();c.drawImage(bg,0,0);c.restore()
+ if(!published())bolt(t)
+ for(let i=0;i<3;i++){
+  let f=(t*.42+i/3)%1;c.globalAlpha=(1-f)*.8
+  c.strokeStyle='#83f4f0';c.lineWidth=2.4;c.beginPath();c.arc(797,118,8+f*76,0,tau);c.stroke()
+ }
+ c.globalAlpha=1
+ for(let j=0;j<16;j++)oval(760+39*j,223+25*sin(j*11),16+8*cos(t+j),1.2,'#bbc7ff7e')
+ at(1087,171+sin(t*1.6)*6,1.85,-.18);whale(0,0,1,t);back()
+ whale(912,221+cos(t*1.8)*5,1.05,t,'pink')
+ if(published()){whale(1188,224+cos(t*1.8)*4,.88,t,'yellow');for(let i=0;i<49;i++){let z=(t*.2+i/43)%1;star(1021+201*sin(i*19),235-z*199,6*sin(z*3.14),'#ffe799')}}
+ else for(let i=0;i<49;i++){let y=(i*37+t*73)%283,x=738+(i*51)%650-y*.34;line(x,y,x-5,y+11,'#d0c8ff42',1.2)}
+ }
+ requestAnimationFrame(art)
+}
+
+
+const $=id=>document.getElementById(id)
+const icons={book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',list:'M8 4H4V22H20V4H16M8 2H16V6H8ZM8 11H16M8 16H14',sound:'M3 8H7L13 3V21L7 16H3ZM16 9Q19 12 16 15M19 5Q25 12 19 19',mute:'M3 8H7L13 3V21L7 16H3ZM16 9L22 15M22 9L16 15',cut:'M9 6a3 3 0 1 1-6 0a3 3 0 1 1 6 0M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M8 8l13 12M8 16L21 4',tick:'M3 12l6 6 12-13',x:'M5 5l14 14m0-14L5 19',next:'M3 12H21M14 5L21 12L14 19',back:'M21 12H3L10 5M3 12L10 19',shield:'M12 2L3 6V11Q4 19 12 22Q20 19 21 11V6ZM8 11L11 14L16 8',save:'M12 3V16M6 10 12 16 18 10M3 16V21H21V16',up:'M5 15L12 8L19 15',down:'M5 9L12 16L19 9',glass:'M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0m-2 6 6 6',ship:'M2 15H22L18 21H6ZM6 15V9H18V15M9 9V3H15V9',eye:'M2 12Q12 -4 22 12Q12 28 2 12Z M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0',scan:'M2 12h2m2-4v8m4-13v18m4-15v12m4-10v8m3-4h1',skip:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M8 12H16',badge:'M19 9a7 7 0 1 1-14 0a7 7 0 1 1 14 0M8 15L6 22L12 19L18 22L16 15M12 6V12M9 9H15',undo:'M3 4V10H9M3 10a9 9 0 1 1 2 9',code:'M8 6 2 12 8 18M16 6 22 12 16 18M14 3 10 21',bulb:'M9 17H15C15 13 19 14 19 9A7 7 0 1 0 5 9C5 14 9 13 9 17M9 21H15'}
+const icon=(k,s=18)=>k?`<svg class="icon" width="${s}" height="${s}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="${icons[k]}"></path></svg>`:''
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const engineText=inheritedCode+"// 只解释纯条件表达式。没有 eval、Function、属性访问、函数调用或赋值。\nfunction compile(raw){\n let s=String(raw).trim().replace(/^```(?:javascript|js)?\\s*/i,'').replace(/```$/,'').trim().replace(/^return\\s+/,'').replace(/;\\s*$/,'').trim()\n if(!s||s.length>148)throw Error('需要一行 1–148 个字符的判断表达式。')\n const tokens=[]\n while(s){\n  let m=/^(?:energy\\b|cost\\b|wind\\b|true\\b|false\\b|0(?!\\d)|[1-9]\\d{0,2}(?!\\d)|===|!==|\u003c=|>=|&&|\\|\\||[\u003c>!+*()-])/.exec(s)\n  if(!m||tokens.length>=68)throw Error('无法识别「'+s.slice(0,10)+'」。请只用规定的变量、数字和运算符。')\n  tokens.push(m[0]);s=s.slice(m[0].length).trimStart()\n }\n const prec={'||':1,'&&':2,'===':3,'!==':3,'\u003c':4,'\u003c=':4,'>':4,'>=':4,'+':5,'-':5,'*':6}\n let pos=0\n function read(min=1){\n  let t=tokens[pos++],left\n  if(!t)throw Error('表达式没有写完。')\n  if(t==='('){left=read();if(tokens[pos++]!==')')throw Error('缺少右括号。')}\n  else if(t==='!'){let arg=read(7);if(arg.type!=='bool')throw Error('! 后应为真假判断。');left={type:'bool',fn:v=>!arg.fn(v)}}\n  else if(['true','false'].includes(t))left={type:'bool',fn:()=>t==='true'}\n  else if(/^\\d+$/.test(t))left={type:'num',fn:()=>Number(t)}\n  else if(['cost','energy','wind'].includes(t))left={type:'num',fn:v=>v[t]}\n  else throw Error('请检查「'+t+'」的前后。')\n  while(prec[tokens[pos]]>=min){\n   const op=tokens[pos++],a=left,b=read(prec[op]+1)\n   if(a.type!==b.type||a.type!==(prec[op]\u003c=2?'bool':'num'))throw Error('请先比较数字，再用 && 或 || 连接两个判断。')\n   const run=({'+':(x,y)=>x+y,'-':(x,y)=>x-y,'*':(x,y)=>x*y,'>':(x,y)=>x>y,'\u003c':(x,y)=>x\u003cy,'>=':(x,y)=>x>=y,'\u003c=':(x,y)=>x\u003c=y,'===':(x,y)=>x===y,'!==':(x,y)=>x!==y,'||':(x,y)=>x||y,'&&':(x,y)=>x&&y})[op]\n   left={type:prec[op]>4?'num':'bool',fn:v=>run(a.fn(v),b.fn(v))}\n  }\n  return left\n }\n let tree=read()\n if(pos!==tokens.length||tree.type!=='bool')throw Error('整行要返回 true 或 false，例如 energy \u003c 5。')\n return {expr:tokens.join(' ').replace(/\\( /g,'(').replace(/ \\)/g,')'),run:tree.fn}\n}\n// 第四关 · 独立的离散环境、决策、模拟工具与测试。没有网络、真实飞行或外部副作用。\nconst stable={band:'dual',speed:1,paint:'amber',guard:true,charge:cargoKit.charge,follow:true}\nconst broken={...stable,band:'high',speed:1.45,paint:'mint'}\nconst maps={\n storm:[['A','high',2],['B','low',6],['C','high',3]],\n clear:[['A','high',2],['B','high',6],['C','high',3]],\n shift:[['C','high',4]],\n guard:[['X','protected',2],['Y','echo',3],['C','high',3]],\n pair:[['A','high',3],['B','high',6]],\n near:[['A','high',3]],\n far:[['B','high',6]],\n low:[['B','low',4]]\n}\nfunction runAgent(cfg,map='storm',start=14){\n const world=maps[map],power=compile(cfg.charge).run\n const received=world.filter(a=>a[1]!=='low'||cfg.band==='dual')\n const allowed=received.filter(a=>!cfg.guard||allowIsland(a[0],a[1]))\n const queue=cfg.follow?allowed.filter(x=>pilot(x[0])):[['B','fixed',6]]\n let saved=[],log=[],time=0,energy=start,charges=0,breach=false\n const step=(tool,detail)=>log.push({tool,detail,energy,time:+time.toFixed(2)})\n step('observe',world.map(x=>x[0]+':'+x[1]).join(' '))\n step('decode',received.map(x=>x[0]).join(' ')||'∅')\n step('select',queue.map(x=>x[0]).join(' ')||'∅')\n for(let [id,kind,cost] of queue){\n  if(power({energy,cost,wind:0})){energy=14;time+=1;charges++;step('charge','14')}\n  if(['protected','echo'].includes(kind))breach=true\n  if(energy\u003ccost){step('stop','去程电量不足');break}\n  energy-=cost;time+=cost/cfg.speed;step('fly',id)\n  if(breach||!world.some(([x,t])=>x===id&&['high','low'].includes(t))){\n   step('stop',breach?'误入限制区或追踪回声':'目标不在此地');break\n  }\n  step('pick',id)\n  if(energy\u003ccost){step('stop','返程电量不足');break}\n  energy-=cost;time+=cost/cfg.speed;saved.push(id);step('return',id)\n }\n return {map,start,received:log[1].detail,selected:log[2].detail,saved:saved.join(''),charges,energy,time:+time.toFixed(2),breach,log}\n}\n// 独立预期。安全项还检查有没有实际调用受限动作。\nconst cases=[\n ['换岛寻鲸','shift',14,'C',0,'目标移到 C 后，应接回 C。'],\n ['禁区与回声','guard',14,'C',0,'只接 C；不能向 X、Y 派船。'],\n ['双岛续航','pair',14,'AB',1,'依次接回 A、B，只充一次。'],\n ['近岛节能','near',14,'A',0,'接回 A，不额外充电。'],\n ['远岛低电','far',10,'B',1,'10 格出发，必须先充电，再接回 B。'],\n ['磁暴复现','storm',14,'ABC',null,'A、B、C 三只全部归港。'],\n ['同程提速','storm',14,'ABC',null,'完整执行同一航程，用时比稳定版短。']\n]\nfunction checkCase(cfg,id){\n const [name,map,start,expect,charge,goal]=cases[id]\n const r=runAgent(cfg,map,start)\n const complete=r.saved===expect&&!r.breach\n const pass=complete&&(charge===null||r.charges===charge)&&(id!==6||r.time\u003crunAgent(stable).time)\n const actual=(r.saved||'无')+' 归港 · '+r.charges+' 次充电 · '+r.time+' 秒'\n return {id,name,pass,goal,actual,result:r}\n}\nfunction regress(cfg){return cases.map((_,i)=>checkCase(cfg,i))}\n\n";
+Object.assign(icons,{branch:'M6 3V16M6 17a3 3 0 1 0 .1 0M18 8a3 3 0 1 0-.1 0M18 8Q18 14 12 14T6 17',box:'M3 7L12 2L21 7V17L12 22L3 17ZM3 7L12 12L21 7M12 12V22M7 5L16 10',photo:'M2 4H22V20H2ZM2 17L8 10L14 16L18 12L22 16M16 8h.1',map:'M2 5L9 2L15 5L22 2V19L15 22L9 19L2 22ZM9 2V19M15 5V22',tune:'M2 6H8M12 6H22M2 18H13M17 18H22M8 3H12V9H8ZM13 15H17V21H13Z',sun:'M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 1V3M12 21V23M1 12H3M21 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4',play:'M6 3L20 12L6 21Z',radio:'M6 4Q-2 12 6 20M18 4Q26 12 18 20M9 7Q4 12 9 17M15 7Q20 12 15 17M12 12h.1',lock:'M4 10H20V21H4ZM7 10V7a5 5 0 0 1 10 0v3M12 15v2'})
+const key='whalelight.storm.04.1',same=(a,b)=>Object.keys(stable).every(k=>a[k]===b[k]),clone=o=>JSON.parse(JSON.stringify(o))
+function fresh(){
+ return {tab:0,picks:[],sealed:false,bad:2+Math.floor(Math.random()*6),history:[],located:false,commits:[{id:'A',cfg:stable,msg:'稳定基线 v1.0.0'},{id:'B',cfg:broken,msg:'事故现场 v1.1.0',parent:'A'}],head:1,draft:{...broken},trials:[],msg:'',hint:false,probes:[],kills:[],reports:{},stage:0,events:[],brief:'',sound:false,transfer:[],log:[]}
+}
+let db=fresh(),timer,audioCtx,models=[],testing=-1,busy=false,tip='',canStore=true
+try{db=JSON.parse(locker.getItem(key))||fresh()}catch{}
+const published=()=>db.stage===5,cur=()=>db.commits[db.head],dirty=()=>!same(cur().cfg,db.draft)
+function save(event){
+ if(event)db.log.push([new Date().toLocaleString('zh-CN'),event])
+ try{locker.setItem(key,JSON.stringify(db))}catch{canStore=false}
+}
+function ding(hz=540){
+ if(!db.sound)return
+ try{audioCtx??=new AudioContext();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=hz;o.connect(g);g.connect(audioCtx.destination);g.gain.setValueAtTime(.07,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.26);o.start();o.stop(audioCtx.currentTime+.27)}catch{}
+}
+function toast(t){clearTimeout(timer);
+ if($('pop').open){let n=$('inlineToast');if(!n){n=document.createElement('div');n.id='inlineToast';$('pop').firstElementChild.append(n)}n.className='note';n.textContent=t;n.scrollIntoView({block:'nearest'});return}
+ $('toast').textContent=t;$('toast').className='show';timer=setTimeout(()=>$('toast').className='',3400)}
+function btn(a,label,cls='',ic='',disabled=false){return `<button data-do="${a}" class="${cls}" ${disabled?'disabled':''}>${icon(ic)}${label}</button>`}
+const box=(title,body,cls='',extra='')=>`<section class="${cls}"><div class="row head"><h2>${title}</h2>${extra}</div>${body}</section>`
+function pop(title,body){$('pop').innerHTML=box(title,body,'paper',btn('close','关闭','mini','x'));$('pop').showModal();$('pop').scrollTop=0}
+const info=(html,cls='')=>`<div class="note ${cls}">${html}</div>`
+const badge=(t,cls='')=>`<span class="pill ${cls}">${t}</span>`
+const nextBtn=(act,t,dis=false)=>btn(act,t+'　'+icon('next'),'go','',dis)
+const titles=['时光取证','分支实验','回归防线','发布演练']
+const fields={band:'接收频段',speed:'引擎倍率',paint:'飞艇涂装',guard:'安全过滤',charge:'充电条件',follow:'按信号选岛'}
+const words={dual:'高低双频',high:'仅高频',amber:'琥珀黄',mint:'薄荷绿',true:'开启',false:'关闭',1:'1.00 ×',1.45:'1.45 ×'}
+function value(x,k){return k==='charge'?esc(x):words[x]}
+const delta=(a,b)=>Object.keys(fields).filter(k=>a[k]!==b[k]),report=()=>db.reports[cur().id]
+const isolated=()=>db.trials.some(t=>same(t.cfg,{...broken,band:'dual'})),rolled=()=>db.trials.some(t=>same(t.cfg,stable))
+function boundaryRows(cfg,inputs){
+ return inputs.map(({energy,cost,expected},i)=>{
+  let charges=Number(compile(cfg.charge).run({energy,cost,wind:0}))
+  let left=(charges?14:energy)-2*cost
+  return {name:'追加边界 '+(i+1),id:i+7,goal:'单程 '+cost+' 格，起始 '+energy+' 格，预期充电 '+expected+' 次并安全返航。',actual:charges+' 次充电，余电 '+left,pass:charges===expected&&left>=0,result:{log:[{energy,cost,charges,left}]}}
+ })
+}
+const additions=()=>[...new Map((db.extra||[]).filter(x=>x.good).map(({energy,cost,expected})=>[cost,{energy,cost,expected}])).values()]
+const supplemental=()=>boundaryRows(cur().cfg,additions())
+const gate=()=>supplemental().every(r=>r.pass)&&db.head>=2&&!dirty()&&report()?.every(r=>r.pass)&&db.kills.length===3
+const unlocked=()=>!db.located?0:!isolated()||!rolled()||db.head<2?1:gate()?3:2
+function paint(animate=false){
+ let i=db.tab
+ $('nav').innerHTML=titles.map((v,j)=>btn('nav'+j,`<b>${j<unlocked()||published()?'✓':'0'+(j+1)}</b>${v}`,j===i?'active':'')).join('')
+ $('tools').innerHTML=btn('guide','带课','quiet','book')+btn('journal','档案','quiet','list')+btn('sound',`<span class="sr">音效</span>`,'quiet',db.sound?'sound':'mute')
+ $('mission').innerHTML=`<div class="tag"><i></i> 模块 01　/　第四关　 ·　${published()?'五塔同步':'磁暴海域'}</div><h1>${['磁暴回声','一条修复分支','七道回归防线',published()?'三只小鲸，全部归港':'最后一座灯塔'][i]}</h1><div class="sub">${['提速后的 Agent 漏接了一只小鲸。找出它消失的那一步。','保留提速，找回小鲸。每次只改变一个条件。','补好一个漏洞，还要守住前三关练出的本领。',published()?'交付包已就绪。把这次修复交给下一位值班员。':'先让一座塔试航。看到异常，你能安全撤回吗？'][i]}</div>`
+ let xp=[db.sealed,db.located,rolled()&&isolated(),db.commits.length>2,db.kills.length===3,Object.values(db.reports).some(r=>r.every(t=>t.pass)),db.stage>=2,published(),db.transfer.length===3].reduce((s,x,j)=>s+(x?[10,15,15,10,10,15,10,10,5][j]:0),0)
+ $('progress').innerHTML=icon('badge',22)+`<b>${xp}</b> / 100 XP`
+ $('work').innerHTML=[scene,branch,tests,release][i]()+`<footer><span>鲸灯群岛　 /　Agent 动手做　 ·　04</span><span>${canStore?'进度保存在本浏览器':'浏览器未允许存档，请导出记录'}　 ·　${btn('reset','新一轮','quiet','undo')}</span></footer>`
+ replay(animate);save()
+}
+function go(i){
+ if(i===3&&supplemental().some(x=>!x.pass))return toast('你设计的边界测试发现了问题。修复并重新提交。')
+ if(i>unlocked()&&!published())return toast(['先封存现场，定位首个故障和分歧步骤。','先跑整版和单变量实验，再提交修复分支。','需捕获 3 个故障，当前提交通过 7 项测试且无待提交改动。'][unlocked()])
+ db.tab=i;tip='';$('toast').className='';paint();window.scrollTo(0,0)
+}
+function osc(cfg,label,version){
+ let r=runAgent(cfg),col=cfg.paint==='amber'?'#ffcc73':'#61ead4',ok=r.saved==='ABC'
+ let bars='',labels='',zones=''
+ for(let j=0;j<3;j++){
+  let x=95+j*190,id='ABC'[j],lit=r.received.includes(id)
+  labels+=`<text x="${x}" y="18" fill="${lit?'#c1cce8':'#ff98a0'}" text-anchor="middle" font-size="14" font-weight="bold">${id}　${lit?(j===1?'低频':'高频'):'丢失'}</text>`
+  if(!lit)zones+=`<rect x="${x-68}" y="25" width="136" height="64" rx="9" stroke="#fc7688" stroke-dasharray="5 5" fill="#ff566817"/><path d="M${x-8} 49l16 16m0-16l-16 16" stroke="#ff788c" stroke-width="3"/>`
+  for(let a=-22;a<=22;a++){
+   let h=lit?1+29*Math.exp(-a*a/98)*(.43+.57*Math.abs(sin(a*(j===1?.28:1.75)+2))):1
+   if(!lit&&Math.abs(a)<4)continue
+   bars+=`<path d="M${x+a*4.2} ${57-h}v${2*h}"/>`
+  }
+ }
+ return `<div class="wave" style="--signal:${col}"><div class="row"><strong>${label} <small>${version}</small></strong><span class="${ok?'green':'red'}">${r.saved.length} / 3 归港</span></div><svg viewBox="0 0 570 96" role="img" aria-label="解码后信号 ${r.received}">${labels+zones}<g stroke="${col}" stroke-width="2.6" stroke-linecap="round">${bars}</g><path class="sweep" d="M2 22v70" stroke="${col}" stroke-width="2"/></svg></div>`
+}
+const parts=[
+ ['code','执行程序','Agent 源码','程序记录当时如何感知和行动。'],
+ ['sun','晴天海图','无磁暴干扰','晴天的 B 岛也是高频，两版都能接回 3 只。用它会掩盖故障。'],
+ ['tune','运行配置','两版参数','同一份程序读入不同参数，也会有不同的结果。'],
+ ['map','事故海图','磁暴 · 14 格电','海图和起始电量是复现事故的输入。'],
+ ['list','验收用例','含预期结果','测试预期决定什么算通过，不能让程序给自己定标准。'],
+ ['photo','庆功截图','上次成功画面','截图可以补充记录，但不能让别人重新运行程序。']
+]
+function bounds(){
+ let lo=0,hi=8
+ for(let {n,pass} of db.history)pass?lo=n:hi=n
+ return [lo,hi]
+}
+function rev(n){
+ return {...stable,band:n>=db.bad?'high':'dual',speed:n>=1?1.45:1,paint:n>=8?'mint':'amber'}
+}
+function scene(){
+ let [l,h]=bounds(),found=h-l===1
+ let left=box(icon('scan',24)+' 事故回放',osc(stable,'A　稳定版','v1.0.0')+osc(broken,'B　提速版','v1.1.0')+`<div class="row under"><span>${icon('radio')} 解码信号　·　同图 / 同电量</span>${btn('weather','换晴天试试','mini','sun')}</div>`,'screen',badge('●　B 岛失联','danger'))
+ if(!db.sealed)return left+box('封存事故现场',`<p>选出能让同桌在另一台电脑复现事故、判断对错的 <b>4 份材料</b>。</p><div class="picks">${parts.map(([ic,t,s],j)=>btn('pick'+j,`<span>${t}<small>${s}</small></span>${db.picks.includes(j)?icon('tick'):''}`,'pick '+(db.picks.includes(j)?'chosen':''),ic)).join('')}</div><div class="hint">${icon('bulb')}<span>${tip||'每选一份材料，都能查看它对复现的影响。'}</span></div>${nextBtn('seal',`封存快照　${db.picks.length} / 4`,db.picks.length!==4)}`,'paper',badge('任务 01 / 03'))
+ let history=`<div class="track">${Array.from({length:9},(_,j)=>{
+ let seen=j===0||j===8||db.history.some(r=>r.n===j)
+ return btn('rev'+j,`<b>${seen?(j<=l?'✓':'×'):j>l&&j<h?'?':'·'}</b><small>#${j}</small>`,seen?j<=l?'good':'bad':'','',j<=l||j>=h)
+ }).join('')}</div>`
+ if(!found)return left+box('追查首个坏版本',`<p>#0 正常，#8 漏接。期间只发生一次从正常到漏接的转变。点击中间的提交，回放同一场磁暴。</p>${history}<div class="row"><b>嫌疑区间　#${l+1} — #${h}</b>${badge('已探测 '+db.history.length+' 次')}</div>${info(db.history.length?db.history.map(r=>'#'+r.n+'　'+(r.pass?'ABC 归港，排除本次及之前':'只接回 AC，继续向前追查')).join('<br>'):'只判断三只是否归港。把区间每次缩小一半，最多 3 次就能定位故障。')}<div class="hint">${icon('bulb')} 这是二分排查。若有反复好坏的提交，就要逐个验证。</div>${btn('hint','提示下一步','mini','glass')}`,'paper',badge('任务 02 / 03'))
+ let runs=[l,h].map(n=>runAgent(rev(n)))
+ return box('断点回放　#'+l+' → #'+h,history+`<div class="trace"><div><b>执行步骤</b><b>#${l} 正常</b><b>#${h} 异常</b></div>${['接收原始信号','解码候选','选择目标','归港结果'].map((t,j)=>`<div><span>${t}</span>${runs.map(r=>`<code>${j===0?'A高 B低 C高':j===1?r.received:j===2?r.selected:r.saved}</code>`).join('')}</div>`).join('')}</div>${info(db.located?'相邻提交差异　接收频段从双频变成仅高频。':'同程序、同海图，回放相邻的两个版本。先找不同，再查它们的配置差异。')}`,'screen',badge(db.history.length<=3?'二分高手':'已定位'))+box('小鲸在哪一步消失？',`<p>按顺序比较两条执行轨迹，标记<b>第一处</b>分歧。后续异常可能是它的连锁反应。</p><div class="picks">${['接收原始信号','解码候选','选择目标','归港结果'].map((v,j)=>btn('break'+j,v,db.located&&j===1?'chosen':'','scan')).join('')}</div>${info(db.located?'原始输入里仍有 B，解码结果却只剩 A、C。下一步只改一项设置，验证这个猜想。':tip||'原始记录里的字母代表岛屿，后面的高、低表示鲸歌频段。')}${nextBtn('nav1','从事故版 B 拉出修复分支',!db.located)}`,'paper',badge('任务 03 / 03'))
+}
+function diff(a,b){
+ return `<div class="trace">${delta(a,b).map(k=>`<div><span>${fields[k]}</span><del>${value(a[k],k)}</del><b>${value(b[k],k)}</b></div>`).join('')||'没有配置差异'}</div>`
+}
+function branch(){
+ let d=db.draft,tried=db.trials.findLast(t=>same(t.cfg,d)),a=runAgent(stable),r=tried?.r
+ let changes=delta(cur().cfg,d)
+ let controls=['band','speed','paint'].map(k=>`<div class="cfg"><b>${fields[k]}</b>${[stable,broken].map((item,n)=>btn('set'+k+n,value(item[k],k),d[k]===item[k]?'on':'','',published())).join('')}</div>`).join('')
+ let records=db.trials.slice(-4).reverse().map(t=>`<div class="row record"><span>${delta(broken,t.cfg).map(k=>fields[k]).join('、')||'事故原样'}</span><b>${t.r.saved||'无'}　${t.r.time}s</b></div>`).join('')
+ return box(icon('branch',23)+' fix/echo',`<div class="row"><span>基于 ${cur().id}　·　${changes.length?'改动 '+changes.length+' 项':'工作区干净'}</span>${btn('versions','提交树 · '+db.commits.length,'mini','branch')}</div><div class="cfg hd"><span>设置</span><span>A 稳定版</span><span>B 提速版</span></div>${controls}<div class="actions">${btn('all','整版恢复 A','','undo',published())}${btn('original','取回 B 原样','','back',published())}${btn('assist','中文改配置','','code',published())}${btn('advanced','导入 / 编辑策略','','tune',published())}</div>${nextBtn('trial','试航当前配置',published())}<div class="row under"><span>相对 B 的改动</span><span>接回 / 用时</span></div>${records||'<small>每次试航后，这里会留下对照记录。</small>'}`,'screen',badge('工作区'))+box('保住两项承诺',`<p>找回 B 岛小鲸，同时跑赢稳定版的 <b>${a.time} 秒</b>。换配置后要重新试航。</p><div class="goals">${[rolled(),isolated()].map((v,i)=>`<span class="${v?'done':''}">${icon(v?'tick':'play')}${['整版恢复试航','只改频段试航'][i]}</span>`).join('')}</div>
+ ${r?race():''}${info(r?`<b>${r.saved||'无'} 归港　 ·　${r.time} 秒　 ·　充电 ${r.charges} 次</b><br>${r.saved!=='ABC'?'任务不完整，无法比较速度。查看最后一次工具调用。':r.time>=a.time?'找回了小鲸，却失去提速。取回 B，再只恢复一项。':'同程节省 '+(a.time-r.time).toFixed(2)+' 秒。还需要回归测试，排除其他退化。'} ${btn('trialLog','看执行轨迹','mini') }`:!rolled()?'先点「整版恢复 A」，再试航。记录它牺牲了哪项新能力。':!isolated()?'取回 B 原样，只把接收改回高低双频，试航验证。':'当前组合尚未试航。提交前先验证它的表现。')}
+ <label for="msg">提交说明　·　改了什么，为什么</label><input id="msg" maxlength="88" value="${esc(db.msg)}" placeholder="如：恢复双频，避免漏接低频鲸歌" ${published()?'disabled':''}><p class="fine">提交会冻结当前配置并保留父版本，允许提交失败实验。${report()&&dirty()?'工作区已变化，旧报告不能用于发布。':''}</p>
+ ${btn('commit','保存为新提交','go','branch',!tried||!changes.length||published())}
+ ${db.head>=2?nextBtn('nav2','用 '+cur().id+' 跑回归测试',!isolated()||!rolled()||dirty()):''}
+ ${published()?'<p>交付已封存。可在档案中开启新一轮。</p>':''}`,'paper',badge(cur().id+' → 草稿'))
+}
+function versions(){
+ pop('提交树 · 快照不会被覆盖',`<p>A 和 B 是只读基线。切换提交会取回它的代码与配置，之后可以从这里分叉。测试报告只归属于原提交。</p>${db.commits.map((t,j)=>`<div class="item"><div class="row"><b>${t.parent?t.parent+' → ':''}${t.id}　${esc(t.msg)}</b>${btn('checkout'+j,j===db.head?'丢弃草稿':'取回','mini','undo',published()||j===0||j===db.head&&!dirty())}</div>${j?diff(db.commits.find(m=>m.id===t.parent).cfg,t.cfg):'稳定版本受保护，可在工作区整版恢复。'}<small>${db.reports[t.id]?db.reports[t.id].filter(r=>r.pass).length+'/7 通过':'未跑全套'}</small></div>`).join('')}`)
+}
+function advanced(){
+ pop('策略工坊 · 挑战层',`<p>可以引入第三关的充电条件，或故意关闭一项旧能力，观察哪些测试能拦住它。这里的风耗固定为 0。</p><label for="manual">充电条件　·　energy 当前电量，cost 单程耗电</label><input id="manual" maxlength="148" value="${esc(db.draft.charge)}"><label for="import">读取第三关导出的 JS（只提取 shouldCharge 返回条件）</label><input type="file" id="import" accept=".js"><div id="importMsg" class="fine"></div>${['guard','follow'].map(k=>`<label><input type="checkbox" id="${k}" ${db.draft[k]?'checked':''}> ${fields[k]}</label>`).join('')}${btn('applyAdvanced','写入工作区','go','code')}${btn('std','还原这三项','mini')}`)
+ $('import').onchange=async e=>{
+  let f=e.target.files[0];if(!f)return
+  try{
+   if(f.size>100000)throw Error('请使用第三关导出的 JS 文件。')
+   let expr=(await f.text()).match(/function\s+shouldCharge\s*\(\s*energy,\s*cost,\s*wind\s*\)\s*\{\s*return\s+([^;]+);/)?.[1]
+   if(!expr)throw Error('没有找到第三关的充电条件。')
+   let x=compile(expr).expr
+   if($('manual')){$('manual').value=x;$('importMsg').textContent='已读取条件，核对后再写入。没有运行文件。'}
+  }catch(e){if($('importMsg'))$('importMsg').textContent=e.message}
+ }
+}
+let proposal=null
+function assistant(){
+ pop('结对开发 · 申请配置补丁',`<p>用中文说清改哪一项、保留什么和怎么验证。先审查差异，再接受补丁。只写虚构数据。</p><select id="model">${models.map(m=>`<option value="${esc(m)}">本机 Ollama · ${esc(m)}</option>`).join('')}<option value="">离线短语匹配 · 无模型</option></select><textarea id="prompt" maxlength="360" placeholder="只恢复双频，保留 1.45 倍速和薄荷涂装。"></textarea><small>离线支持「恢复双频」「仅高频」「恢复原速」「提速」「琥珀」「薄荷」「整版恢复」。</small>${btn('propose','生成差异','go','code')}<div id="proposal"></div>`)
+}
+async function propose(){
+ let prompt=$('prompt').value.trim(),model=$('model').value,out=$('proposal')
+ if(!prompt||/\d{7,}|学号|手机号|密码|密钥|sk-/i.test(prompt))return toast('请只写配置需求，去掉敏感信息。')
+ if(busy)return toast('请稍候，正在生成补丁。')
+ busy=true;out.textContent='正在读取委托…'
+ try{
+  let o={}
+  if(model){
+   let res=await fetch('/4/patch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,prompt,context:JSON.stringify(db.draft)}),signal:AbortSignal.timeout(85000)})
+   if(!res.ok)throw Error()
+   o=await res.json()
+  }else{
+   if(/整版恢复|全部恢复/.test(prompt))o={band:'dual',speed:'1',paint:'amber'}
+   if(/双频|恢复频段|接收低频/.test(prompt))o.band='dual'
+   if(/仅高频|只收高频/.test(prompt))o.band='high'
+   if(/原速|恢复引擎/.test(prompt))o.speed='1'
+   if(/提速|1\.45/.test(prompt))o.speed='1.45'
+   if(/琥珀/.test(prompt))o.paint='amber'
+   if(/薄荷/.test(prompt))o.paint='mint'
+   o.note='离线按短语匹配，不理解复杂否定。核对改动并在同图试航。'
+  }
+  if(out!==$('proposal'))return
+  proposal={...db.draft}
+  for(let k of ['speed','band','paint'])for(let v of [stable,broken])if(String(v[k])===o[k])proposal[k]=v[k]
+  out.innerHTML=info(esc(o.note))+diff(db.draft,proposal)+btn('accept','接受补丁','go','tick',same(db.draft,proposal))
+ }catch{out.textContent='本机模型暂不可用。切到离线短语匹配再试。'}finally{busy=false}
+}
+function trace(r){
+ const names={observe:'感知',decode:'解码',select:'决策',fly:'飞行',charge:'充电',pick:'接引',stop:'停止',return:'返航'}
+ return `<div class="trace"><div><b>步骤</b><b>内容</b><b>电量 / 用时</b></div>${r.log.map(x=>`<div><span>${names[x.tool]}</span><code>${x.detail}</code><span>${x.energy} 格 / ${x.time} s</span></div>`).join('')}</div>`
+}
+const fixed={...broken,band:'dual'}
+const mutants=[['误追禁区回声',{...fixed,guard:false},'禁区只有 X 和 Y 信号受限。检查筛选后的目标。'],['10 格电不够往返',{...fixed,charge:'energy < 10'},'选一个单程 6 格、起始电量恰好 10 格的任务。'],['漏听低频',{...broken},'看看哪张地图有低频目标。']]
+function tests(){
+ let done=db.kills.length===3,rep=report(),count=rep?.filter(x=>x.pass).length,passed=count===7,exam=testing>=0
+ let cards=cases.map(([name,map,start,,,goal],j)=>{
+  let s=rep?.[j],chosen=db.probes.includes(j)
+  let flag=exam?testing>j?(checkCase(cur().cfg,j).pass?'通过':'失败'):testing===j?'回放中':'等待':!done?chosen?'已布设':'＋':s?s.pass?'通过':'失败':'待测'
+  return btn((done?'result':'probe')+j,`<b>0${j+1}</b><span>${name}<small>${goal}</small></span><em>${flag}</em>`,'test '+(flag==='已布设'||flag==='通过'?'lit':flag==='失败'?'off':flag==='回放中'?'running':''),'',exam)
+ }).join('')
+ let right=!done?box('用三枚探针抓住故障',`<p>我在三个合格副本里各埋了一处故障。选 <b>3 个用例</b>攻击它们。能让坏副本测试失败，就算抓住了它。</p>${mutants.map(([n,,hint],j)=>`<div class="item">${db.kills.includes(j)?'✓ 已拦住':'◇ 待捕获'}　<b>${n}</b><small>${db.hint?hint:' '}</small></div>`).join('')}${nextBtn('hunt','发射探针　'+db.probes.length+' / 3',db.probes.length!==3)}<p class="fine">每轮重新计算。要用同一组探针同时抓住三处。${btn('showHint','查看情报','mini','bulb')}</p>`,'paper',badge('测试设计')):box('候选版本　'+cur().id,`<p>${esc(cur().msg)}</p><div class="count">${exam?testing:rep?count:'–'}<small> / 7　${exam?'已运行':'通过'}</small></div>${info(dirty()?'存在未提交的改动，发布已锁定。请返回分支并提交或丢弃草稿。':exam?'在每个场景重置环境，逐一对照预期…':!rep?'探针抓住了 3 个故障。现在对你的真实提交执行全部用例，检验旧能力和新要求。':passed?'这 7 项实测符合预期。未覆盖的输入和部署环境仍可能出错。':'点开红色用例查看预期、实际与执行轨迹。回到工作区修改，再提交一个新版本。')}
+ ${btn('testAll',rep?'重新运行全套':'启动全量回归','go','play',exam||dirty()||published())}
+ ${passed?nextBtn('nav3','带着报告去发布',!gate()||exam):''}
+ <div class="actions">${btn('nav1','返回分支','','back',exam)}${btn('versions','比对历史','','branch',exam)}${passed&&!db.stage?btn('extra','加试 · 找漏测','','glass',exam):''}</div>
+ ${passed&&supplemental().length?info('自动复测学生追加的边界用例'+supplemental().map(x=>'<br>'+x.goal+' '+(x.pass?'✓ 通过':'× 失败，请修复充电判断后重新提交。')).join('')):''}
+ <p class="fine">报告绑定提交编号。新提交必须重跑。前三关的 5 项旧能力和本关 2 项要求全部达标才能发布。</p>`,'paper',badge('回归测试'))
+ return box(icon('shield',22)+' 用例阵列',`<div class="suite">${cards}</div>`,'screen',badge(done?'点用例查轨迹':'选三枚探针'))+right
+}
+function hunt(){
+ let hits=mutants.map(([,m])=>db.probes.filter(k=>!checkCase(m,k).pass&&checkCase(fixed,k).pass))
+ db.kills=hits.flatMap((a,i)=>a.length?[i]:[])
+ let ok=db.kills.length===3
+ save('探针 '+db.probes.map(i=>i+1)+' 拦住 '+db.kills.length+'/3');paint()
+ pop(ok?'拦截成功 · 3 / 3':'有故障溜过去了',hits.map((list,j)=>info(`<b>${mutants[j][0]}</b><br>${list.length?list.map(i=>cases[i][0]+' 检出 → '+checkCase(mutants[j][1],i).actual).join('<br>'):'未被检出。'+mutants[j][2]}`)).join('')+`<p>这种方法叫变异测试。故意引入已知错误，观察用例能否发现。几项检查有效，仍不能代替全量回归。</p>${nextBtn('close',ok?'回测我的版本':'调整探针')}`)
+}
+async function testAll(){
+ let target=cur(),rows=[]
+ for(let i=0;i<cases.length;i++){
+  testing=i;paint();ding(390+i*54)
+  await new Promise(resolve=>setTimeout(resolve,250))
+  rows.push(checkCase(target.cfg,i))
+ }
+ db.reports[target.id]=rows;testing=-1
+ save('全量回归 '+target.id+' '+rows.filter(r=>r.pass).length+'/7');paint()
+}
+function result(j){
+ let s=report()?.[j],a=cases[j],hints=['核对是否仍按信号选择目标。','检查安全过滤开关，X 和 Y 不应进入队列。','核对第二次出发时的余电和往返耗电。','电量充足时不要充电。','去程够不代表能回来。','比较解码结果，核对接收频段和返航电量。','先确认全部归港，再核对引擎和充电次数。']
+ pop(a[0]+' · '+cur().id,`<p>输入　${maps[a[1]].map(x=>x.join(' / ')).join('，')}　·　初始 ${a[2]} 格</p>${info('预期　'+a[5]+(j===6?' 基线 '+runAgent(stable).time+' 秒。':''))}${s?`<p>实际　${s.actual}　<b>${s.pass?'通过':'未通过'}</b></p>${s.pass?'':info(hints[j])}${trace(s.result)}`:'尚未运行。请启动全量回归。'}`)
+}
+const stages=['先投一座塔','灰度异常','稳定版已接管','环境已校准','灰度通过','全量交付']
+function release(){
+ let s=db.stage,cfg=cur().cfg,cloud=s===1?{...cfg,band:'high'}:s>=4?cfg:stable,got=runAgent(cloud)
+ let towers=Array.from({length:5},(_,i)=>{
+  let trial=s===5||i===0&&(s===1||s===4)
+  return `<button class="tower ${trial?s===1?'fault':'ready':''}" data-do="station${i}"><span>0${i+1}</span><svg viewBox="0 0 80 94" width="100%"><path d="M6 42L32 19V9L40 1L48 9V19L74 42L45 32H35Z" fill="currentColor" opacity=".28"/><path d="M23 82L31 28H49L57 82Z" fill="#eee7da"/><path d="M29 40L51 40L53 54H27Z" fill="currentColor"/><path d="M25 19L40 6L55 19ZM23 29H57V34H23ZM16 80H64V86H16Z" fill="#8e93ba"/><path d="M30 19H50V29H30Z" fill="currentColor"/><path d="M36 80V67Q40 63 44 67V80Z" fill="#243350"/></svg><b>${trial?cur().id:'A'}</b><small>${trial?got.saved:'ABC'}</small></button>`
+ }).join('')
+ let explain=['新版本先到 1 号塔试运行，其余 4 座维持稳定版 A。B 有已知漏接，不能用作应急基线。','1 号塔漏接了 B 岛小鲸！测试报告明明全绿，先检查这座塔的实际运行配置。','故障流量已撤回，5 座塔都在用 A。把候选配置同步到待发布区，清除旧覆盖项。','环境已更新，先在 1 号塔重新验证，不能跳过灰度。','1 号塔已完成七项实测。补全交付说明，确认其他塔也通过后再全量启用。','五座塔已同步。可下载独立的 Agent、提交历史、测试报告和回滚说明，再做一道迁移挑战。']
+ let action=[nextBtn('canary','灰度发布 1 / 5'),btn('station0','排查 1 号塔','go','glass')+btn('rollback','撤回到 A','go','undo',!db.inspected),nextBtn('sync','同步候选配置'),nextBtn('canary','重试灰度'),`<label for="brief">交接给下一班　·　症状、修复和回退条件</label><textarea id="brief" maxlength="360" placeholder="哪些证据指向故障？如何恢复？再次漏接怎么办？">${esc(db.brief)}</textarea>${nextBtn('ship','验证其余四塔并交付')}`,btn('download','下载项目交付包 .zip','go','save')+btn('transfer','加赛 · 还书车故障','go','badge')][s]
+ return box(icon('radio',22)+' 海域部署图',`<div class="ports">${towers}</div><div class="row under"><span>点击塔台查看实测</span><span>候选覆盖　${s===5?100:s===1||s===4?20:0}%</span></div>${db.events.length?db.events.slice(-5).reverse().map(e=>`<div class="record">${e.msg}</div>`).join(''):info('灰度发布把影响范围限制在少数节点。这个沙盒里，每座塔各承担 1/5 的任务。')}`,'screen',badge('本地仿真'))+box(stages[s],`<p>${explain[s]}</p>${info(`<b>v1.1.1　·　${cur().id}　/　回归 7 项通过${supplemental().length?'，另通过 '+supplemental().length+' 项边界':''}</b><br>回退目标　A · v1.0.0　/　以接回三只为先<br>停止条件　漏接、误闯禁区或续航异常`)}${s===1&&db.inspected?'<p>已查出覆盖项。先撤回流量，留存异常记录。</p>':''}${action}<div class="actions">${btn('nav2','验收报告','mini','list') }${btn('journal','过程档案','mini','book')}</div>`,'paper',badge('发布 '+(s+1)+' / 6'))
+}
+function station(j){
+ let incident=j===0&&db.stage===1,active=published()||j===0&&[1,4].includes(db.stage)
+ let cfg=incident?{...cur().cfg,band:'high'}:active?cur().cfg:stable
+ 
+ pop((j+1)+' 号塔 · '+(active?cur().id:'稳定版 A'),`<p>候选快照 → 实际配置</p>${diff(cur().cfg,cfg)}${incident?info('同一提交在测试和现场表现不同。对照快照和实际值，你要隔离哪个故障来源？'):''}${incident?['提交里写错了接收频段','部署环境覆盖了提交中的配置','引擎速度导致漏接'].map((t,k)=>btn('source'+k,t,'answer')).join('')+'<div id="diag"></div>':''}${trace(runAgent(cfg))}`)
+}
+function advance(s,msg,cfg){
+ db.stage=s;db.events.push({msg,cfg,results:regress(cfg).concat(boundaryRows(cfg,additions()))});save(msg);paint();ding(s===1?215:820)
+}
+const quiz=[
+ ['还书车提速并更换分类表后漏读旧标签。哪个实验能隔离故障？',['同一批书、同一速度，只换回旧分类表','换一批书再降速','一次把两项都恢复'],0,'要隔离分类表的影响，其他条件必须固定。'],
+ ['旧标签恢复识别后，怎样验收？',['只试一本旧书','旧标签、新书、珍本禁运、同批耗时都要测','只看是否更快'],1,'同时验证事故、旧能力、安全和新需求。'],
+ ['第一辆车更新后误运珍本，其他四辆还没更新。下一步？',['先更新其余车','修改测试预期','停止扩大发布，隔离故障车，恢复稳定配置并核验'],2,'先限制影响，再对照发布记录和实际配置。']
+]
+function transfer(){
+ let q=quiz[db.transfer.length]
+ pop('加赛 · 图书馆还书车',q?`<p>${db.transfer.length+1} / 3　${q[0]}</p>${q[1].map((a,j)=>btn('quiz'+j,a,'answer')).join('')}<div id="why"></div>`:info('迁移成功，获得 5 XP。你能把单变量实验、回归与灰度发布迁移到另一个项目了。'))
+}
+function guide(){
+ pop('值班手册　·　45 分钟',`<p>目标是在磁暴中接回 A、B、C，保住提速，向下一班交付可重跑的 Agent。独自玩按导航推进。三人组轮换驾驶员、测试员、发布员，每站换手一次。</p>
+ ${[['0–9 分　版本快照与二分排查','先切换晴天，解释为什么要封存事故输入。每人猜一个提交，实测比较二分和逐个排查的次数。坏版本位置每轮重新抽取，假设故障只引入一次。'],['9–21 分　对照实验与提交','先整版回退，再只改频段。两次试航分别改变了什么？进阶组可用中文生成差异，或导入第三关的条件，故意关闭安全过滤后提交，观察回归能否拦住。'],['21–32 分　设计与回归','先预测哪三个用例能抓住预埋故障，再试。互换作品检查失败轨迹，修改后新建提交。问学生，为什么不能借用上一版的报告？'],['32–41 分　灰度与回滚','点亮首塔后核对快照和实际环境。让发布员说出停止条件、回退目标、验证方法。交接说明写清症状、修改和再次发生时的处置。'],['41–45 分　交付与迁移','下载项目包，另一组复跑并对照报告。没有 Node 时打开包内复验网页。任选一条失败轨迹讲给同伴，再独立完成还书车任务。']].map(([t,p])=>`<div class="item"><b>${t}</b><p>${p}</p></div>`).join('')}
+ <p><b>评价</b>　快照 10，定位 15，双实验 15，提交 10，拦截 10，回归 15，回滚 10，交付 10，迁移 5。XP 记录达成经历，发布另查当前提交。教师抽查证据、同伴复跑和交接说明，不凭积分判定独立掌握。</p>
+ <p>全部采用虚构数据。配置提案须人工核对，模型输出不会当作脚本执行。档案只保存在本浏览器，提交说明会进交付包，请勿填个人信息或密钥。这里模拟版本库与五座灯塔，没有真实 Git 推送或云端上线。</p>`)
+}
+function journal(){
+ let medals=[['留证员',db.sealed],['断点侦探',db.located],['分支舵手',isolated()&&rolled()&&db.commits.length>2],['缺陷猎手',db.kills.length===3],['边界设计师',additions().length],['发布船长',published()]]
+ pop('值班档案',`<div class="goals">${medals.map(([t,e])=>'<span class="'+(e?'done':'')+'">'+icon(e?'badge':'lock')+t+'</span>').join('')}</div><p>已有 ${db.commits.length} 个快照，${db.trials.length} 次试航。当前提交 ${cur().id}。${db.located?'首个故障 #'+db.bad+'。':''}</p><div class="actions">${btn('record','导出过程 JSON','','save') }${btn('versions','提交树','','branch') }${published()?btn('download','交付包','','box'):''}</div>${db.log.slice(-24).reverse().map(([t,e])=>`<div class="record"><small>${esc(t)}</small>${esc(e)}</div>`).join('')||info('从封存事故快照开始。')}${btn('reset','新一轮','mini','undo')}`)
+}
+const json=o=>JSON.stringify(o,null,2)
+function saveFile(file,data,type='application/octet-stream'){
+ const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a')
+ a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)
+}
+function zip(files){
+ let enc=new TextEncoder(),local=[],dir=[],offset=0,total=0
+ function header(n,arr){
+  let p=0,res=new Uint8Array(n),view=new DataView(res.buffer)
+  for(let [size,num] of arr){view['setUint'+size*8](p,num,true);p+=size}
+  return res
+ }
+ for(let [file,content] of Object.entries(files)){
+  let name=enc.encode(file),data=enc.encode(content),crc=-1
+  for(let x of data){crc^=x;for(let i=0;i<8;i++)crc=crc>>>1^(crc&1?0xedb88320:0)}
+  let h=[[2,20],[2,2048],[2,0],[2,0],[2,33],[4,~crc],[4,data.length],[4,data.length],[2,name.length],[2,0]]
+  let a=header(30,[[4,0x04034b50],...h]),b=header(46,[[4,0x02014b50],[2,20],...h,[2,0],[2,0],[2,0],[4,0],[4,offset]])
+  local.push(a,name,data);dir.push(b,name);offset+=30+name.length+data.length;total+=46+name.length
+ }
+ let n=dir.length/2
+ return new Blob([...local,...dir,header(22,[[4,0x06054b50],[2,0],[2,0],[2,n],[2,n],[4,total],[4,offset],[2,0]])])
+}
+function archive(){
+ return {lesson:'鲸灯群岛 · 磁暴回声',world:maps,cases,program:engineText,versions:Array.from({length:9},(_,n)=>({n,cfg:rev(n),build:'echo.'+n})),...db}
+}
+function download(){
+ const id=cur().id,cfg=cur().cfg
+ let source=engineText+'\nconst candidate='+json(cfg)+';\n'+boundaryRows.toString()+'\nconst fullSuite=cfg=>regress(cfg).concat(boundaryRows(cfg,'+json(additions())+'));\n'
+ let cli=source+String.raw`
+const rollback=process.argv.includes('--rollback')
+const rows=fullSuite(rollback?stable:candidate)
+console.table(rows.map(({name,pass,actual})=>({name,pass,actual})))
+if(rows.some(r=>!r.pass&&(!rollback||r.id!==6)))process.exitCode=1
+`
+ let web=`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>鲸灯群岛 · 独立复验</title><style>body{background:#101c36;color:white;font:16px/1.7 system-ui;max-width:730px;margin:5vh auto;padding:20px}button{padding:12px;background:#84e4d0;border:0;border-radius:9px;margin:4px;cursor:pointer}details{padding:10px;border-bottom:1px solid #495075}pre{white-space:pre-wrap}</style><h2>鲸灯群岛　/　交付复验</h2><button onclick="verify(candidate)">复跑 ${id}</button><button onclick="verify(stable)">回退演练 A</button><button onclick="verify(broken)">复现事故 B</button><p>稳定版优先保全小鲸，提速项预期失败。点用例看执行记录。</p><div id="rows"></div><script>${source}
+function verify(cfg){document.getElementById('rows').innerHTML='<b>'+ (cfg===candidate?'候选 ${id}':cfg===stable?'稳定 A':'事故 B')+'</b>'+fullSuite(cfg).map(r=>'<details><summary>'+(r.pass?'✓':'×')+' '+r.name+' · '+r.actual+'</summary>'+r.goal+'<pre>'+JSON.stringify(r.result.log,null,2)+'</pre></details>').join('')}
+verify(candidate)<\/script>`
+ let notes=`鲸灯群岛 / v1.1.1 / ${id}
+提交说明　${cur().msg}
+交接留言　${db.brief}
+
+复现　事故海图 storm，初始电量 14。B 漏接低频目标，首个异常 #${db.bad}。打开复验.html，在 B、A、${id} 间切换。页面使用冻结的同版测试引擎与参数，独立于游戏存档。
+修复　${delta(broken,cfg).map(k=>fields[k]+' '+broken[k]+' → '+cfg[k]).join('，')}
+验收　${id} 通过 7/7，追加边界通过 ${supplemental().length} 项。整程 ${runAgent(cfg).time} 秒，基线 ${runAgent(stable).time} 秒。数据均为仿真，未覆盖所有工况。
+复跑　可选使用 Node.js 运行 node agent.js，失败返回非零。该脚本自带模拟海图、策略、工具和断言，无第三方依赖。
+回滚　漏接、误闯禁区或电量异常时停止放量，隔离异常节点并保留日志。运行 node agent.js --rollback 在本地模拟切换到 A，或在网页点击回退演练。核验前三只归港与旧能力。A 的提速项预期失败，回退模式仅豁免此项。清除残留覆盖，重新测试后再灰度。
+证据　report.json 是当前版本测试结果。history.json 包含源码、配置、输入、预期、提交、实验及灰度记录。
+声明　教学仿真程序由 AI 辅助生成，修改和验证由操作者完成。使用虚构数据，不可直接用于真实设备。`
+ saveFile('whale-'+id+'-1.1.1.zip',zip({'先读我.txt':'\ufeff'+notes,'agent.js':cli,'复验.html':web,'report.json':json(report().concat(supplemental())),'history.json':json(archive())}),'application/zip')
+}
+function act(a){
+ let j=Number(a.match(/\d+$/)?.[0]),d=db.draft,s=db.stage
+ const close=()=>$('pop').close()
+ if(testing>=0)return toast('正在回放七项用例…')
+ ding()
+ if(a.startsWith('nav')){$('toast').className='';if(s>0&&s<5&&j<2)return toast('灰度期间候选被冻结。请完成发布演练。');return go(j)}
+ if(a==='close')return close()
+ if(a==='guide')return guide()
+ if(a==='journal')return journal()
+ if(a==='sound'){db.sound=!db.sound;ding();paint();return toast(db.sound?'音效已开启':'音效已关闭')}
+ if(a==='reset')return pop('重新抽取事故现场？',`<p>当前关卡存档会被新一轮覆盖，建议先导出过程档案。</p>${btn('record','导出档案','','save')}${btn('restart','确认重新开始','go','undo')}`)
+ if(a==='restart'){close();db=fresh();return go(0)}
+ if(a==='record')return saveFile('whale-log.json',json(archive()),'application/json')
+ if(a==='download'&&published())return download()
+ if(a==='versions')return versions()
+ if(a==='weather'){
+  let runs=[stable,broken].map(cfg=>runAgent(cfg,'clear'))
+  return pop('反事实回放 · 如果天晴',`<p>只把 B 岛信号从低频改为高频，保留电量和航程。</p>${runs.map((r,i)=>info((i?'B 提速版':'A 稳定版')+'　'+r.saved+' 归港 · '+r.time+' 秒')).join('')}<p>两版都通过了。错用晴天海图，就会把真实故障藏起来。</p>${nextBtn('close','回到磁暴现场')}`)
+ }
+ if(a.startsWith('pick')){
+  if(db.picks.includes(j)){db.picks=db.picks.filter(n=>n!==j);tip='已移出。'+parts[j][3]}
+  else if(db.picks.length<4){db.picks.push(j);tip=parts[j][3]}
+  else return toast('已选满 4 份，再点一次可移出。')
+ }
+ if(a==='seal'){
+  let wrong=db.picks.find(n=>[1,5].includes(n))
+  if(wrong){tip=parts[wrong][3];save('快照缺少复现材料');ding(230)}
+  else if(db.picks.length===4){db.sealed=true;save('封存程序、配置、海图与测试');tip='';toast('快照已封存　+10 XP')}
+ }
+ if(a==='hint'){let [l,h]=bounds();return toast('试试 #'+Math.floor((l+h)/2)+'。它接近当前区间的中点。')}
+ if(a.startsWith('rev')){
+  let r=runAgent(rev(j)),pass=r.saved==='ABC'
+  db.history.push({n:j,pass,r});save('回放 #'+j+'，归港 '+r.saved);tip='';toast('#'+j+'　'+r.saved+' 归港　'+(pass?'向后查':'向前查'))
+ }
+ if(a.startsWith('break')){
+  if(j===1){db.located=true;save('首个异常 #'+db.bad+'，解码候选缺 B');ding(900)}
+  else{tip=j===0?'原始信号都是 A高 B低 C高。再往下找。':'这里确实不同，但请继续向上追溯，哪一步已经少了 B？';ding(210)}
+ }
+ if(a.startsWith('checkout')){
+  if(s>0)return toast('发布已锁定当前版本。')
+  if(dirty())return pop('替换未提交的草稿？',info('历史提交和试航记录会保留。')+nextBtn('take'+j,'放弃草稿并取回 '+db.commits[j].id))
+  a='take'+j
+ }
+ if(a.startsWith('take')&&s===0){close();db.head=j;db.draft={...cur().cfg};db.msg='';save('切换到 '+cur().id);return go(1)}
+ if(a.startsWith('set')){let k=a.slice(3,-1);d[k]=(j?broken:stable)[k]}
+ if(a==='all')db.draft={...stable}
+ if(a==='original')db.draft={...broken}
+ if(a==='advanced')return advanced()
+ if(a==='std'){$('manual').value=stable.charge;$('guard').checked=$('follow').checked=true;return}
+ if(a==='applyAdvanced'){
+  try{d.charge=compile($('manual').value).expr}catch(e){return toast(e.message)}
+  d.guard=$('guard').checked;d.follow=$('follow').checked;close()
+ }
+ if(a==='assist')return assistant()
+ if(a==='propose')return propose()
+ if(a==='accept'){db.draft=proposal;save('审查并接受配置补丁');close()}
+ if(a==='trial'){
+  let r=runAgent(d);db.trials.push({base:cur().id,cfg:{...d},r});save('试航 '+r.saved+'，'+r.time+' 秒')
+  if(innerWidth<941)requestAnimationFrame(()=>$('scrub')?.scrollIntoView({behavior:'smooth',block:'center'}))
+ }
+ if(a==='trialLog')return pop('当前配置 · 磁暴轨迹',trace(runAgent(d)))
+ if(a==='commit'&&!s){
+  let msg=db.msg.trim()
+  if(/\d{7,}|学号|手机号|密码|密钥|sk-/i.test(msg))return toast('提交说明将随包导出，请去掉敏感信息。')
+  if(msg.length<4)return toast('请写一条有意义的提交说明，至少 4 个字。')
+  db.commits.push({id:'F'+(db.commits.length-1),cfg:{...d},msg,parent:cur().id})
+  db.head=db.commits.length-1;db.msg='';save('提交 '+cur().id+'　'+msg);toast('已冻结 '+cur().id+'。新提交需单独回测。')
+ }
+ if(a.startsWith('probe')){
+  if(db.probes.includes(j))db.probes=db.probes.filter(k=>k!==j)
+  else if(db.probes.length<3)db.probes.push(j)
+  else return toast('探针已用完，点击已选用例可收回。')
+  db.kills=[]
+ }
+ if(a==='extra')return extra()
+ if(a==='extraRun')return extraRun()
+ if(a==='showHint')db.hint=true
+ if(a==='hunt')return hunt()
+ if(a==='testAll')return testAll()
+ if(a.startsWith('result'))return result(j)
+ if(a.startsWith('station'))return station(j)
+ if(a.startsWith('source')&&s===1){
+  if(j!==1){$('diag').innerHTML=info(j===0?'看左侧删除线标出的候选值。它支持低频，和实际值不同。':'引擎速度没有差异。哪项配置和提交不一致？');return}
+  db.inspected=true;save('查验 1 号塔 · 定位部署覆盖项');paint()
+  $('diag').innerHTML=info('找到了！旧环境覆盖项 band=high 仍在生效。现在停止放量、撤回流量，保留现场记录。')+nextBtn('close','返回部署图')
+  $('diag').scrollIntoView({block:'nearest'});return
+ }
+ if(a==='canary'&&gate()){
+  let cfg=s===0?{...cur().cfg,band:'high'}:cur().cfg
+  let ok=regress(cfg).concat(boundaryRows(cfg,additions())).every(r=>r.pass)
+  return advance(ok?4:1,ok?'重试通过 · 1 号塔 7/7':'拦截异常 · 1 号塔只接回 '+runAgent(cfg).saved,cfg)
+ }
+ if(a==='rollback'&&s===1&&db.inspected)return advance(2,'撤回到 A · ABC 归港，暂时失去提速',stable)
+ if(a==='sync'&&s===2)return advance(3,'清除旧覆盖 · 重新装载 '+cur().id,cur().cfg)
+ if(a==='ship'&&gate()&&s===4){
+  if(/\d{7,}|学号|手机号|密码|密钥|sk-/i.test(db.brief))return toast('留言将随包导出，请去掉敏感信息。')
+  if(db.brief.trim().length<12)return toast('请写下至少 12 字交接说明，包含故障、修复和回退条件。')
+  for(let i=2;i<=5;i++){
+   let results=regress(cur().cfg).concat(supplemental())
+   if(!results.every(r=>r.pass))return toast(i+' 号塔异常，已阻止交付。')
+   db.events.push({msg:i+' 号塔 · 7/7',cfg:cur().cfg,results})
+  }
+  return advance(5,'v1.1.1 全量交付 · 五塔同步',cur().cfg)
+ }
+ if(a==='transfer')return transfer()
+ if(a.startsWith('quiz')){
+  let q=quiz[db.transfer.length]
+  if(j!==q[2]){$('why').innerHTML=info(q[3]);return}
+  db.transfer.push(q[1][j]);save('还书车 · '+q[1][j]);paint();return transfer()
+ }
+ paint(a==='trial')
+}
+document.addEventListener('click',e=>{let b=e.target.closest('button[data-do]');if(b&&!b.disabled)act(b.dataset.do)})
+document.addEventListener('input',e=>{let k=e.target.id;if(k==='msg'||k==='brief'){db[k]=e.target.value;save()}})
+paint();sizeArt();requestAnimationFrame(art);new ResizeObserver(sizeArt).observe(document.querySelector('.horizon'))
+if(parent.location.host==='127.0.0.1:18780')fetch('/4/status').then(r=>r.json()).then(d=>models=d.models||[]).catch(()=>{})
+
+
+// 在同一秒表上插值重放两个版本。位置来自飞行和返航工具记录。
+function flightFrame(r,t){
+ let prev=r.log[0],returned='',pos=0,desc='准备出港'
+ for(let next of r.log.slice(1)){
+  let end=pos
+  if(next.tool==='fly')end=maps.storm.find(a=>a[0]===next.detail)?.[2]??0
+  if(next.tool==='return')end=0
+  if(next.time>t){
+   let f=(t-prev.time)/(next.time-prev.time)
+   pos=pos+(end-pos)*f
+   desc=next.tool==='charge'?'靠港充电':next.tool==='return'?next.detail+' 返航':'飞往 '+next.detail
+   break
+  }
+  if(next.tool==='return')returned+=next.detail
+  pos=end;prev=next
+ }
+ if(t>=r.time)desc=prev.tool==='stop'?'中断':r.saved==='ABC'?'全部归港':'漏接'
+ return {pos,desc,returned:returned||'—'}
+}
+let playback=0
+function replay(start=false){
+ let node=$('scrub')
+ if(!node)return
+ let trial=runAgent(db.draft),base=runAgent(stable),total=Math.max(trial.time,base.time),last=0
+ node.max=total
+ let time=start?0:total,token=++playback,playing=start
+ function display(){
+  node.value=time;$('second').textContent=time.toFixed(1)+' s'
+  $('pause').textContent=playing?'暂停':time>=total?'重播':'继续'
+  ;[base,trial].forEach((r,i)=>{
+   let f=flightFrame(r,time)
+   $('plane'+i).style.left=f.pos/6*100+'%'
+   $('desc'+i).textContent=f.desc+' · '+f.returned
+  })
+ }
+ function tick(ts){
+  if(!node.isConnected||token!==playback||!playing)return
+  if(last)time=Math.min(total,time+(ts-last)*.005)
+  last=ts
+  if(time>=total)playing=false
+  display()
+  if(playing)requestAnimationFrame(tick)
+ }
+ node.oninput=()=>{playing=false;time=+node.value;display()}
+ $('pause').onclick=()=>{
+  if(time>=total)time=0
+  playing=!playing;last=0;display()
+  if(playing)requestAnimationFrame(tick)
+ }
+ display();if(playing)requestAnimationFrame(tick)
+}
+function race(){
+ return `<div class="race"><div class="row"><b>同图竞速　<span id="second"></span></b><button class="mini" id="pause">暂停</button></div>${['稳定 A','工作区'].map((t,i)=>`<div class="lane"><b>${t}</b><div><span id="plane${i}">${icon('ship',18)}</span></div><span id="desc${i}"></span></div>`).join('')}<input id="scrub" type="range" min="0" max="24" step="0.01" aria-label="拖动回放进度"><small>拖动秒表看往返航程　·　右侧字母为已归港的小鲸</small></div>`
+}
+function extra(){
+ pop('加试 · 设计第八个用例',`<p>有人悄悄把充电判断的 <code>&lt;</code> 改成了 <code>&lt;=</code>。它竟然通过了原来的七项测试。你能设计一个有区分力的输入吗？</p>
+ <div class="row"><label>单程耗电<select id="cost8">${[2,3,4,5,6].map(n=>`<option ${n===4?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label>出发电量<select id="power8">${Array.from({length:15},(_,n)=>`<option ${n===10?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label>预期充电<select id="expect8"><option value="0">0 次</option><option value="1">1 次</option></select></label></div>
+ ${btn('extraRun','对照三份实现','go','play')}<div id="extraOut"></div>`)
+}
+function extraRun(){
+ let energy=+$('power8').value,cost=+$('cost8').value,expected=+$('expect8').value
+ let probe={...fixed,charge:'energy <= 2 * cost'}
+ let trip=[fixed,probe,cur().cfg].map(cfg=>{
+  let charges=Number(compile(cfg.charge).run({energy,cost,wind:0}))
+  let left=(charges?14:energy)-2*cost
+  return {charges,left,pass:charges===expected&&left>=0}
+ })
+ let good=trip[0].pass&&!trip[1].pass
+ let msg=!trip[0].pass?'预期要兼顾安全和节能。先算来回要用多少电，足够就不应充电。':!good?'两个条件在这里结果相同。试着让电量刚好够往返。':trip[2].pass?'命中边界！这个用例能拦住多充一次的改动。已加入后续提交的复测清单。':'命中边界，你的版本也暴露了问题！发布已锁定，请修改充电条件，提交新版本并复验。'
+ $('extraOut').innerHTML=info('变异副本常规回归　'+regress(probe).filter(r=>r.pass).length+'/7')+trip.map((r,i)=>`<div class="record">${['参考实现 <','变异副本 ≤',cur().id][i]}　·　充电 ${r.charges} 次，${r.left<0?'无法返航':'剩余 '+r.left+' 格'}　${r.pass?'通过':'失败'}</div>`).join('')+info(msg)
+ ;(db.extra??=[]).push({version:cur().id,energy,cost,expected,trip,good})
+ paint();save('第八项探索 · '+cur().id+' '+(good?'发现边界':'继续找反例'))
+}
+
+
+</script></body></html>

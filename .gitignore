@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.log
+*.zip
+.env*
+.vscode/
+.idea/
+*??*.json
+*???*.json
+*??*.json

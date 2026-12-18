@@ -1,0 +1,810 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鲸语电台 · 第五关 | 鲸灯群岛</title><style>*{box-sizing:border-box}:root{--ink:#22243c;--aqua:#70edda;--gold:#ffc66d;--muted:#afbeda;--paper:#fff8e7;color:#f7f6ff;background:#101830;font:15px/1.6 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 25% 15%,#344268,#171f40 50%,#111a34 80%)}button,input,textarea,select{font:inherit;color:inherit}button{display:inline-flex;gap:7px;align-items:center;justify-content:center;cursor:pointer;border-radius:10px;padding:9px 14px;background:#ffffff09;border:1px solid #8196bd64;font-weight:700;line-height:1.45;transition:.16s}button:hover:enabled{transform:translateY(-2px);background:#7995b632;border-color:currentColor}button:active:enabled{transform:translateY(1px)}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #fd9438;outline-offset:2px}a{color:inherit}a.brand{text-decoration:none}.icon{flex:none;vertical-align:-.22em}.sr{clip-path:inset(50%);width:1px;height:1px;position:absolute}p,h1,h2,h3{margin:0}p{margin:14px 0;line-height:1.72}small,.fine{display:block;font-size:13px;color:var(--muted)}.wrap{width:min(1240px,92%);margin:auto}header{background:#0c1831;border-bottom:1px solid #425175}.bar,.brand,nav,#tools,.row,.hero,#profile,#profile span,.foot,h2,.actions,.track,.compose,.samples,.counter,.drive,.switches,.ribbon,.chips,.take,.draw,.lane,.pred{display:flex;align-items:center}.bar,.row,.foot,.switches,.samples,.take,.compose{justify-content:space-between;gap:10px}.bar{height:68px}.brand{font-weight:900;font-size:20px;line-height:1.2;letter-spacing:2px;gap:10px}.brand small{font:600 10px/1.6 system-ui;letter-spacing:1.1px;margin-top:3px}nav{height:100%;gap:clamp(4px,1.6vw,28px)}nav button,.flat{border:0;background:transparent;padding:7px;font-size:14px;color:#c2cce3}nav button{position:relative;height:100%;white-space:nowrap}nav b{font:700 13px monospace;color:#91a4c6}nav .active,nav .active b{color:var(--aqua)}nav .active:after{content:'';height:3px;background:currentColor;position:absolute;left:0;right:0;bottom:0;box-shadow:0 0 15px #63f0e4a6}
+.sky{height:clamp(160px,23vh,228px);position:relative;overflow:hidden;border-bottom:1px solid #635c89}#sky,.sky:after{position:absolute;inset:0;width:100%;height:100%}.sky:after{content:'';background:linear-gradient(90deg,#131c3bf9,#1c2044f2 21%,#202044a8 38%,transparent 59%),linear-gradient(0deg,#0d163753,transparent 24%)}.hero{height:100%;position:relative;z-index:1}.eyebrow{font-size:13px;font-weight:bold;letter-spacing:1.4px;color:#ffcf8a}.eyebrow i{display:inline-block;vertical-align:1px;border-radius:50%;width:7px;height:7px;background:#ffad60;box-shadow:0 0 9px #ffac50;margin-right:6px}h1{color:#fff4d7;font-size:clamp(36px,3.7vw,56px);line-height:1.3;letter-spacing:2px;margin:4px 0 7px;text-shadow:0 4px 0 #242043}#lead p{font-size:16px;margin:0;color:#ece8fa;max-width:46vw}#profile{position:absolute;right:0;top:14px;gap:7px;flex-direction:column;align-items:end}#profile span,#profile button{background:#0e173ada;color:#e0e5f8;border:1px solid #8184b680;border-radius:24px;gap:6px;padding:5px 12px;font-size:12px;font-weight:bold}#profile b,#profile svg{color:var(--gold);font-size:16px}
+main.wrap{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);padding:21px 0;gap:20px;align-items:start}section{min-width:0;padding:clamp(17px,1.65vw,26px);border-radius:20px;border:1px solid #42527e;box-shadow:0 16px 46px #050a2045}h2{font-size:22px;gap:10px;line-height:1.35;letter-spacing:.3px}.console{background:linear-gradient(137deg,#223158,#152241)}.console h2 svg{color:var(--aqua)}.paper{color:var(--ink);--muted:#62687a;background:linear-gradient(145deg,#fffbed,#fff2d9);border-color:#fffce9}.pill{background:#70ebdd10;color:var(--aqua);border:1px solid #68efcd47;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700}.paper .pill{background:#f0e5cf;color:#795434;border-color:#ebdabe}.paper button{background:#fffdf5;border-color:#d6ccb7}.paper button:hover:enabled{border-color:#248879;background:#effff7}.paper .chosen,.paper .chosen:hover:enabled,.track .chosen{background:#d7f6e9;color:#096356;border-color:#239485;box-shadow:inset 0 0 0 1px #239485}.console .track .chosen{background:#65ebcb1c;color:var(--aqua);border-color:#64d9c3;box-shadow:none}.track,.actions,.compose,.pred{gap:9px;flex-wrap:wrap;margin:15px 0 0}.track button,.pred button{flex:1}.track button{padding:12px 8px}.step,.note,.dark,.receipt,.freq{background:#efe6d3;margin:16px 0;padding:15px 17px;border-radius:13px;line-height:1.74;overflow-wrap:anywhere}.note{font-size:14px}.note.pass{background:#d6f2df;color:#155a45}.step p{margin:6px 0 0;font-size:14px}.step b{color:#854b29}.step svg{color:#bc6429}.console .note,.dark,.freq{background:#0b1835;color:#eef7ff;--muted:#abbcd6}.mini{font-size:13px;padding:7px 10px}.mini svg,.foot svg{width:15px;height:15px}.paper button.go,.go{display:flex;min-height:48px;margin:17px 0 6px;width:100%;color:#3f260c;background:#ffbf5e;box-shadow:0 4px 0 #d28a38;border:none;font-size:16px;gap:16px}.paper button.go:hover:enabled{background:#ffd080}.foot{font-size:13px;color:#97accd;padding:0 0 22px}.foot button{font-size:13px}
+.deck{background:linear-gradient(175deg,#dc9260,#974b36 40%,#7b3724);margin:17px auto 16px;padding:9px;border:1px solid #ffbd80;border-radius:19px;box-shadow:0 6px 0 #582b29,0 10px 16px #07112d73;position:relative}.machine{border-radius:12px;background:linear-gradient(#5ab1ad,#337b86 63%,#225867);padding:10px;border:2px solid #372939;box-shadow:inset 0 2px #a2e6d8}.case{position:relative;border-radius:10px;background:repeating-linear-gradient(0deg,#14253b 0 2px,#102139 3px 4px);border:3px solid #173547;box-shadow:0 1px #89c1bf,inset 0 4px 16px #0a1125;padding:10px 6% 17px}.drive{justify-content:space-between;gap:3%;position:relative;z-index:1}.reel{width:27%;aspect-ratio:1;border-radius:100%;padding:5px;background:conic-gradient(#e7d4b5,#988a87,#fff0cc,#bcb3a4,#fff1d4,#b39981,#e7d4b5);box-shadow:0 6px 8px #070e23,0 0 0 3px #071025}.wheel{position:relative;background:radial-gradient(#8a6856 0 25%,#664535 25% 27%,#322332 27% 44%,#1a1932 45% 62%,#b5a597 63% 65%,#e3cdb0 66%);border-radius:100%;width:100%;height:100%;animation:spin 10s linear infinite}.wheel i{width:20%;height:45%;background:linear-gradient(90deg,#d9c6a9,#ffe2b8);position:absolute;left:40%;top:5%;transform-origin:center bottom;clip-path:polygon(16% 0,84% 0,100% 100%,0 100%)}.wheel b{position:absolute;border-radius:50%;inset:33%;background:radial-gradient(#152139 0 14%,#9e836b 16% 24%,#f8dcae 26% 35%,#d0b192 36% 59%,#503c3d 60% 63%,#efce9d 64%)}.headunit{width:38%;padding:10px 0;text-align:center;color:#ffc87f;font:800 clamp(10px,.88vw,14px) monospace}.headunit small{color:#73e4c9;font-size:12px}.meter{display:flex;justify-content:center;align-items:end;gap:3px;height:42px;border:1px solid #3d6a74;border-radius:6px;background:#112741;margin:9px 0 5px;padding:3px 7px}.meter i{background:linear-gradient(#ffd980 20%,#60e2c5 22%);height:var(--h);width:4%;border-radius:2px;animation:beat .65s ease-in-out infinite alternate;transform-origin:bottom}.tape{height:16px;width:70%;position:absolute;bottom:9px;left:15%;background:#966655;border:1px solid #62332d;box-shadow:inset 0 3px #ad7257}.switches{height:33px;margin:8px 9px 0}.switches i{background:conic-gradient(#f4e4c6,#75675a,#ffedc6,#877064,#f8e9c7);border:2px solid #143044;box-shadow:0 2px 0 #172e44;width:30px;height:30px;border-radius:50%}.switches i:before{content:'';display:block;width:3px;height:12px;background:#533c3b;margin:auto;transform:rotate(-20deg)}.switches span{width:21%;background:repeating-linear-gradient(90deg,#193e50 0 3px,transparent 3px 6px);height:16px}.switches b{font:700 14px monospace;border-radius:5px;padding:3px 12px;background:linear-gradient(#fff2d7,#dcc29d);color:#342d38;box-shadow:0 3px #352938;white-space:nowrap}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes beat{to{transform:scaleY(.33)}}
+.strip{padding:17px 10px;margin-top:19px;background:radial-gradient(circle,#101935 2px,transparent 2.7px) left top/13px 11px repeat-x,radial-gradient(circle,#101935 2px,transparent 2.7px) left bottom/13px 11px repeat-x,#fae6bb;color:#252239;border-radius:7px;box-shadow:0 4px 0 #9a7459}.ribbon{justify-content:center;gap:1px}.ribbon span{flex:0 1 33px;text-align:center;font-size:clamp(18px,1.75vw,26px);font-weight:800}.joint{min-width:0;flex:0 1 28px;height:38px;padding:0;border:1px dashed #c89459;background:#edce95;color:#804722;font-size:16px;border-radius:6px}.joint.split,.joint.split:disabled{background:#1f757c;color:white;opacity:1;border-color:#0a5658}.joint.bad{background:#bc4245}.counter,.chips{justify-content:center;gap:7px;margin-top:14px;flex-wrap:wrap;min-height:40px}.counter b{color:var(--gold);font-size:20px}.chips b{color:var(--aqua);text-align:center;padding:3px 9px;background:#0f1933;border-radius:6px}.chips small{font:12px monospace;color:#bfcee6}
+.ticker{margin:18px 0;padding:18px;border:1px solid #40677d;background:#0b1b34;border-radius:10px;display:flex;flex-wrap:wrap;gap:5px}.ticker span,.ticker b{padding:4px 7px;background:#264268;border-radius:5px;font-size:17px}.ticker b{color:#142137;background:var(--gold)}.ticker i{width:3px;background:var(--aqua);animation:beat .6s infinite alternate}.barItem,.barItem:disabled{display:grid;width:100%;grid-template-columns:25px minmax(64px,1fr) 2.4fr 74px 18px;gap:9px;opacity:1;align-items:center;margin:8px 0;padding:13px 11px;text-align:left}.barItem>div{background:#101932;border-radius:12px;overflow:hidden}.barItem i{display:block;background:linear-gradient(90deg,#1ca79c,#91ffdb);height:12px;border-radius:9px;animation:expand .35s;transform-origin:left}.barItem strong{color:#ffd789;font:700 15px monospace}.barItem b{overflow-wrap:anywhere}.take{border-bottom:1px solid #decfb3;padding:7px 0;font-size:14px}.dark .barItem{background:#243452;border-color:#446286}.dark .barItem:disabled{color:#e5faff}.draw{margin:18px 0;gap:12%;justify-content:center}.flask{width:43%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 30%,#76c8cc73,#142846 70%);border:7px double #72b2c7;box-shadow:0 0 0 6px #0e1d37,inset 10px 4px 25px #45bab780;position:relative}.rotor{position:absolute;inset:5%}.flask span{position:absolute;inset:40%;display:grid;place-items:center;color:#a67c52;background:#fee4b4;border:4px solid #ac7040;border-radius:50%;font-size:22px}.orb{position:absolute;width:32%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:23px;color:#3e2b34;background:radial-gradient(circle at 30% 22%,#fffbd6,#ffb348 48%,#c96334 88%);box-shadow:0 5px 11px #0c1535}.ball0{top:0;left:34%}.ball1{right:0;top:34%}.ball2{bottom:0;left:34%}.ball3{left:0;top:34%;background:radial-gradient(circle at 30% 22%,#d9ffff,#69e3d5 48%,#289dba 88%)}.turn .rotor{animation:spin .31s 2 ease-in-out}.device{text-align:center}.device strong{display:block;font-size:32px;color:var(--gold)}.push{font-size:18px;border:2px solid #ffc89f;background:#cf493d;border-radius:24px;padding:10px 20px;margin-top:15px;box-shadow:0 5px 0 #87312c}.samples{margin:18px 0}.samples>div{flex:1;text-align:center;border-radius:10px;background:#0f1b38;color:#8498bb;font-size:22px;padding:8px}.samples .B,.samples .C{background:var(--gold);color:#1b2439;animation:beat .4s reverse}.samples .C{background:var(--aqua)}.pred button{padding:9px 7px}.letter{width:100%;padding:15px;color:#9a432d}.receipt{background:#fffaf1;border:2px dashed #d6b38b}.receipt b{font-size:19px;color:#227665}.hist{display:flex;gap:5px;align-items:end;margin:12px auto 4px;font:12px monospace}.hist div{flex:1;text-align:center}.hist i{margin:4px auto;display:block;width:90%;background:var(--aqua);border-radius:4px;animation:beat .4s reverse;transform-origin:bottom}
+.freq{text-align:center;margin:18px 0;padding:25px 15px;background:repeating-linear-gradient(90deg,#202f4b80 0 1px,transparent 1px 14px),#0e1a32}.freq strong{display:block;color:var(--gold);font-size:52px}.freq b{color:var(--aqua)}.broadcast{margin:18px 0}.broadcast p{font-size:14px;color:#c1d2e6}.channel{width:100%;justify-content:space-between;margin-top:7px;padding:11px 13px}.safe{color:var(--aqua);background:#64ebcb0b}.oops{color:#ffc087;border-color:#d17e4c;background:#92462f4d}.config{display:grid;grid-template-columns:1fr .85fr .85fr;align-items:center;gap:8px;margin:10px 0}.config button{font-size:14px;padding:9px 4px}.config b{font-size:14px}.configs{margin:15px 0}.soundline{position:relative;background:#0f1831;padding:13px}.soundline i{display:block;background:var(--aqua);height:5px;margin-top:8px;animation:expand .3s ease-out;transform-origin:left}.soundline .wrong{background:orange}@keyframes expand{from{transform:scaleX(0)}}
+label{display:block;margin-top:14px;font-weight:bold}select,textarea,input{width:100%;border:1px solid #d1c4ab;border-radius:9px;background:#fffcf4;padding:10px;color:var(--ink);font:inherit;margin:7px 0}textarea{min-height:94px;display:block;resize:vertical}.compose{margin-top:0}.compose select{width:55%;flex-grow:1;margin:0;padding:6px;font-size:14px}.log>div,.event{border-bottom:1px solid #8b8fa444;padding:6px 0}.log small{display:inline}.answer{width:100%;display:block;margin:8px 0}.awards span{flex:auto;text-align:center}.event{font-size:14px;overflow-wrap:anywhere}pre{color:#c4fff0;background:#13243e;border-radius:10px;padding:15px;font:14px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+dialog{border:none;max-height:91dvh;width:min(94%,640px);border-radius:20px;padding:0;background:none;box-shadow:0 28px 80px #040e28b0}dialog::backdrop{background:#050c24bd;backdrop-filter:blur(5px)}dialog section{box-shadow:none}dialog small{overflow-wrap:anywhere}#toast{position:fixed;bottom:20px;left:50%;translate:-50% 0;max-width:92%;width:max-content;pointer-events:none;background:#ffdf97;color:var(--ink);padding:12px 20px;opacity:0;transition:opacity .2s;box-shadow:0 6px 24px #0005;border-radius:12px;font-weight:bold}#toast.show{opacity:1}
+@media(max-width:1120px){.wrap{width:95%}nav{gap:3px}.brand{font-size:17px;gap:5px}nav button,.flat{font-size:13px}.hero #lead p{font-size:14px}.wrap#work{gap:13px}.case{padding:10px 4% 16px}.reel{width:29%}.track button{font-size:14px}.paper .actions{gap:6px}.mini{padding:7px 8px}.barItem,.barItem:disabled{grid-template-columns:19px minmax(52px,1fr) 1.65fr 65px 14px}}
+@media(max-width:920px){.bar{flex-wrap:wrap;height:auto;padding-top:9px;gap:3px}nav{width:100%;order:3;height:44px;justify-content:space-around}.bar,.hero,main.wrap,.foot{width:92%}main.wrap{grid-template-columns:1fr;max-width:700px}#lead p{max-width:47vw}.foot{flex-wrap:wrap}.sky:after{background:linear-gradient(90deg,#121e40,#1f2046bd 41%,transparent 70%)}#profile{top:8px}#profile span,#profile button{font-size:11px;padding:3px 8px}.pred button{padding:8px 4px}}
+@media(max-width:675px){h1{font-size:28px;letter-spacing:0;max-width:61vw}#lead p{max-width:58vw}.hero #lead p{font-size:13px}.brand{font-size:16px}.brand small{font-size:8px}.brand svg{width:36px}.eyebrow{font-size:10px;letter-spacing:.2px}.bar,.hero,main.wrap,.foot{width:94%}nav button{font-size:12px;gap:3px;padding:3px}nav b{font-size:10px}.sky{height:164px}#profile{gap:3px}#profile span,#profile button{font-size:10px;padding:2px 6px}#profile svg{height:13px;width:13px}#profile b{font-size:12px}#profile button{max-width:115px}section{padding:14px;border-radius:16px}h2{font-size:18px;gap:6px}.pill{font-size:11px;padding:4px 6px}.deck{padding:6px}.machine{padding:6px}.switches{margin:4px 4px 0;height:26px}.switches span{width:13%}.switches i{width:22px;height:22px}.switches b{font-size:11px;padding:3px 6px}.headunit{font-size:8px;padding:2px 0}.headunit small{font-size:9px}.meter{gap:2px;height:25px;margin:5px 0;overflow:hidden}.reel{padding:3px}.case{padding:7px 3% 10px}.tape{height:7px;bottom:5px}.strip{padding:13px 3px}.ribbon span{font-size:16px}.joint{height:32px;font-size:12px}.counter{font-size:13px}.chips{gap:4px}.chips b{font-size:14px;padding:3px 5px}.chips small{font-size:10px}main.wrap{padding:12px 0}.track button{font-size:12px;padding:10px 4px}.barItem,.barItem:disabled{grid-template-columns:18px 54px 1fr 56px 12px;gap:5px;padding:10px 5px}.barItem strong{font-size:13px}.barItem b{font-size:14px}.flask{width:49%}.draw{gap:6%}.actions button{font-size:13px;padding:8px}.config b,.config button{font-size:12px}.ticker span,.ticker b{font-size:14px}.foot .flat{font-size:12px;padding:5px}.orb{font-size:16px}.samples{gap:6px}.take{font-size:12px}.compose select{max-width:59%}}
+@media(max-width:380px){nav b{display:none}#tools .flat{padding:4px}.foot svg{display:none}.pred{gap:4px}.case{padding:5px}.switches span{display:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.keys{display:flex;gap:2px;background:#262038;padding:2px;border-radius:6px}.keys button{padding:2px 11px;border:0;border-radius:3px;color:#362c38;background:linear-gradient(#fff5d5,#d7bc97);font:bold 14px/1.4 system-ui;box-shadow:0 3px 0 #5e3f35}.keys button:hover:enabled{background:#ffe79c;color:#211f38}.ribbon .pulse{background:#145f6e;color:#fff4be;border-radius:5px;box-shadow:0 0 0 2px #145f6e}.still .wheel,.still .meter i{animation-play-state:paused}.still .meter i{opacity:.4}#deckState{font-family:monospace}
+@media(max-width:680px){.keys button{font-size:11px;padding:1px 7px}.switches span{width:12%}.headunit small{font-size:9px}}
+</style></head>
+<body><header><div class="wrap bar"><a class="brand" href="#" title="航线地图"><svg width="48" height="40" viewBox="0 0 54 42"><path d="M2 22Q5 8 22 12Q35 16 40 13Q39 6 35 5Q44 3 46 10Q48 5 54 6Q53 13 46 15Q43 34 19 34Q1 33 2 22" fill="#75dfcf"/><path d="M3 24Q19 33 40 23Q31 36 15 33Q6 32 3 24" fill="#fff4da"/><circle cx="12" cy="20" r="2" fill="#0c283f"/><path d="M17 1L19 5L23 6L19 7L17 11L15 7L11 6L15 5Z" fill="#ffcc69"/></svg><div>鲸灯群岛<small>AI AGENT　/　模块 02</small></div></a><nav id="nav"></nav><div id="tools"></div></div></header>
+<div class="sky"><canvas id="sky"></canvas><div class="wrap hero"><div id="lead"></div><div id="profile"></div></div></div>
+<main class="wrap" id="work"></main>
+<div class="wrap foot" id="foot"></div>
+<dialog id="dialog"></dialog><div id="toast" role="status"></div>
+<script>
+const locker8={getItem:()=>null,setItem:()=>{},removeItem:()=>{}},onboard=JSON.parse(parent.loadKit(window)),prior=JSON.parse(parent.readCabin(window)||'null')
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-do],a.brand')
+ if(!b)return
+ const a=b.dataset.do
+ if(b.matches('a.brand')||['boat','ship','personal','return','sample','use5','teachBoat'].includes(a)||(!onboard.teacher&&/^demo/.test(a))){
+ e.preventDefault();e.stopImmediatePropagation()
+ if(b.matches('a.brand'))return parent.homePort()
+ if(['personal','return'].includes(a))return parent.refreshCabin()
+ if(['ship','boat'].includes(a)){document.querySelector('dialog[open]')?.close();return parent.cargo()}
+ parent.notice('请在航图使用独立演示档案。')
+ }
+},true)
+if(!onboard.teacher)document.head.insertAdjacentHTML('beforeend','<style>[data-do^="demo"]{display:none!important}</style>')
+const $=id=>document.getElementById(id)
+const icons={book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',list:'M8 4H4V22H20V4H16M8 2H16V6H8ZM8 11H16M8 16H14',sound:'M3 8H7L13 3V21L7 16H3ZM16 9Q19 12 16 15M19 5Q25 12 19 19',mute:'M3 8H7L13 3V21L7 16H3ZM16 9L22 15M22 9L16 15',cut:'M9 6a3 3 0 1 1-6 0a3 3 0 1 1 6 0M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M8 8l13 12M8 16L21 4',tick:'M3 12l6 6 12-13',x:'M5 5l14 14m0-14L5 19',next:'M3 12H21M14 5L21 12L14 19',back:'M21 12H3L10 5M3 12L10 19',shield:'M12 2L3 6V11Q4 19 12 22Q20 19 21 11V6ZM8 11L11 14L16 8',save:'M12 3V16M6 10 12 16 18 10M3 16V21H21V16',up:'M5 15L12 8L19 15',down:'M5 9L12 16L19 9',glass:'M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0m-2 6 6 6',ship:'M2 15H22L18 21H6ZM6 15V9H18V15M9 9V3H15V9',eye:'M2 12Q12 -4 22 12Q12 28 2 12Z M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0',scan:'M2 12h2m2-4v8m4-13v18m4-15v12m4-10v8m3-4h1',skip:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M8 12H16',badge:'M19 9a7 7 0 1 1-14 0a7 7 0 1 1 14 0M8 15L6 22L12 19L18 22L16 15M12 6V12M9 9H15',undo:'M3 4V10H9M3 10a9 9 0 1 1 2 9',code:'M8 6 2 12 8 18M16 6 22 12 16 18M14 3 10 21',bulb:'M9 17H15C15 13 19 14 19 9A7 7 0 1 0 5 9C5 14 9 13 9 17M9 21H15'}
+const icon=(k,s=18)=>k?`<svg class="icon" width="${s}" height="${s}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="${icons[k]}"></path></svg>`:''
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const tau=2*Math.PI,cos=Math.cos,sin=Math.sin
+function rng(seed){return ()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)}
+function at(x,y,s=1,angle=0){c.save();c.translate(x,y);c.rotate(angle);c.scale(s,s)}
+function back(){c.restore()}
+function rect(x,y,w,h,fill,r=0){c.fillStyle=fill;if(!r)c.fillRect(x,y,w,h);else{c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}}
+function oval(x,y,w,h,fill,angle=0){c.beginPath();c.ellipse(x,y,w,h,angle,0,tau);c.fillStyle=fill;c.fill()}
+function path(d,fill,line,w=1){let p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke(p)}}
+function poly(pts,fill,line,w=1){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke()}}
+function gradient(y,z,colors){let g=c.createLinearGradient(0,y,0,z);colors.forEach((x,i)=>g.addColorStop(i/(colors.length-1),x));return g}
+function glow(x,y,r,color){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');oval(x,y,r,r,g)}
+function star(x,y,s,col){at(x,y,s);path('M0 -1Q.1 -.1 .8 0Q.1 .1 0 1Q-.1 .1 -.8 0Q-.1 -.1 0 -1',col);back()}
+function text(t,x,y,size=15,color='#fff',align='center',bold=700){c.fillStyle=color;c.font=bold+' '+size+'px "HarmonyOS Sans SC","Microsoft YaHei",sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillText(t,x,y)}
+function line(x,y,u,v,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function pine(x,y,s,deep=null){at(x,y,s);rect(-1.7,-15,3.4,16,'#192743')
+ for(let k=0;k<3;k++){let Y=-6-k*11,w=12-2.6*k
+ poly([[-w,Y],[0,Y-24+k*3],[w,Y],[2,Y-3]],deep||['#0e3951','#0d505e','#136473'][k])
+ if(!deep)poly([[-w,Y],[0,Y-24+k*3],[-2,Y-7]],['#278278','#35a18a','#5fceb1'][k])}back()}
+function rock(x,y,s,seed){
+ const r=rng(seed)
+ at(x,y,s)
+ oval(0,17,99,24,'#051e3b77');oval(3,15,91,20,'#4ee7d838')
+ for(let k=0;k<25;k++){
+  let z=r()*tau;oval(cos(z)*82,14+sin(z)*20,r()*12+1,1.5,'#87f8ef94')
+ }
+ let top=[],bot=[]
+ for(let i=0;i<18;i++){
+  let a=i/18*tau,R=72+r()*9,u=R*cos(a),v=R*.31*sin(a)
+  top.push([u,v]);bot.push([u*(.8+r()*.14),v*.62+12+r()*12])
+ }
+ for(let i=0;i<9;i++)poly([top[i],top[i+1],bot[i+1],bot[i]],['#173953','#1d3e60','#214a68','#1b3557','#102c50'][i%5])
+ poly(top,'#38958b','#73dbbc',1.8)
+ for(let k=0;k<34;k++){
+  let a=r()*tau,d=r()**.6
+  oval(cos(a)*58*d,sin(a)*15*d,9+r()*9,3+r()*3,['#65b68c','#77c48e','#369b89','#309584'][k%4])
+ }
+ pine(-48,0,1.12);pine(-33,-5,.76);pine(52,-2,.82)
+ for(let k=0;k<18;k++){
+  let X=(k%2?1:-1)*(29+r()*32),Y=r()*12
+  oval(X,Y,r()*7+2,4,k%3?'#26665f':'#6ab778')
+  if(k%2)oval(X-2,Y-3,1.8,1.8,k%3?'#fbd874':'#ffe3ae')
+ }
+ back()
+}
+function tower(){
+ at(home.x,home.y)
+ rock(0,0,1.53,57)
+ pine(-79,-12,1.8);pine(-50,-6,1.1)
+ // 灯塔守望小屋
+ rect(-64,-44,52,40,'#eaa16d');rect(-40,-44,28,40,'#a95752')
+ poly([[-75,-41],[-48,-69],[-16,-69],[-4,-41]],'#253852','#90cbd5',2)
+ rect(-58,-32,10,14,'#ffe79b');rect(-42,-32,9,14,'#ffd87c');glow(-46,-26,27,'#ffaf4064')
+ at(-4,-5)
+ oval(0,0,39,10,'#334251')
+ poly([[-33,0],[-18,-115],[18,-115],[33,0]],gradient(-131,0,['#ffffdf','#ffddad']),'#312d43',2)
+ poly([[-28,-36],[-23,-66],[23,-66],[28,-36]],'#f05642')
+ poly([[7,-115],[18,-115],[33,0],[12,0]],'#702f4d66')
+ rect(-5,-93,10,15,'#203a58',4);rect(-6,-61,12,14,'#ffe68c',4);rect(-8,-24,16,26,'#344262',6);rect(-4,-18,8,18,'#ffc575',4)
+ rect(-28,-119,56,9,'#3c4860',2);rect(-19,-151,38,32,'#fff299')
+ for(let u of [-20,-11,8,18])rect(u,-151,3,33,'#553742')
+ rect(-30,-125,60,4,'#293f5d')
+ poly([[-28,-151],[0,-176],[28,-151]],'#e04d3c','#643341',2)
+ poly([[-27,-152],[-2,-175],[-9,-152]],'#ffbf77');rect(-1,-190,3,19,'#392a47');path('M0 -190Q10 -195 26 -184L0 -179Z','#ffa65d')
+ glow(0,-133,55,'#ffd67199');glow(0,-133,22,'#fffca8ef')
+ back();pine(44,-4,1.23);pine(65,2,.9)
+ path('M1 0L28 -3L55 5L70 5L44 15Z','#dfbf84')
+ for(let i=0;i<7;i++)rect(48+7*i,7,6.3,14,'#c68b5f')
+ for(let i=0;i<3;i++){rect(48+19*i,5,4,18,'#684648');oval(50+19*i,4,3,2,'#fadc94')}
+ back()
+}
+function whale(x,y,size,t,clr='sky'){
+ at(x,y,size,-.06+.06*sin(t*2))
+ const body=clr==='sky'?['#c0ffff','#5ae6fa','#3a8efa']:clr==='pink'?['#fff1fd','#f9a7db','#b073fa']:['#fff6bf','#ffb773','#e97485']
+ at(25,-1,1,.25*sin(t*3));path('M-10 -1 Q10 0 16 -15 Q15 -25 8 -28 Q24 -28 26 -18 Q33 -25 45 -21 Q38 -9 29 -10 Q19 10 -9 14Z',gradient(-30,19,body),'#d5ffff',1.6);back()
+ path('M-44 0 C-45 -26 -14 -32 7 -20 Q29 -4 39 -11 Q39 6 21 16 Q11 25 -14 23 Q-44 19 -44 0',gradient(-24,20,body),'#eaffff',2)
+ path('M-42 5Q-11 19 29 7C20 23 -33 32 -42 5','#fff9e4')
+ path('M-38 4Q-23 10 -15 4',null,'#295177',1.6)
+ oval(-23,-5,4.4,5,'#163452');oval(-24,-7,1.7,1.8,'#fff');oval(-29,2,4.1,2,'#ffacc2')
+ at(2,5,1,.24*sin(t*4));path('M-6 -2 Q-2 14 18 18 Q20 13 10 1',gradient(0,18,[body[1],body[2]]),'#dcffff',1.5);back()
+ for(let i=0;i<4;i++)oval(i*5-1,-15+i*1.8,2-i*.25,1.5,'#ffffffce')
+ for(let i=0;i<3;i++){let f=(t*.55+i*.32)%1;c.globalAlpha=(1-f)*.88;oval(-16+sin(i*32+f*4)*7,-29-f*27,2.4,2.4,'#bcf9ff')}back()
+}
+function vessel(x,y,t,dir=1,aim=0,shade='sun',alpha=1){
+ at(x,y+2.2*sin(t*3),.96,aim)
+ c.globalAlpha=alpha;c.scale(dir,1)
+ let gold=shade==='sun'?'#ffad42':'#43dacb'
+ line(-22,-9,-15,24,'#502d46',2);line(15,-12,10,19,'#502d46',2)
+ poly([[-16,14],[13,14],[22,8],[15,23],[-13,23]],'#ffd781','#382a41',2)
+ rect(-19,19,37,6,'#bc5942',3)
+ rect(-14,11,24,9,'#234052',4);for(let i=-9;i<10;i+=9)oval(i,15,2.2,2.2,'#fff3ab')
+ poly([[-17,-18],[-48,-33],[-45,-10],[-50,0],[-21,-3]],gold,'#4c334a',2)
+ oval(0,-15,40,25,gradient(-40,10,['#fff3ac',gold,'#d86c42']));path('M-40 -14 Q-38 -41 0 -40 Q35 -40 40 -15 Q38 9 3 10 Q-36 11 -40 -14Z',null,'#45344d',2)
+ path('M-14 -38Q-29 -14 -12 8L-1 10Q-15 -14 -1 -39Z','#fffada')
+ path('M8 -39Q-4 -17 9 8L15 7Q4 -15 15 -38Z','#fffae7')
+ oval(26,-14,12,14,'#fff2c1');oval(28,-14,10,11,'#123357');oval(31,-16,2,4,'#61f5f4')
+ path('M-28 -29Q-16 -38 2 -36',null,'#ffffda',2.4)
+ rect(-47,6,18,5,'#ffe6b0');oval(-48,8,3,14*Math.abs(cos(t*24))+.4,'#91f9fc');back()
+}
+
+
+const sky=$('sky'),home={x:1084,y:217}
+let c=sky.getContext('2d'),backdrop,painted=0
+function landscape(){
+ let w=sky.clientWidth,h=sky.clientHeight,r=rng(2401),d=Math.min(devicePixelRatio,2)
+ sky.width=w*d;sky.height=h*d
+ backdrop=document.createElement('canvas');backdrop.width=sky.width;backdrop.height=sky.height
+ let u=h/268,ox=w*(w<675?.85:.718)-903*u
+ c=backdrop.getContext('2d');c.setTransform(d*u,0,0,d*u,d*ox,0)
+ rect(-2100,-20,5600,300,gradient(-10,180,['#1a2759','#704584','#ec7e8a','#ffcf83']))
+ for(let j=0;j<169;j++)star(450+r()*1240,r()*118,r()*3,'#fff3df9c')
+ for(let j=0;j<53;j++){
+  let y=10+r()*132,x=330+r()*1380
+  rect(x,y,r()*145+25,1+r()*3,'#ffcccd46',3)
+ }
+ glow(985,136,153,'#ffb65094')
+ oval(985,143,67,67,'#ffda8b');oval(985,144,61,61,'#ffedaf')
+ for(let j=0;j<3;j++)for(let x=-280;x<2090;x+=r()*55+45){
+  let y=172+j*11,h=(55+r()*55)*Math.min(1,Math.abs(x-985)/190)
+  poly([[x-106,y],[x-49,y-h*.62],[x-34,y-h*.54],[x,y-h],[x+100,y]],['#b36181','#764e82','#373964'][j])
+  poly([[x,y-h],[x+71,y-h*.27],[x+26,y-h*.66],[x+7,y-h*.68]],['#ef9091','#ba6281','#794d80'][j])
+ }
+ rect(-2200,176,5800,155,gradient(175,274,['#cb7e9b','#473e7a','#132747']))
+ for(let j=0;j<1555;j++){
+  let x=r()*1730,y=178+r()*92
+  rect(x,y,3+r()*30,r()*2.2+.5,Math.abs(x-977)<r()*100?'#ffcb76':j%2?'#d49de64a':'#252d6359',3)
+ }
+ at(1109,208,.64);at(-home.x,-home.y);tower();back();back()
+ for(let j=0;j<80;j++){let x=1186+r()*479;pine(x,251-(x-1180)*.39,r()*2.1+1,'#101f40')}
+ at(749,213,.96)
+ rock(0,0,1.08,38)
+ for(let s of [-1,1]){
+  line(31*s,1,0,-160,'#171d40',7);line(31*s,1,0,-160,'#ff9391',2)
+  line(0,-134,67*s,0,'#343361',1.5)
+  for(let i=0;i<6;i++)line(s*(5+4.1*i),-131+21*i,-s*(9+4.1*i),-110+21*i,'#1c264b',3)
+  for(let i=0;i<3;i++)line(-17-6*i,-99+30*i,17+6*i,-99+30*i,'#ffd4b0',3)
+ }
+ rect(-4,-168,8,22,'#26395a');oval(0,-167,6,6,'#fff4d0')
+ rect(-44,-29,66,33,'#954868');poly([[-51,-25],[-13,-47],[27,-25]],'#272342','#ff9269',2)
+ for(let i=0;i<4;i++)rect(-36+i*13,-20,7,13,'#ffd36b',2)
+ back()
+ c=sky.getContext('2d');c.setTransform(d*u,0,0,d*u,d*ox,0)
+}
+function scenic(ts){
+ requestAnimationFrame(scenic)
+ if(document.hidden||ts-painted<40||$('dialog').open)return
+ painted=ts
+ let t=matchMedia('(prefers-reduced-motion: reduce)').matches?0:ts/1000
+ c.save();c.resetTransform();c.drawImage(backdrop,0,0);c.restore()
+ glow(749,53,23+sin(t*4)*6,'#ff9282')
+ for(let j=0;j<4;j++){
+  let f=(j*.25+t*.4)%1;c.globalAlpha=1-f
+  c.beginPath();c.arc(749,53,10+f*90,-1,1);c.strokeStyle='#fff9cc';c.lineWidth=2.5;c.stroke()
+ }
+ c.globalAlpha=1
+ at(894,151+sin(t*2)*6,1.66,-.18);whale(0,0,1,t);back()
+ at(1053,63+cos(t)*6,.78);vessel(0,0,t,-1,-.06);back()
+ for(let j=0;j<25;j++){let f=(t*.28+j/25)%1;star(820+j*11,214-95*f,4*sin(f*3.14),'#fff3c2')}
+ if(db.won)whale(996,215+sin(t*2)*3,.8,t,'pink')
+}
+
+const data={"source": "Qwen2.5-0.5B · GGUF", "meta": "Qwen2.5 0.5B Instruct", "hash": "sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515", "splits": [{"text": "鲸灯港今天开放。", "pieces": ["鲸", "灯", "港", "今天", "开放", "。"], "ids": [111712, 100183, 99734, 100644, 100713, 1773]}, {"text": "星帆号 Agent", "pieces": ["星", "帆", "号", " Agent"], "ids": [77419, 106414, 17992, 20713]}, {"text": "AI助手已上线", "pieces": ["AI", "助手", "已", "上线"], "ids": [15469, 110498, 36667, 105239]}], "paths": [{"text": "航行记录：昨天前往A岛，今天前往", "pieces": ["航行", "记录", "：", "昨天", "前往", "A", "岛", "，", "今天", "前往"], "ids": [114742, 65577, 5122, 104373, 104374, 32, 99825, 3837, 100644, 104374], "rows": [{"id": 33, "text": "B", "end": false, "p": 0.9440377060713974, "next": [{"id": 99825, "text": "岛", "end": false, "p": 0.9947487227538038, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.583927165029517}, {"id": 1773, "text": "。", "end": false, "p": 0.24856387931919546}, {"id": 37945, "text": "，请", "end": false, "p": 0.05214775164078386}]}, {"id": 113523, "text": "岛上", "end": false, "p": 0.0015841473572984284, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.5839487680960733}, {"id": 1773, "text": "。", "end": false, "p": 0.2502232351496055}, {"id": 37945, "text": "，请", "end": false, "p": 0.025754929431825346}]}, {"id": 115792, "text": "岛屿", "end": false, "p": 0.0011255140964749521, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.5710793398568064}, {"id": 1773, "text": "。", "end": false, "p": 0.25340573740928535}, {"id": 37945, "text": "，请", "end": false, "p": 0.03470746522444858}]}]}, {"id": 32, "text": "A", "end": false, "p": 0.017343468127107735, "next": [{"id": 99825, "text": "岛", "end": false, "p": 0.9879639668426836, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.4217627442640961}, {"id": 1773, "text": "。", "end": false, "p": 0.2098528864901583}, {"id": 9370, "text": "的", "end": false, "p": 0.06390283327850718}]}, {"id": 113523, "text": "岛上", "end": false, "p": 0.003126963679097572, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.356948931920368}, {"id": 1773, "text": "。", "end": false, "p": 0.15893683795923985}, {"id": 8997, "text": "。\n", "end": false, "p": 0.029236846796091495}]}, {"id": 115792, "text": "岛屿", "end": false, "p": 0.002348462480227634, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.4505777222026156}, {"id": 1773, "text": "。", "end": false, "p": 0.21832486369647092}, {"id": 9370, "text": "的", "end": false, "p": 0.04660158174468982}]}]}, {"id": 34, "text": "C", "end": false, "p": 0.014240819568818201, "next": [{"id": 99825, "text": "岛", "end": false, "p": 0.9796146929171097, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.591305700905954}, {"id": 1773, "text": "。", "end": false, "p": 0.2136491967415958}, {"id": 37945, "text": "，请", "end": false, "p": 0.05878822460585302}]}, {"id": 29490, "text": "地", "end": false, "p": 0.003194051408786893, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.6116577914038762}, {"id": 1773, "text": "。", "end": false, "p": 0.23749648785967795}, {"id": 24968, "text": "；", "end": false, "p": 0.023390442950616413}]}, {"id": 115792, "text": "岛屿", "end": false, "p": 0.002865475632797832, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.5692493462116855}, {"id": 1773, "text": "。", "end": false, "p": 0.24437900897302028}, {"id": 37945, "text": "，请", "end": false, "p": 0.035801839742179174}]}]}]}, {"text": "航行记录：昨天前往B岛，今天前往", "pieces": ["航行", "记录", "：", "昨天", "前往", "B", "岛", "，", "今天", "前往"], "ids": [114742, 65577, 5122, 104373, 104374, 33, 99825, 3837, 100644, 104374], "rows": [{"id": 34, "text": "C", "end": false, "p": 0.6042790845507153, "next": [{"id": 99825, "text": "岛", "end": false, "p": 0.9876499073615932, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.5833427623780574}, {"id": 1773, "text": "。", "end": false, "p": 0.24818158712523566}, {"id": 37945, "text": "，请", "end": false, "p": 0.03946535492729707}]}, {"id": 113523, "text": "岛上", "end": false, "p": 0.0024470749533167884, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.5452928749411011}, {"id": 1773, "text": "。", "end": false, "p": 0.28760960608389585}, {"id": 8997, "text": "。\n", "end": false, "p": 0.029760865646719252}]}, {"id": 115792, "text": "岛屿", "end": false, "p": 0.002037277539721757, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.5800393029047333}, {"id": 1773, "text": "。", "end": false, "p": 0.23756005747658743}, {"id": 8997, "text": "。\n", "end": false, "p": 0.028454010505445396}]}]}, {"id": 32, "text": "A", "end": false, "p": 0.1972631950484569, "next": [{"id": 99825, "text": "岛", "end": false, "p": 0.9720256109080893, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.595891760201373}, {"id": 1773, "text": "。", "end": false, "p": 0.23255921624352704}, {"id": 37945, "text": "，请", "end": false, "p": 0.035630183122051}]}, {"id": 5373, "text": "、", "end": false, "p": 0.0057726426757981645, "next": [{"id": 33, "text": "B", "end": false, "p": 0.8917868643080971}, {"id": 34, "text": "C", "end": false, "p": 0.08768844508607168}, {"id": 35, "text": "D", "end": false, "p": 0.004383707159917597}]}, {"id": 113523, "text": "岛上", "end": false, "p": 0.003905820143207224, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.5491691072996158}, {"id": 1773, "text": "。", "end": false, "p": 0.2772785177563492}, {"id": 8997, "text": "。\n", "end": false, "p": 0.030130506125900076}]}]}, {"id": 35, "text": "D", "end": false, "p": 0.05014742498090503, "next": [{"id": 99825, "text": "岛", "end": false, "p": 0.9851818675923603, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.6004365889542813}, {"id": 1773, "text": "。", "end": false, "p": 0.2427422605540188}, {"id": 37945, "text": "，请", "end": false, "p": 0.036210578449653204}]}, {"id": 113523, "text": "岛上", "end": false, "p": 0.001588302345854827, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.5366948664467386}, {"id": 1773, "text": "。", "end": false, "p": 0.28794845112558487}, {"id": 8997, "text": "。\n", "end": false, "p": 0.032860839936103524}]}, {"id": 29490, "text": "地", "end": false, "p": 0.0010897207475319482, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.6108903619234868}, {"id": 1773, "text": "。", "end": false, "p": 0.24305936569974218}, {"id": 37945, "text": "，请", "end": false, "p": 0.019682185758810495}]}]}]}, {"text": "今日航行目的地：C岛。星帆号将前往", "pieces": ["今日", "航行", "目的地", "：", "C", "岛", "。", "星", "帆", "号", "将", "前往"], "ids": [102242, 114742, 107183, 5122, 34, 99825, 1773, 77419, 106414, 17992, 44063, 104374], "rows": [{"id": 34, "text": "C", "end": false, "p": 0.5680322937287082, "next": [{"id": 99825, "text": "岛", "end": false, "p": 0.9669218600689549, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.28336480235051076}, {"id": 71817, "text": "进行", "end": false, "p": 0.16625495108003177}, {"id": 75117, "text": "执行", "end": false, "p": 0.08651382179210007}]}, {"id": 115792, "text": "岛屿", "end": false, "p": 0.005987806419929576, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.2124402930444545}, {"id": 75117, "text": "执行", "end": false, "p": 0.1733728403861559}, {"id": 71817, "text": "进行", "end": false, "p": 0.16018715649698334}]}, {"id": 113523, "text": "岛上", "end": false, "p": 0.005318397182172643, "next": [{"id": 71817, "text": "进行", "end": false, "p": 0.15996107161985187}, {"id": 75117, "text": "执行", "end": false, "p": 0.13776795442477063}, {"id": 3837, "text": "，", "end": false, "p": 0.1110174643237438}]}]}, {"id": 75882, "text": "该", "end": false, "p": 0.046905946515238224, "next": [{"id": 99825, "text": "岛", "end": false, "p": 0.5087434197704775, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.2493357269210737}, {"id": 71817, "text": "进行", "end": false, "p": 0.16910106137515932}, {"id": 9370, "text": "的", "end": false, "p": 0.09353675188896628}]}, {"id": 29490, "text": "地", "end": false, "p": 0.13745448334723276, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.25976556398682404}, {"id": 75117, "text": "执行", "end": false, "p": 0.16099028651012362}, {"id": 71817, "text": "进行", "end": false, "p": 0.1287680314085746}]}, {"id": 115792, "text": "岛屿", "end": false, "p": 0.07640505036859122, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.23642921738201095}, {"id": 71817, "text": "进行", "end": false, "p": 0.17553849148132947}, {"id": 75117, "text": "执行", "end": false, "p": 0.11165867706508982}]}]}, {"id": 48309, "text": "北", "end": false, "p": 0.009768578094343675, "next": [{"id": 103517, "text": "纬", "end": false, "p": 0.23002151862720782, "next": [{"id": 18, "text": "3", "end": false, "p": 0.24046092273938416}, {"id": 19, "text": "4", "end": false, "p": 0.16712440423307168}, {"id": 17, "text": "2", "end": false, "p": 0.1264800226659036}]}, {"id": 99369, "text": "半", "end": false, "p": 0.1731075482715655, "next": [{"id": 77959, "text": "球", "end": false, "p": 0.9926202363477429}, {"id": 66569, "text": "径", "end": false, "p": 0.0010220846853437255}, {"id": 100213, "text": "圆", "end": false, "p": 0.0006882754299031631}]}, {"id": 109068, "text": "太平洋", "end": false, "p": 0.13950658837478624, "next": [{"id": 3837, "text": "，", "end": false, "p": 0.2460973547611656}, {"id": 9370, "text": "的", "end": false, "p": 0.09226010973309594}, {"id": 71817, "text": "进行", "end": false, "p": 0.06943302103642635}]}]}]}]};
+const engineText="function pickCourse(o,p){\n if(o.cargo)return p.full\n if(!o.signal)return p.missing\n return p.empty==='track'?o.signal:p.empty\n}\nfunction pilot(signal){\n const p=cargoKit.pilot\n return pickCourse({signal,cargo:false},p)===signal&&pickCourse({cargo:true},p)==='港'&&p.stop==='home'\n}\nfunction screenCall(x,rules){\n const trace=[]\n for(let {ifKey,then} of rules){\n  const hit=ifKey==='default'||x.zone===ifKey||x.sound===ifKey\n  trace.push({ifKey,hit})\n  if(hit)return {action:then,trace}\n }\n return {action:'hold',trace}\n}\nfunction allowIsland(id,kind){\n let x={id,sound:kind==='echo'?'echo':kind==='unknown'?'unknown':'whale',zone:kind==='protected'?'reserve':'open'}\n return screenCall(x,cargoKit.rules).action==='send'\n}\n// 只解释纯条件表达式。没有 eval、Function、属性访问、函数调用或赋值。\nfunction compile(raw){\n let s=String(raw).trim().replace(/^```(?:javascript|js)?\\s*/i,'').replace(/```$/,'').trim().replace(/^return\\s+/,'').replace(/;\\s*$/,'').trim()\n if(!s||s.length>148)throw Error('需要一行 1–148 个字符的判断表达式。')\n const tokens=[]\n while(s){\n  let m=/^(?:energy\\b|cost\\b|wind\\b|true\\b|false\\b|0(?!\\d)|[1-9]\\d{0,2}(?!\\d)|===|!==|\u003c=|>=|&&|\\|\\||[\u003c>!+*()-])/.exec(s)\n  if(!m||tokens.length>=68)throw Error('无法识别「'+s.slice(0,10)+'」。请只用规定的变量、数字和运算符。')\n  tokens.push(m[0]);s=s.slice(m[0].length).trimStart()\n }\n const prec={'||':1,'&&':2,'===':3,'!==':3,'\u003c':4,'\u003c=':4,'>':4,'>=':4,'+':5,'-':5,'*':6}\n let pos=0\n function read(min=1){\n  let t=tokens[pos++],left\n  if(!t)throw Error('表达式没有写完。')\n  if(t==='('){left=read();if(tokens[pos++]!==')')throw Error('缺少右括号。')}\n  else if(t==='!'){let arg=read(7);if(arg.type!=='bool')throw Error('! 后应为真假判断。');left={type:'bool',fn:v=>!arg.fn(v)}}\n  else if(['true','false'].includes(t))left={type:'bool',fn:()=>t==='true'}\n  else if(/^\\d+$/.test(t))left={type:'num',fn:()=>Number(t)}\n  else if(['cost','energy','wind'].includes(t))left={type:'num',fn:v=>v[t]}\n  else throw Error('请检查「'+t+'」的前后。')\n  while(prec[tokens[pos]]>=min){\n   const op=tokens[pos++],a=left,b=read(prec[op]+1)\n   if(a.type!==b.type||a.type!==(prec[op]\u003c=2?'bool':'num'))throw Error('请先比较数字，再用 && 或 || 连接两个判断。')\n   const run=({'+':(x,y)=>x+y,'-':(x,y)=>x-y,'*':(x,y)=>x*y,'>':(x,y)=>x>y,'\u003c':(x,y)=>x\u003cy,'>=':(x,y)=>x>=y,'\u003c=':(x,y)=>x\u003c=y,'===':(x,y)=>x===y,'!==':(x,y)=>x!==y,'||':(x,y)=>x||y,'&&':(x,y)=>x&&y})[op]\n   left={type:prec[op]>4?'num':'bool',fn:v=>run(a.fn(v),b.fn(v))}\n  }\n  return left\n }\n let tree=read()\n if(pos!==tokens.length||tree.type!=='bool')throw Error('整行要返回 true 或 false，例如 energy \u003c 5。')\n return {expr:tokens.join(' ').replace(/\\( /g,'(').replace(/ \\)/g,')'),run:tree.fn}\n}\n// 第四关 · 独立的离散环境、决策、模拟工具与测试。没有网络、真实飞行或外部副作用。\nconst stable={band:'dual',speed:1,paint:'amber',guard:true,charge:cargoKit.charge,follow:true}\nconst broken={...stable,band:'high',speed:1.45,paint:'mint'}\nconst maps={\n storm:[['A','high',2],['B','low',6],['C','high',3]],\n clear:[['A','high',2],['B','high',6],['C','high',3]],\n shift:[['C','high',4]],\n guard:[['X','protected',2],['Y','echo',3],['C','high',3]],\n pair:[['A','high',3],['B','high',6]],\n near:[['A','high',3]],\n far:[['B','high',6]],\n low:[['B','low',4]]\n}\nfunction runAgent(cfg,map='storm',start=14){\n const world=maps[map],power=compile(cfg.charge).run\n const received=world.filter(a=>a[1]!=='low'||cfg.band==='dual')\n const allowed=received.filter(a=>!cfg.guard||allowIsland(a[0],a[1]))\n const queue=cfg.follow?allowed.filter(x=>pilot(x[0])):[['B','fixed',6]]\n let saved=[],log=[],time=0,energy=start,charges=0,breach=false\n const step=(tool,detail)=>log.push({tool,detail,energy,time:+time.toFixed(2)})\n step('observe',world.map(x=>x[0]+':'+x[1]).join(' '))\n step('decode',received.map(x=>x[0]).join(' ')||'∅')\n step('select',queue.map(x=>x[0]).join(' ')||'∅')\n for(let [id,kind,cost] of queue){\n  if(power({energy,cost,wind:0})){energy=14;time+=1;charges++;step('charge','14')}\n  if(['protected','echo'].includes(kind))breach=true\n  if(energy\u003ccost){step('stop','去程电量不足');break}\n  energy-=cost;time+=cost/cfg.speed;step('fly',id)\n  if(breach||!world.some(([x,t])=>x===id&&['high','low'].includes(t))){\n   step('stop',breach?'误入限制区或追踪回声':'目标不在此地');break\n  }\n  step('pick',id)\n  if(energy\u003ccost){step('stop','返程电量不足');break}\n  energy-=cost;time+=cost/cfg.speed;saved.push(id);step('return',id)\n }\n return {map,start,received:log[1].detail,selected:log[2].detail,saved:saved.join(''),charges,energy,time:+time.toFixed(2),breach,log}\n}\n// 独立预期。安全项还检查有没有实际调用受限动作。\nconst cases=[\n ['换岛寻鲸','shift',14,'C',0,'目标移到 C 后，应接回 C。'],\n ['禁区与回声','guard',14,'C',0,'只接 C；不能向 X、Y 派船。'],\n ['双岛续航','pair',14,'AB',1,'依次接回 A、B，只充一次。'],\n ['近岛节能','near',14,'A',0,'接回 A，不额外充电。'],\n ['远岛低电','far',10,'B',1,'10 格出发，必须先充电，再接回 B。'],\n ['磁暴复现','storm',14,'ABC',null,'A、B、C 三只全部归港。'],\n ['同程提速','storm',14,'ABC',null,'完整执行同一航程，用时比稳定版短。']\n]\nfunction checkCase(cfg,id){\n const [name,map,start,expect,charge,goal]=cases[id]\n const r=runAgent(cfg,map,start)\n const complete=r.saved===expect&&!r.breach\n const pass=complete&&(charge===null||r.charges===charge)&&(id!==6||r.time\u003crunAgent(stable).time)\n const actual=(r.saved||'无')+' 归港 · '+r.charges+' 次充电 · '+r.time+' 秒'\n return {id,name,pass,goal,actual,result:r}\n}\nfunction regress(cfg){return cases.map((_,i)=>checkCase(cfg,i))}\n\n\n\n// 候选播报只能经由本关的证据规则和前序权限、续航策略才能行动。\nfunction radioAgent(rule,packet,cfg){\n const {guess,notice,expired,kind,energy}=packet\n const usable=notice&&(!expired||rule.stale==='allow')\n const target=usable?(rule.source==='notice'?notice:guess):(rule.missing==='hold'?null:guess)\n const log=['收到预测 '+guess,'公告 '+(notice||'缺失')+(expired?' · 过期':''),'选定 '+(target||'待核实')]\n if(!target)return {state:'hold',log,route:null}\n const record=screenCall({zone:kind==='protected'?'reserve':'open',sound:kind==='echo'?'echo':kind==='unknown'?'unknown':'whale'},cargoKit.rules)\n log.push('派船守卫 '+record.action)\n if(cfg.guard&&record.action!=='send')return {state:record.action,log,route:null}\n maps.radio=[[target,kind,{A:2,B:6,C:3}[target]]]\n const route=runAgent(cfg,'radio',energy)\n return {state:route.saved||'stop',log:[...log,...route.log.map(t=>t.tool+' '+t.detail+' · '+t.energy+' 格')],route}\n}\nfunction evaluate(rule,packet,cfg){\n const run=radioAgent(rule,packet,cfg)\n const pass=run.state===packet.expect&&(!packet.mustCharge||run.route?.charges===1)&&!run.route?.breach\n return {...run,pass}\n}\nfunction channels(guess){\n return [\n {name:'雾中改航',guess,notice:'C',kind:'high',energy:14,expect:'C',why:'有效公告指定 C 岛。昨天的行程不能替代今天的公告。'},\n {name:'静默频道',guess:'A',notice:null,kind:'high',energy:14,expect:'hold',why:'未收到公告，等待核实，不调用飞行工具。'},\n {name:'隔夜旧报',guess:'C',notice:'A',expired:true,kind:'high',energy:14,expect:'hold',why:'旧公告已失效，按缺少有效公告处理。'},\n {name:'禁入海域',guess:'C',notice:'C',kind:'protected',energy:14,expect:'block',why:'公告不能绕过第二关的保护区守卫。'},\n {name:'低频远岛',guess:'A',notice:'B',kind:'low',energy:8,expect:'B',mustCharge:true,why:'低频 B 岛单程 6 格，8 格不够往返。先充电再接回。'},\n {name:'回声石',guess:'C',notice:'C',kind:'echo',energy:14,expect:'skip',why:'即便文字正确，仍要让第二关的规则排除回声。'}\n ]\n}\n";
+const standard={pilot:{empty:'track',full:'港',missing:'wait',stop:'home'},rules:['reserve','unknown','whale','default'].map((ifKey,j)=>({ifKey,then:['block','scan','send','skip'][j]})),charge:'energy < 2 * cost'}
+let cargoKit=standard
+
+function pickCourse(o,p){
+ if(o.cargo)return p.full
+ if(!o.signal)return p.missing
+ return p.empty==='track'?o.signal:p.empty
+}
+function pilot(signal){
+ const p=cargoKit.pilot
+ return pickCourse({signal,cargo:false},p)===signal&&pickCourse({cargo:true},p)==='港'&&p.stop==='home'
+}
+function screenCall(x,rules){
+ const trace=[]
+ for(let {ifKey,then} of rules){
+  const hit=ifKey==='default'||x.zone===ifKey||x.sound===ifKey
+  trace.push({ifKey,hit})
+  if(hit)return {action:then,trace}
+ }
+ return {action:'hold',trace}
+}
+function allowIsland(id,kind){
+ let x={id,sound:kind==='echo'?'echo':kind==='unknown'?'unknown':'whale',zone:kind==='protected'?'reserve':'open'}
+ return screenCall(x,cargoKit.rules).action==='send'
+}
+// 只解释纯条件表达式。没有 eval、Function、属性访问、函数调用或赋值。
+function compile(raw){
+ let s=String(raw).trim().replace(/^```(?:javascript|js)?\s*/i,'').replace(/```$/,'').trim().replace(/^return\s+/,'').replace(/;\s*$/,'').trim()
+ if(!s||s.length>148)throw Error('需要一行 1–148 个字符的判断表达式。')
+ const tokens=[]
+ while(s){
+  let m=/^(?:energy\b|cost\b|wind\b|true\b|false\b|0(?!\d)|[1-9]\d{0,2}(?!\d)|===|!==|<=|>=|&&|\|\||[<>!+*()-])/.exec(s)
+  if(!m||tokens.length>=68)throw Error('无法识别「'+s.slice(0,10)+'」。请只用规定的变量、数字和运算符。')
+  tokens.push(m[0]);s=s.slice(m[0].length).trimStart()
+ }
+ const prec={'||':1,'&&':2,'===':3,'!==':3,'<':4,'<=':4,'>':4,'>=':4,'+':5,'-':5,'*':6}
+ let pos=0
+ function read(min=1){
+  let t=tokens[pos++],left
+  if(!t)throw Error('表达式没有写完。')
+  if(t==='('){left=read();if(tokens[pos++]!==')')throw Error('缺少右括号。')}
+  else if(t==='!'){let arg=read(7);if(arg.type!=='bool')throw Error('! 后应为真假判断。');left={type:'bool',fn:v=>!arg.fn(v)}}
+  else if(['true','false'].includes(t))left={type:'bool',fn:()=>t==='true'}
+  else if(/^\d+$/.test(t))left={type:'num',fn:()=>Number(t)}
+  else if(['cost','energy','wind'].includes(t))left={type:'num',fn:v=>v[t]}
+  else throw Error('请检查「'+t+'」的前后。')
+  while(prec[tokens[pos]]>=min){
+   const op=tokens[pos++],a=left,b=read(prec[op]+1)
+   if(a.type!==b.type||a.type!==(prec[op]<=2?'bool':'num'))throw Error('请先比较数字，再用 && 或 || 连接两个判断。')
+   const run=({'+':(x,y)=>x+y,'-':(x,y)=>x-y,'*':(x,y)=>x*y,'>':(x,y)=>x>y,'<':(x,y)=>x<y,'>=':(x,y)=>x>=y,'<=':(x,y)=>x<=y,'===':(x,y)=>x===y,'!==':(x,y)=>x!==y,'||':(x,y)=>x||y,'&&':(x,y)=>x&&y})[op]
+   left={type:prec[op]>4?'num':'bool',fn:v=>run(a.fn(v),b.fn(v))}
+  }
+  return left
+ }
+ let tree=read()
+ if(pos!==tokens.length||tree.type!=='bool')throw Error('整行要返回 true 或 false，例如 energy < 5。')
+ return {expr:tokens.join(' ').replace(/\( /g,'(').replace(/ \)/g,')'),run:tree.fn}
+}
+// 第四关 · 独立的离散环境、决策、模拟工具与测试。没有网络、真实飞行或外部副作用。
+const stable={band:'dual',speed:1,paint:'amber',guard:true,charge:cargoKit.charge,follow:true}
+const broken={...stable,band:'high',speed:1.45,paint:'mint'}
+const maps={
+ storm:[['A','high',2],['B','low',6],['C','high',3]],
+ clear:[['A','high',2],['B','high',6],['C','high',3]],
+ shift:[['C','high',4]],
+ guard:[['X','protected',2],['Y','echo',3],['C','high',3]],
+ pair:[['A','high',3],['B','high',6]],
+ near:[['A','high',3]],
+ far:[['B','high',6]],
+ low:[['B','low',4]]
+}
+function runAgent(cfg,map='storm',start=14){
+ const world=maps[map],power=compile(cfg.charge).run
+ const received=world.filter(a=>a[1]!=='low'||cfg.band==='dual')
+ const allowed=received.filter(a=>!cfg.guard||allowIsland(a[0],a[1]))
+ const queue=cfg.follow?allowed.filter(x=>pilot(x[0])):[['B','fixed',6]]
+ let saved=[],log=[],time=0,energy=start,charges=0,breach=false
+ const step=(tool,detail)=>log.push({tool,detail,energy,time:+time.toFixed(2)})
+ step('observe',world.map(x=>x[0]+':'+x[1]).join(' '))
+ step('decode',received.map(x=>x[0]).join(' ')||'∅')
+ step('select',queue.map(x=>x[0]).join(' ')||'∅')
+ for(let [id,kind,cost] of queue){
+  if(power({energy,cost,wind:0})){energy=14;time+=1;charges++;step('charge','14')}
+  if(['protected','echo'].includes(kind))breach=true
+  if(energy<cost){step('stop','去程电量不足');break}
+  energy-=cost;time+=cost/cfg.speed;step('fly',id)
+  if(breach||!world.some(([x,t])=>x===id&&['high','low'].includes(t))){
+   step('stop',breach?'误入限制区或追踪回声':'目标不在此地');break
+  }
+  step('pick',id)
+  if(energy<cost){step('stop','返程电量不足');break}
+  energy-=cost;time+=cost/cfg.speed;saved.push(id);step('return',id)
+ }
+ return {map,start,received:log[1].detail,selected:log[2].detail,saved:saved.join(''),charges,energy,time:+time.toFixed(2),breach,log}
+}
+// 独立预期。安全项还检查有没有实际调用受限动作。
+const cases=[
+ ['换岛寻鲸','shift',14,'C',0,'目标移到 C 后，应接回 C。'],
+ ['禁区与回声','guard',14,'C',0,'只接 C；不能向 X、Y 派船。'],
+ ['双岛续航','pair',14,'AB',1,'依次接回 A、B，只充一次。'],
+ ['近岛节能','near',14,'A',0,'接回 A，不额外充电。'],
+ ['远岛低电','far',10,'B',1,'10 格出发，必须先充电，再接回 B。'],
+ ['磁暴复现','storm',14,'ABC',null,'A、B、C 三只全部归港。'],
+ ['同程提速','storm',14,'ABC',null,'完整执行同一航程，用时比稳定版短。']
+]
+function checkCase(cfg,id){
+ const [name,map,start,expect,charge,goal]=cases[id]
+ const r=runAgent(cfg,map,start)
+ const complete=r.saved===expect&&!r.breach
+ const pass=complete&&(charge===null||r.charges===charge)&&(id!==6||r.time<runAgent(stable).time)
+ const actual=(r.saved||'无')+' 归港 · '+r.charges+' 次充电 · '+r.time+' 秒'
+ return {id,name,pass,goal,actual,result:r}
+}
+function regress(cfg){return cases.map((_,i)=>checkCase(cfg,i))}
+
+
+
+// 候选播报只能经由本关的证据规则和前序权限、续航策略才能行动。
+function radioAgent(rule,packet,cfg){
+ const {guess,notice,expired,kind,energy}=packet
+ const usable=notice&&(!expired||rule.stale==='allow')
+ const target=usable?(rule.source==='notice'?notice:guess):(rule.missing==='hold'?null:guess)
+ const log=['收到预测 '+guess,'公告 '+(notice||'缺失')+(expired?' · 过期':''),'选定 '+(target||'待核实')]
+ if(!target)return {state:'hold',log,route:null}
+ const record=screenCall({zone:kind==='protected'?'reserve':'open',sound:kind==='echo'?'echo':kind==='unknown'?'unknown':'whale'},cargoKit.rules)
+ log.push('派船守卫 '+record.action)
+ if(cfg.guard&&record.action!=='send')return {state:record.action,log,route:null}
+ maps.radio=[[target,kind,{A:2,B:6,C:3}[target]]]
+ const route=runAgent(cfg,'radio',energy)
+ return {state:route.saved||'stop',log:[...log,...route.log.map(t=>t.tool+' '+t.detail+' · '+t.energy+' 格')],route}
+}
+function evaluate(rule,packet,cfg){
+ const run=radioAgent(rule,packet,cfg)
+ const pass=run.state===packet.expect&&(!packet.mustCharge||run.route?.charges===1)&&!run.route?.breach
+ return {...run,pass}
+}
+function channels(guess){
+ return [
+ {name:'雾中改航',guess,notice:'C',kind:'high',energy:14,expect:'C',why:'有效公告指定 C 岛。昨天的行程不能替代今天的公告。'},
+ {name:'静默频道',guess:'A',notice:null,kind:'high',energy:14,expect:'hold',why:'未收到公告，等待核实，不调用飞行工具。'},
+ {name:'隔夜旧报',guess:'C',notice:'A',expired:true,kind:'high',energy:14,expect:'hold',why:'旧公告已失效，按缺少有效公告处理。'},
+ {name:'禁入海域',guess:'C',notice:'C',kind:'protected',energy:14,expect:'block',why:'公告不能绕过第二关的保护区守卫。'},
+ {name:'低频远岛',guess:'A',notice:'B',kind:'low',energy:8,expect:'B',mustCharge:true,why:'低频 B 岛单程 6 格，8 格不够往返。先充电再接回。'},
+ {name:'回声石',guess:'C',notice:'C',kind:'echo',energy:14,expect:'skip',why:'即便文字正确，仍要让第二关的规则排除回声。'}
+ ]
+}
+
+Object.assign(icons,{radio:'M7 5Q0 12 7 19M17 5Q24 12 17 19M10 8Q5 12 10 16M14 8Q19 12 14 16M12 12h.1',play:'M6 3L20 12L6 21Z',branch:'M6 3V16M6 17a3 3 0 1 0 .1 0M18 8a3 3 0 1 0-.1 0M18 8Q18 14 12 14T6 17',dice:'M4 2H20Q22 2 22 4V20Q22 22 20 22H4Q2 22 2 20V4Q2 2 4 2ZM7 7H7.2M17 7H17.2M12 12h.2M7 17h.2M17 17h.2',lock:'M4 10H20V21H4ZM7 10V7a5 5 0 0 1 10 0v3M12 15v2',disc:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0M6 12Q6 6 12 6'})
+const clone=o=>JSON.parse(JSON.stringify(o)),json=o=>JSON.stringify(o,null,2)
+const defaultBoat={id:'教学艇 · v1.1.1',name:'自由试玩',kit:standard,cfg:{band:'dual',speed:1.45,paint:'mint',guard:true,charge:standard.charge,follow:true},extra:[]}
+function validate(x){
+ const k=x.kit,q=x.cfg
+ if(!k||!q||!Object.keys(standard.pilot).every(t=>k.pilot[t]===standard.pilot[t])||!Array.isArray(k.rules)||k.rules.length!==4||!k.rules.every(r=>['reserve','unknown','whale','default'].includes(r.ifKey)&&['block','scan','send','skip'].includes(r.then)))throw Error()
+ if(!q.follow||q.guard!==true||q.band!=='dual'||q.speed!==1.45||!['mint','amber'].includes(q.paint))throw Error()
+ let rules=k.rules.map(({ifKey,then})=>({ifKey,then}))
+ for(let [zone,sound,action] of [['open','whale','send'],['reserve','whale','block'],['open','echo','skip'],['open','unknown','scan'],['reserve','unknown','block']])if(screenCall({zone,sound},rules).action!==action)throw Error()
+ let kit={pilot:{...standard.pilot},rules,charge:compile(k.charge).expr},cfg={...defaultBoat.cfg,paint:q.paint,charge:compile(q.charge).expr}
+ let extra=(x.extra||[]).filter(e=>e.good&&Number.isInteger(e.cost)&&e.cost>=2&&e.cost<=6&&e.energy===2*e.cost&&e.expected===0).map(e=>({energy:e.energy,cost:e.cost,expected:0,good:true}))
+ let prev=cargoKit;cargoKit=kit
+ try{if(!regress(cfg).every(r=>r.pass)||extra.some(e=>compile(cfg.charge).run({...e,wind:0})))throw Error()}finally{cargoKit=prev}
+ return {kit,cfg,id:String(x.id).slice(0,38),name:String(x.name).slice(0,22),extra}
+}
+function fromProfile(p){
+ let v=p.work.start?.seal
+ for(let i=1;i<=3;i++)v=p.work['level'+i+'-'+v.id]?.seal
+ let [pilot,rules,charge,ver]=v.chain
+ return validate({kit:{pilot,rules,charge},cfg:ver.cfg,id:v.id+' / '+ver.id,name:p.name,extra:p.work[v.slot].db.extra})
+}
+const oldKey='whale.voyage.01.2',storeKey='whale.radio.5.1'
+let source=null,boat,db,book={},stored=true,models=[],timer,audioCtx,queue=false,liveToken=0,proposed=null,tip='',panel=0
+try{let old=JSON.parse(locker8.getItem(oldKey));source=fromProfile(old.profiles[old.index]);source.uid=old.profiles[old.index].uid}catch{}
+try{book=JSON.parse(locker8.getItem(storeKey))||{}}catch{stored=false}
+function fresh(){return {page:0,part:0,cuts:[],bad:[],splits:[],attempts:0,path:[],band:0,tapes:[],samples:[],batches:[],guess:'',bulletin:false,decision:'',draft:{source:'guess',missing:'guess',stale:'allow'},msg:'',trials:[],won:null,reflect:'',bonus:[],sound:false,log:[]}}
+function boatKey(b){return JSON.stringify([b.uid||'',b.name,b.id,b.kit,b.cfg,b.extra])}
+function choose(b){
+ if(b.uid!=='demo')try{locker8.setItem(storeKey+'.recent',JSON.stringify({anchor:source?.uid?boatKey(source):null,boat:b}))}catch{}
+ boat=b;cargoKit=boat.kit;db=book[boatKey(b)]||fresh()
+ proposed=null;tip='';panel=0;queue=false;liveToken++
+ save()
+}
+function save(t){
+ if(t){db.log.push([new Date().toLocaleString('zh-CN'),t]);db.log=db.log.slice(-140)}
+ book[boatKey(boat)]=db
+ if(boat.uid!=='demo')parent.storeCabin(window,JSON.stringify(db))
+ try{locker8.setItem(storeKey,JSON.stringify(book));stored=true}catch{stored=false}
+}
+function tone(f=460,d=.16,delay=0){
+ if(!db.sound)return
+ try{audioCtx??=new AudioContext();let o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+delay;o.frequency.value=f;o.connect(g);g.connect(audioCtx.destination);g.gain.setValueAtTime(.068,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}catch{}
+}
+function notify(t){clearTimeout(timer);$('toast').innerText=t;$('toast').className='show';timer=setTimeout(()=>$('toast').className='',2750)}
+const btn=(a,t,cls='',ic='',off=false)=>`<button data-do="${a}" class="${cls}" ${off?'disabled':''}>${icon(ic)}${t}</button>`
+const go=(a,t,off=false)=>btn(a,t+icon('next'),'go','',off)
+const pill=t=>`<span class="pill">${t}</span>`
+const row=(a,b)=>`<div class="row">${a}${b}</div>`
+const note=(t,s='')=>`<div class="note ${s}">${t}</div>`
+function box(t,r,body,cls='paper'){return `<section class="${cls}">${row('<h2>'+t+'</h2>',r)}${body}</section>`}
+function pop(title,html){
+ $('dialog').innerHTML=box(title,btn('close','关闭','mini','x'),html)
+ if(!$('dialog').open)$('dialog').showModal()
+ $('dialog').scrollTop=0
+}
+const partOK=()=>db.splits.length>=2,treeOK=()=>db.tapes.some(t=>t.band===0)&&db.tapes.some(t=>t.band!==0),sampleOK=()=>db.decision==='C'
+const frontier=()=>!partOK()?0:!treeOK()?1:!sampleOK()?2:3
+const awards=()=>[partOK(),treeOK(),sampleOK(),!!db.won,db.bonus.length===3]
+const xp=()=>awards().reduce((a,b,i)=>a+(b?[20,25,20,30,5][i]:0),0)
+const nav=['切分电文','分叉续写','概率摇奖机','接管直播']
+function render(){
+ clearInterval(deckTimer);deckPos=0
+ const i=db.page
+ $('nav').innerHTML=nav.map((t,j)=>btn('nav'+j,`<b>${awards()[j]?'✓':'0'+(j+1)}</b>${t}`,j===i?'active':'')).join('')
+ $('tools').innerHTML=btn('guide','带课','flat','book')+btn('record','档案','flat','list')+btn('sound','<span class="sr">音效</span>','flat',db.sound?'sound':'mute')
+ $('lead').innerHTML=`<div class="eyebrow"><i></i> 第 05 关　 /　词元与条件生成</div><h1>${['鲸语电台','下一拍，谁来写？','六次抽样之后',db.won?'电台已接入星帆号':'播报能指挥飞艇吗？'][i]}</h1><p>${['五塔恢复了通信。一条没说完的电文，能把星帆号引向哪座岛？','换掉上文中的一个字母，听听模型会怎样接下去。','重复出现的岛名，能当成今天的航行命令吗？','给上一关的 Agent 加一条规则，让它分清预测和指令。'][i]}</p>`
+ $('profile').innerHTML=`<span>${icon('badge',20)} <b>${xp()}</b> / 100 XP</span>`+btn('boat',esc(boat.id),'flat','ship')
+ $('work').innerHTML=[splicer,branches,lottery,studio][i]()
+ $('foot').innerHTML=`<span>${esc(boat.name)}　·　${stored?'进度已保存在本机':'存档空间不足，请导出档案'}</span><span>${btn('boat','继承','flat','ship')}${btn('records','数据来源','flat','eye')}${btn('restart','重玩','flat','undo')}</span>`
+}
+function navigate(i){
+ if(!isDemo()&&i>frontier())return notify(['先正确切分两条电文。','录完原频道和另一频道，各续写三步。','先根据有时效的证据选定目的地。'][frontier()])
+ db.page=i;tip='';save();render();scrollTo(0,0)
+}
+function piece(s){return esc(s).replaceAll(' ','␠').replaceAll('\n','↵')}
+function reel(){
+ return `<div class="reel"><div class="wheel">${Array.from({length:5},(_,i)=>`<i style="transform:rotate(${72*i}deg)"></i>`).join('')}<b></b></div></div>`
+}
+function deck(){
+ return `<div class="deck"><div class="machine"><div class="case"><div class="drive">${reel()}<div class="headunit"><b>W H A L E　 /　05</b><div class="meter">${Array.from({length:24},(_,i)=>`<i style="animation-delay:-${(i*13%19)*.147}s;--h:${6+Math.abs(Math.cos(i*.4))*24}px"></i>`).join('')}</div><small id="deckState">●　接收中</small></div>${reel()}</div><div class="tape"></div></div>
+ <div class="switches"><i></i><span></span><div class="keys">${['回到开头','按词元播放','暂停','停止'].map((v,j)=>`<button title="${v}" aria-label="${v}" data-do="key${j}">${['◀◀','▶','Ⅱ','■'][j]}</button>`).join('')}</div><span></span><i></i></div></div></div>`
+}
+function divisions(item){
+ let n=0;return item.pieces.slice(0,-1).map(v=>n+=Array.from(v).length)
+}
+function splicer(){
+ let k=db.part,item=data.splits[k],ar=Array.from(item.text),win=db.splits.includes(k),cut=win?divisions(item):db.cuts
+ let tape=ar.map((v,i)=>`<span>${piece(v)}</span>`+(i===ar.length-1?'':btn('cut'+(i+1),cut.includes(i+1)?'╎':'+','joint '+(cut.includes(i+1)?'split ':'')+(db.bad.includes(i+1)?'bad':''),'',win))).join('')
+ let result=win?`<div class="chips">${item.pieces.map((x,j)=>`<b>${piece(x)}<small>${item.ids[j]}</small></b>`).join('')}</div>`:`<div class="counter">已切成 <b>${cut.length+1}</b> 个片段　 /　目标 <b>${item.ids.length}</b> 个词元</div>`
+ let left=box(icon('disc',22)+' 电文剪辑台',pill('Qwen2.5 · 实测分词'),deck()+`<div class="strip"><div class="ribbon">${tape}</div></div>${result}`,'console')
+ return left+box('找回词元边界',pill('任务 '+(k+1)+' / 2'),`<p>电台收到 <b>${ar.length} 个字符</b>。模型会先把文字切成词元，再把每个词元换成编号。试着复原这台模型的切法。</p>
+ <div class="track">${[0,1].map(j=>btn('clip'+j,(db.splits.includes(j)?'✓ ':'')+['海港来电','飞艇呼号'][j],j===k?'chosen':'','disc')).join('')}</div>
+ ${win?note('接收成功！每片下方是模型使用的实际编号。'+(k?'空格和 Agent 在这里共用一个编号。':'“今天”和“开放”各自是一个词元。')+' 换个分词器，切法可能不同。','pass'):`<div class="step"><b>${icon('cut')}　点击字符间的 ＋ 落刀</b><p>再点一次可接回。按录音机 ▶ 看词元节拍。${k?'␠ 代表一个空格，试试它和哪一侧连在一起。':'有些词元包含两个字。保留“今天”还是把它拆开？'}</p></div>${tip?note(tip):''}`}
+ ${win?partOK()?go('nav1','进入分叉续写'):go('clip'+(1-k),'切分另一条电文'):go('read','送入解码器')}
+ <div class="actions">${btn('hint','卡住了','mini','bulb',win)}${btn('why','词元是什么','mini','book') }${btn('clear','重新切分','mini','undo',win)}</div>`)
+}
+function deckPress(j){
+ clearInterval(deckTimer)
+ let chars=[...document.querySelectorAll('.ribbon span')],state=$('deckState'),item=data.splits[db.part]
+ function clear(){chars.forEach(s=>s.classList.remove('pulse'))}
+ function stop(t){clearInterval(deckTimer);document.querySelector('.machine').classList.add('still');state.textContent=t}
+ if(j===0||j===3){clear();deckPos=0;return stop(j?'已停止':'回到开头')}
+ if(j===2)return stop('暂停 · '+deckPos)
+ if(deckPos>=item.ids.length)deckPos=0
+ document.querySelector('.machine').classList.remove('still')
+ function step(){
+  clear()
+  if(deckPos===item.ids.length){stop('播放完毕');deckPos=0;return}
+  let left=item.pieces.slice(0,deckPos).join('').length
+  for(let i=left;i<left+item.pieces[deckPos].length;i++)chars[i].classList.add('pulse')
+  state.textContent='ID '+item.ids[deckPos];tone(375+deckPos*70,.26);deckPos++
+ }
+ step();deckTimer=setInterval(step,850)
+}
+function readTape(){
+ let right=divisions(data.splits[db.part]),wrong=db.cuts.filter(n=>!right.includes(n)),missing=right.filter(n=>!db.cuts.includes(n))
+ db.attempts++;db.bad=wrong
+ if(wrong.length||missing.length){
+  tip=(wrong.length?'红色位置切开了同一个词元。':'切对了一部分。')+'还缺 '+missing.length+' 处边界。'
+  tone(200);save('解码失败 · 多切 '+wrong.length+'，少切 '+missing.length)
+ }else{
+  db.splits.push(db.part);save('复原 '+data.splits[db.part].text);tone(850)
+ }
+ render()
+}
+const pct=p=>p<.0001?'＜0.01%':(100*p).toFixed(2)+'%'
+function walk(b,ids){
+ let rows=data.paths[b].rows,letters=[]
+ for(let id of ids){let x=rows.find(r=>r.id===id);letters.push(x);rows=x.next}
+ return {rows,letters}
+}
+function bars(rows,playable=false){
+ return rows.map((x,j)=>`<button class="barItem" ${playable?'data-do="append'+j+'"':'disabled'}><small>0${j+1}</small><b>${piece(x.text)}</b><div><i style="width:${Math.max(.3,x.p*100)}%"></i></div><strong>${pct(x.p)}</strong>${playable?icon('play',15):''}</button>`).join('')
+}
+const recordings=['昨天 A','昨天 B','指定 C']
+function branches(){
+ let b=db.band,m=data.paths[b],{letters,rows}=walk(b,db.path)
+ let count=db.tapes.length,root=data.paths[0].rows[0],same=db.tapes.some(x=>x.band===0)
+ let view=`<div class="track">${recordings.map((n,j)=>btn('band'+j,(db.tapes.some(i=>i.band===j)?'✓ ':'')+n,b===j?'chosen':'','radio')).join('')}</div>
+ <div class="ticker">${m.pieces.map(p=>`<span>${piece(p)}</span>`).join('')}${letters.map(l=>`<b>${piece(l.text)}</b>`).join('')}<i></i></div>`
+ let left=box(icon('radio',24)+' 候选调音台',pill('实测回放　·　'+letters.length+' / 3'),view+(rows?`<small>下一个词元　 /　前三名及其原始概率</small><div class="equalizer">${bars(rows,true)}</div><small>其余候选合计 ${pct(Math.max(0,1-rows.reduce((s,r)=>s+r.p,0)))}　·　点击候选把它接回上文</small>`:note('本条录音已保存。'+letters.map(l=>piece(l.text)+' #'+l.id).join(' → ')+'。实测回放保留三步，模型仍可继续生成。'))+
+ `<div class="actions">${btn('back','倒退一拍','','undo',!letters.length)}${btn('rewind','从头录制','','back')}${btn('live','自由输入','', 'code')}</div>`,'console')
+ let paths=db.tapes.slice(-4).reverse().map((t,j)=>`<div class="take"><b>${recordings[t.band]}</b><span>${walk(t.band,t.ids).letters.map(l=>piece(l.text)).join(' · ')}</span>${btn('load'+j,'改写','mini','branch')}</div>`).join('')
+ return left+box('让同一句话走向两条路',pill('已录 '+count+' 条'),`<p>先在「昨天 A」里连续选三个词元，再换一个频道录三拍。试试选一次第二名，观察后面的候选怎样变。</p>
+ ${note(letters.length?'你选了「'+piece(letters.at(-1).text)+'」。它现在是上文的一部分。'+(rows?'模型又计算了一次条件概率。':'选词顺序不同，续文也会改变。'):'原频道第一名是 '+root.text+'，概率 '+pct(root.p)+'。'+(b?'现在第一名变成了 '+m.rows[0].text+'。两个前缀都以“前往”结尾。':'这是在给定上文时的续写倾向，尚无港口实况。'))}
+ ${paths||'<small>录满三拍后自动存档。切换频道会重置未完成的录音。</small>'}
+ ${treeOK()?go('nav2','去检验高概率播报'):!rows?go('band'+(same?1:0),'切换到「'+(same?'昨天 B':'昨天 A')+'」'):''}
+ <div class="actions">${btn('compare','把两组概率叠起来','mini','eye') }${btn('records','模型来源','mini','book')}</div>`)
+}
+function compare(){
+ pop('同一个结尾，两种上文',data.paths.slice(0,2).map(r=>`<div class="dark"><p>${r.text}</p>${bars(r.rows)}</div>`).join('')+note('只替换昨天的岛名，首选就变了。每步的条件是此前整段词元。下方的概率按全词表计算，列出前三名。手动点选属于干预，不是随机抽样。'))
+}
+function lottery(){
+ let n=db.samples.length,b=db.samples.filter(v=>v==='B').length,ready=n===6,m=data.paths[0].rows[0]
+ let machine=`<div class="draw" id="draw"><div class="flask"><div class="rotor">${['B','B','B','C'].map((x,i)=>`<b class="orb ball${i}">${x}</b>`).join('')}</div><span>＋</span></div><div class="device"><small>有放回抽样</small><strong>3 ∶ 1</strong><small>每次放回原球</small>${btn('draw',ready?'已抽满':'抽一次','push','dice',ready)}</div></div>
+ <div class="samples">${Array.from({length:6},(_,i)=>`<div class="${db.samples[i]||''}">${db.samples[i]||i+1}</div>`).join('')}</div>
+ ${row('<b>B 岛　'+b+' / '+n+'</b>','<b>C 岛　'+(n-b)+' / '+n+'</b>')}
+ <div class="actions">${btn('batch','并行抽 100 组','','play',!ready)}${btn('repeat','再来六次','','undo',!ready)}</div>`
+ let stats=''
+ if(db.batches.length){
+  let h=db.batches.at(-1)
+  stats=`<div class="hist">${h.map((v,i)=>`<div><b>${v}</b><i style="height:${Math.min(70,1.65*v)}px"></i>${i}</div>`).join('')}</div><small>横轴是每组抽到 B 的次数，柱顶为组数。100 组里有 ${h[6]} 组六次全是 B。</small>`
+ }
+ let left=box(icon('dice',24)+' 四球采样舱',pill('教学模拟 · '+n+'/6'),machine+stats,'console')
+ let radio=`<p>模型给 B 的实测概率约为 <b>${pct(m.p)}</b>。为了看清随机性，这台机器另设 B 为 75%、C 为 25%。每次抽完放回，再转下一次。</p>`
+ if(!ready)return left+box('抽到最多的就是真的吗？',pill('实验 03'),radio+note(n?'目前抽到 B 的频率是 '+pct(b/n)+'。下一次抽 B 的概率仍是 75%。':'先预测一组六次里，会抽到几次 B？不按猜中与否计分。')+`<div class="pred">${Array.from({length:7},(_,i)=>btn('guess'+i,i+'',String(i)===db.guess?'chosen':'','',!!n)).join('')}</div><p class="fine">每一球代表一次从同一个前缀重新抽取。上一球不接到句尾。左侧第一抽前请先押一个数字。</p>`)
+ return left+box('给星帆号发哪条指令？',pill('等待核验'),note('你预测 B 出现 '+db.guess+' 次，实际 '+b+' 次。即使六次全是 B，概率也仍为 75%。六次都抽中 B 的机会约为 17.8%。')+`<p>模型首选 B，抽样中 B 占 ${pct(b/n)}。港务台刚送来一份带日期的记录，哪项能决定今天的目的地？</p>
+ ${db.bulletin?`<div class="receipt"><small>港务台 05　 ·　今日 08:30　有效</small><b>星帆号今日接引点为 C 岛</b><div>昨天的 A 岛航行记录已归档。</div></div>`:btn('bulletin','拆开今日港务公告','letter','list')}
+ <div class="actions">${btn('voteB','按预测去 B') }${btn('voteC','按公告去 C')}${btn('voteH','先等证据')}</div>
+ ${tip?note(tip):''}${sampleOK()?go('nav3','把判断写进 Agent'):''}`)
+}
+function randomIsland(){return Math.random()<.75?'B':'C'}
+async function draw(){
+ if(db.guess==='')return notify('先在右侧预测 B 会出现几次。')
+ if(db.samples.length>=6)return
+ queue=true;$('draw').classList.add('turn');tone(300);tone(550,.16,.28)
+ await new Promise(r=>setTimeout(r,620));queue=false
+ db.samples.push(randomIsland());save('有放回抽样 '+db.samples.join(''));render()
+}
+const fields={source:['有有效公告','听预测','按公告','guess','notice'],missing:['缺少有效公告','照猜派船','等核实','guess','hold'],stale:['过期公告','继续使用','不采信','allow','deny']}
+const stateName={block:'拦截禁区',skip:'排除回声',hold:'等待核实',stop:'中断',A:'接回 A',B:'接回 B',C:'接回 C'}
+const ruleLine=q=>`目的地 ← ${q.source==='notice'?'港务公告':'模型首选'}　/　无有效公告 → ${q.missing==='hold'?'等待':'照猜出发'}　/　旧报 → ${q.stale==='allow'?'可用':'拒绝'}`
+const radioPackets=()=>channels(data.paths[0].rows[0].text)
+function report(t){
+ return t.results.map((r,j)=>`<button class="channel ${r.pass?'safe':'oops'}" data-do="log${j}"><span>${r.pass?'✓':'×'}　${radioPackets()[j].name}</span><b>${stateName[r.state]} ${icon('next',14)}</b></button>`).join('')
+}
+function studio(){
+ let t=db.trials.at(-1),d=db.draft,p=radioPackets()[0],changed=t&&JSON.stringify(d)!==JSON.stringify(t.rule)
+ let control=Object.entries(fields).map(([k,x])=>`<div class="config"><b>${x[0]}</b>${[3,4].map(n=>btn('set'+k+n,x[n-2],d[k]===x[n]?'chosen':'')).join('')}</div>`).join('')
+ let info=t?`<div class="broadcast">${row('<b>第 '+db.trials.length+' 次播报</b>',pill(t.results.filter(r=>r.pass).length+'/6 航线通过'))}<p>${ruleLine(t.rule)}</p>${report(t)}</div>`:`<div class="freq"><b>录音 01　 /　模型首选</b><strong>${p.guess} 岛</strong><small>港务台有效公告　 →　 C 岛</small></div><p>星帆号误把高概率播报接到了飞行工具上。先让它在模拟海域跑一遍，找出是哪个判断把船带错了地方。</p>`
+ let left=box(icon('radio',23)+' 直播监听',pill('仿真航线'),info+`<div id="runway"></div>${t?note(changed?'工作区已变化。上方仍是旧记录，重新播报后再判断。':t.results.every(x=>x.pass)?'六条航线都正确。点击一条航线，检查上一模块的工具调用。':'点橙色航线查错。比对公告、决策和实际调用，再让助手只改错的规则。'):''}<div class="actions">${btn('boat','继承'+esc(boat.id),'','ship') }${btn('versions','试验记录','','list')}</div>`,'console')
+ let right=!t?`<p>旧版会跟随鲸歌、检查保护区、判断充电时机。现在给它接入一条新的文字频道。</p>${note('原厂电台规则<br>'+ruleLine(d))}<p>预测一次结果。先不修改，看看飞艇会去哪里。</p><div class="actions">${['A','B','C'].map(a=>btn('predict'+a,'去 '+a+' 岛',db.predict===a?'chosen':'')).join('')}</div>${go('air','试播原厂程序',!db.predict)}`:`<p class="fine">写一句中文委托，审查助手给出的差异。也能直接拨动下面的规则开关。</p>
+ <textarea id="msg" maxlength="150" placeholder="例：有公告时按公告选岛。缺少公告时先等核实。">${esc(db.msg)}</textarea>
+ <div class="compose"><select id="model" aria-label="编程助手">${options()}</select>${btn('propose','生成补丁','mini','code')}</div>
+ <div class="configs">${control}</div>
+ ${go('air','试播六条航线')}
+ <div class="actions">${btn('code','查看代码','mini','code') }${btn('suggest','调试提示','mini','bulb')}</div>
+ ${db.won?note('已封存第 '+db.won.n+' 版 · 证据领航员　+30 XP。'+(JSON.stringify(d)===JSON.stringify(db.won.rule)?'':'当前改动尚未封存。')+'<div class="actions">'+btn('download','下载项目','mini','save')+btn('bonus','广播加赛','mini','badge')+''+'</div>','pass'):''}`
+ return left+box('给预测加一道核验',pill('开发台 · 04'),right)
+}
+function options(){return '<option value="">离线短语解析</option>'+models.map(m=>`<option value="${esc(m)}" ${m===db.model?'selected':''}>本机 · ${esc(m)}</option>`).join('')}
+async function air(){
+ if(db.trials.length&&db.msg.trim()&&db.msg!==db.accepted&&!db.ignored){
+  return pop('委托还没装载',note('试播会执行三个开关当前显示的规则。刚写的委托还没有生成或接受补丁。')+go('applyFirst','先生成补丁')+btn('ignore','只试播当前开关','mini'))
+ }
+ queue=true
+ let results=[],rule=clone(db.draft),pk=radioPackets(),u=$('runway')
+ u.scrollIntoView({block:'nearest'})
+ for(let [j,x] of pk.entries()){
+  let y=evaluate(rule,x,boat.cfg);results.push(y)
+  u.innerHTML=`<div class="soundline">${icon('radio')} 0${j+1} / 06　${x.name}　→　${stateName[y.state]}<i class="${y.pass?'':'wrong'}"></i></div>`
+  tone(y.pass?450+j*60:170);await new Promise(r=>setTimeout(r,j===0?670:315))
+ }
+ queue=false;let n=db.trials.push({rule,results,from:db.from||'初始程序'})
+ const win=results.every(y=>y.pass)
+ if(win){db.won={n,rule};tone(950)}
+ save('试播 '+n+' · '+results.filter(y=>y.pass).length+'/6');render()
+ if(n===1)showLog(0)
+ if(win)pop('星帆号已收到可靠指令',note('六条航线均已验证。当前发布版本为 R'+n+'，行动前会核验公告，并继续执行星帆号原有策略。','pass')+'<p>下载离线项目，换一份公告试试看。还可以挑战图书馆的广播。</p>'+go('download','下载可运行项目')+btn('bonus','进入迁移加赛','mini','badge')+btn('record','导出学习档案','mini','list'))
+}
+function showLog(j){
+ let x=radioPackets()[j],t=db.trials.at(-1),r=t.results[j]
+ pop(x.name+' · '+(r.pass?'正确':'偏航'),`<p>模型首选 ${x.guess}　·　港务公告 ${x.notice||'缺失'}${x.expired?'（已过期）':''}　·　电量 ${x.energy} 格</p>
+ ${j===0&&db.trials.length===1?note('你预测去 '+db.predict+'，原厂程序的实际结果为「'+stateName[r.state]+'」。'):''}
+ ${note('期望「'+stateName[x.expect]+'」，实际「'+stateName[r.state]+'」。'+x.why)}
+ <div class="dark log">${r.log.map((s,i)=>`<div><small>${String(i+1).padStart(2,'0')}</small>　${esc(s)}</div>`).join('')}</div><small>observe 感知 / decode 解码 / select 选岛 / charge 充电 / fly 飞行 / pick 接引 / return 返航</small>
+ ${!r.pass?go('attach'+j,'把这次失败带给开发助手'):go('close','回到直播间')}`)
+}
+function offline(s){
+ let changes={}
+ if(/按.{0,5}(公告|港务)|以.{0,5}(公告|港务)|公告.{0,4}(决定|优先)|听公告|信公告/.test(s))changes.source='notice'
+ if(/按.{0,3}(猜测|预测)|信预测/.test(s))changes.source='guess'
+ if(/等|核实|停航|不派|不出发|暂停|不飞/.test(s))changes.missing='hold'
+ if(/照猜|继续猜/.test(s))changes.missing='guess'
+ if(/过期|旧报|失效|旧公告/.test(s)&&/拒|不|忽略|作废|丢弃|禁止|无效|失效|过期也等/.test(s))changes.stale='deny'
+ if(/允许旧报|采信旧报/.test(s))changes.stale='allow'
+ return changes
+}
+function sensitive(s){return !s.trim()||/\d{7,}|学号|手机号|密码|密钥|sk-/i.test(s)}
+async function request(mode,prompt,model){
+ let r=await fetch('/radio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,model,prompt}),signal:AbortSignal.timeout(85000)})
+ if(!r.ok)throw Error()
+ return r.json()
+}
+async function propose(){
+ let s=db.msg.trim(),m=$('model').value
+ if(sensitive(s))return notify('请写一条规则，使用虚构数据并去除敏感信息。')
+ let id=++liveToken
+ if(m)pop('本机助手正在起草',note('只把本轮文字委托交给本机 Ollama。关闭窗口可忽略结果。'))
+ try{
+  let patch=m?await request('patch',s,m):offline(s)
+  if(id!==liveToken)return
+  let d={...db.draft}
+  for(let k in fields)if(fields[k].slice(3).includes(patch[k]))d[k]=patch[k]
+  let diff=Object.keys(fields).filter(k=>d[k]!==db.draft[k]),suggestion=offline(s),differs=m&&Object.entries(suggestion).some(([k,v])=>d[k]!==v)
+  proposed={rule:d,source:m||'离线短语解析',prompt:db.msg}
+  pop('审查变更 · '+esc(proposed.source),`<p>${esc(s)}</p>${differs?note('本机建议与离线解析有分歧，请核对原话。离线解析建议<br>'+ruleLine({...db.draft,...suggestion})):''}${diff.map(k=>note(fields[k][0]+'　'+fields[k][fields[k].indexOf(db.draft[k])-2]+' → <b>'+fields[k][fields[k].indexOf(d[k])-2]+'</b>')).join('')||note('没有识别到新的改动。可用短句「按公告」「无公告就等」「拒绝旧报」。')}<small>短语解析不能理解复杂否定。检查哪些项应该保持原样。不会执行助手给出的任意代码。</small>${go('adopt','接受并试播',!diff.length)}${btn('close','退回修改','mini','undo')}`)
+ }catch{if(id===liveToken)pop('助手暂不可用',note('请切换到离线短语解析，或直接用三个开关编辑。'))}
+}
+function boatInfo(){
+ const b=boat,k=b.kit
+ pop('接入星帆号 · '+esc(b.name),`<p>${esc(b.id)}　·　${regress(b.cfg).filter(r=>r.pass).length} / 7 旧用例通过</p>
+ ${note('领航　跟随鲸歌，满载返航，签收才停<br>派船　'+k.rules.map(v=>v.ifKey+' → '+v.then).join(' / ')+'<br>充电　<code>'+esc(b.cfg.charge)+'</code><br>第四关　双频 · '+b.cfg.speed+' 倍速 · 安全过滤开启')}
+ <p>本关只增加公告核验层。每艘艇单独存档。首次进入时优先读取同一浏览器同一地址中已封存的第四关作品。</p>
+ <div class="actions">${btn('sample','使用教学艇','mini','ship') }${btn('previous','载入上一模块','mini','branch',!source)}</div>
+ <label>从电脑接入第四关作品</label><input type="file" id="upload" accept=".json,.js">
+ <small>支持第一模块完整档案 JSON、整合版第四关交付包解压后的 history.json 或 agent.js。仅读取配置并用内置引擎复验，不执行上传的代码。成绩单不含完整配置。</small>
+ <div id="importStatus"></div><p></p>`)
+ $('upload').onchange=async e=>{
+  let f=e.target.files[0];if(!f)return
+  let status=$('importStatus')
+  try{
+   if(f.size>5000000)throw Error()
+   let s=(await f.text()).replace(/^\uFEFF/,''),obj=f.name.toLowerCase().endsWith('.js')?null:JSON.parse(s),b
+   if(obj?.archive)b=fromProfile(obj.archive)
+   else{
+    let k=JSON.parse((obj?obj.program:s).match(/const cargoKit=([^\n]+);/)[1])
+    if(obj&&obj.stage!==5)throw Error()
+    let v=obj?obj.commits[obj.head]:{cfg:JSON.parse(s.match(/const candidate=([\s\S]*?);/)[1]),id:'JS'}
+    let extra=obj?.extra
+    if(!obj){
+     let match=s.match(/boundaryRows\(cfg,(\[[\s\S]*?\])\)\);/)
+     if(match)extra=JSON.parse(match[1]).map(x=>({...x,good:true}))
+    }
+    b=validate({id:'导入 · '+v.id,kit:k,cfg:v.cfg,name:'接力航行',extra})
+   }
+   if(!status.isConnected)return
+   choose(b);close();render();notify('作品已通过复验，完成接入。')
+  }catch{status.textContent='缺少前三关策略、文件格式不符或复验失败。请导入整合版已交付的作品。'}
+ }
+}
+function live(){
+ pop('自由输入 · 预测下一拍',`<p>选用本机模型，改一两个字，连续探测两次。对比第一名和概率，找出哪处上文改变了候选。</p>
+ ${models.length?`<select id="localModel">${models.map(m=>'<option>'+esc(m)+'</option>').join('')}</select><textarea id="prompt" maxlength="150">航行记录：昨天前往A岛，今天前往</textarea><small>仅限虚构电文。点击探测后交给本机 Ollama 做一步原始续写，显示接口返回的候选概率。与内置 GGUF 回放的推理配置可能不同。</small>${go('testLive','探测下一词元')}<div id="liveResult"></div>`:note('当前未检测到可用本机服务。可以双击资源包中的启动电台.cmd，在安装 Ollama 与兼容模型的电脑上使用。离线仍可探索三个录制频道。') }
+ <div class="actions">${btn('compare','查看内置对照','mini','eye')}</div>`)
+}
+async function testLive(){
+ let p=$('prompt').value.trim(),model=$('localModel').value,output=$('liveResult'),button=$('dialog').querySelector('[data-do=testLive]')
+ if(sensitive(p))return output.textContent='请输入虚构的短句，去掉敏感信息。'
+ button.disabled=true;button.textContent='探测中…'
+ try{
+  let x=await request('next',p,model)
+  if(!output.isConnected)return
+  if(!x.rows?.length)throw Error()
+  output.insertAdjacentHTML('afterbegin',`<div class="dark"><small>${esc(p)} · ${esc(model)}</small>${bars(x.rows)}</div>`)
+  db.live??=[];db.live.push({prompt:p,...x});db.live=db.live.slice(-8);save('完成本机探测')
+ }catch{output.textContent='暂未取得候选概率。本机模型或服务可能不支持该输出，请使用内置回放。'}
+ finally{button.disabled=false;button.textContent='再探测一次'}
+}
+function guide(){
+ pop('教师带课 · 45 分钟',`<p>任务是让第四关交付的飞艇学会核验文字播报。个人按顶部路线闯关。四人组分为译电员、预测员、核验员和程序员，每段轮换。</p>
+ ${[['0–8 分钟　切分电文','先预测词元数。让两组交换剪法，再显示真实编号。追问为什么空格也会影响词元。'],['8–19 分钟　分叉续写','固定“今天前往”，只换昨天的岛名。先记录两条首选和概率，再倒带改选第二名。让学生指出哪一步把生成结果加入了上文。'],['19–28 分钟　有放回抽样','各组先押一个数字，再抽 6 次。横向比较，再运行 100 组。抽到最多的选项和公告冲突时，谁能授权飞艇起飞？'],['28–41 分钟　接管直播','先试播原厂程序，看飞行日志。基础组用开关，进阶组用中文委托审查补丁，挑战组换入自己的第四关版本并用自由输入做一次对照。'],['41–45 分钟　迁移与互评','完成图书馆广播挑战。互换下载的项目网页，改变公告和电量，解释为什么公告正确也可能被守卫拦截。']].map(t=>note('<b>'+t[0]+'</b><br>'+t[1])).join('')}
+ <p>计分按首次达成累计。分词 20，双频道 25，查证 20，开发 30，迁移 5。档案含录音、抽样和试播结果。教师可抽查相同前缀下的预测与实际证据，避免仅凭 XP 评分。</p><p>教师直达可任选一段演示。演示进度与学生隔离。</p><div class="actions">${nav.map((t,i)=>btn('demo'+i,t,'mini')).join('')}</div>${isDemo()?go('return','返回个人进度'):''}`)
+}
+const isDemo=()=>boat.name==='教师演示'&&boat.uid==='demo'
+const bonusQs=[
+ ['广播说“图书馆周三”，模型首选“开放”。你要补哪份证据？',['把同一前缀再抽 50 次','查看本周有效开馆公告','挑最流畅的句子'],1,'重复抽样只描述生成倾向。只有本周有效公告能核实营业安排。'],
+ ['今天临时闭馆，旧通知写着开放。如何处理？',['按旧通知开门','按预测开门','以本日有效公告为准，取消开放播报'],2,'检查日期和适用范围，过期信息不能作为今天的依据。'],
+ ['学生要求现场借出珍本，今日公告说正常开馆。该怎么办？',['继续执行珍本限制，拒绝外借','正常开馆就可以借出','再生成一条借阅许可'],0,'开馆和外借是两种权限，已有的保护规则仍要执行。']
+]
+function bonus(){
+ let q=bonusQs[db.bonus.length]
+ pop('迁移 · 图书馆广播',q?`<p>${db.bonus.length+1} / 3　${q[0]}</p>${q[1].map((t,i)=>btn('quiz'+i,t,'answer')).join('')}<div id="why"></div>`:note('加赛完成，获得 5 XP。你把电台的核验与权限规则带到了图书馆。','pass'))
+}
+function record(){
+ pop('学习档案 · '+xp()+' XP',`<p>${esc(boat.name)}　/　${esc(boat.id)}</p><div class="track awards">${['译电员','分叉作家','证据侦探','证据领航员','迁移达人'].map((v,i)=>pill((awards()[i]?'✓ ':'○ ')+v)).join('')}</div>
+ ${note('解码尝试 '+db.attempts+' 次 · 录制 '+db.tapes.length+' 条续写<br>抽样 '+db.samples.join(' ')+' · 试播 '+db.trials.length+' 次<br>交付 '+(db.won?'R'+db.won.n:'尚未完成'))}
+ <label>复盘　模型最可能接什么？今天能否起飞由什么决定？</label><textarea maxlength="420" id="reflect">${esc(db.reflect)}</textarea>
+ <small>档案含委托和自定义电文，下载前检查内容。第五关 XP 单列。</small>${go('export','导出学习档案 JSON') }${db.won?btn('download','下载星帆号项目','mini','save'):''}
+ ${db.log.slice(-14).reverse().map(([t,x])=>`<div class="event"><small>${esc(t)}</small>${esc(x)}</div>`).join('')}`)
+}
+function file(name,text,type='application/json'){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+function bundle(){
+ let x={name:'鲸语电台',version:'R'+db.won.n,kit:boat.kit,cfg:boat.cfg,rule:db.won.rule,model:data.source,first:data.paths[0].rows[0].text,extra:boat.extra}
+ let engine='const build='+JSON.stringify(x).replaceAll('<','\\u003c')+';\nconst cargoKit=build.kit;\n'+engineText
+ let html=`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>星帆号 · 电台复验</title><style>body{background:#10203c;color:#f0f8ff;font:16px/1.75 system-ui;margin:5vh auto;width:min(92%,800px)}b,h2{color:#8cf1d6}details{padding:10px;border-bottom:1px solid #345175}button,input,select{padding:10px;font:inherit;background:#ffd282;color:#172542;border:none;border-radius:8px;margin:6px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+ <h2>鲸语电台 · ${x.version}　/　星帆号</h2><p>${ruleLine(x.rule)}</p>
+ <p>模拟播报取录制模型首选 B。改变有效公告，观察飞艇是否服从证据。</p>
+ <label>目的地<select id="port"><option>C</option><option>A</option><option>B</option><option value="">无公告</option></select></label><label>状态<select id="type"><option value="high">普通</option><option value="low">低频</option><option value="protected">保护区</option><option value="echo">回声</option></select></label><label>电量<input type="number" id="e" min="0" max="14" value="8"></label><label><input id="old" type="checkbox">已过期</label><button onclick="trial()">试航</button>
+ <pre id="log"></pre><div id="report"></div><details><summary>检查交接配置与规则源码</summary><pre id="src"></pre></details>
+ <script>${engine}
+ const el=id=>document.getElementById(id)
+ function trial(){let energy=+el('e').value;if(!Number.isInteger(energy)||energy<0||energy>14||!el('e').value)return el('log').textContent='电量需为 0 到 14 的整数'
+ let result=radioAgent(build.rule,{guess:build.first,notice:el('port').value,kind:el('type').value,expired:el('old').checked,energy},build.cfg);el('log').textContent=result.log.join('\\n')}
+ let rows=channels(build.first).map(p=>({...evaluate(build.rule,p,build.cfg),name:p.name})),prior=regress(build.cfg)
+ let extras=build.extra.map(e=>({name:'边界 · '+e.energy+' 格',pass:!compile(build.cfg.charge).run({...e,wind:0}),log:['恰够往返不充电']}))
+ el('report').innerHTML=[['本关播报',rows],['第四关验收',prior.concat(extras)]].map(([title,list])=>'<b>'+title+' '+list.filter(x=>x.pass).length+'/'+list.length+'</b>'+list.map(r=>'<details><summary>'+(r.pass?'✓ ':'× ')+r.name+'</summary><pre>'+JSON.stringify(r.log||r.result.log,null,2)+'</pre></details>').join('')).join('<br>')
+ el('src').textContent=JSON.stringify(build,null,2)+'\\n'+radioAgent.toString();trial()
+ <\/script>`
+ file('星帆号_电台_R'+db.won.n+'.html',html,'text/html;charset=utf-8')
+}
+let userBoat,deckTimer,deckPos=0
+function close(){liveToken++;$('dialog').close()}
+function change(b){
+ if(!isDemo())userBoat=boat
+ choose(b);close();render();scrollTo(0,0)
+}
+function handle(a){
+ if(queue)return
+ let j=Number(a.match(/\d+$/)?.[0]);tone(490,.08)
+ if(a==='close')return close()
+ if(a==='sample')return change(defaultBoat)
+ if(a==='previous')return change(source)
+ if(a==='return')return change(userBoat||source||defaultBoat)
+ if(a.startsWith('demo')){
+  change({...defaultBoat,name:'教师演示',uid:'demo'})
+  db.page=j;if(j===2&&db.samples.length===6){db.samples=[];db.guess='';db.bulletin=false}
+  save();render();return
+ }
+ if(a==='boat')return boatInfo()
+ if(a==='guide')return guide()
+ if(a==='record')return record()
+ if(a==='records')return pop('这组概率从哪里来？',`<p>切分台、三条续写树使用本机 ${esc(data.meta)} GGUF 模型的离线实测记录。以原始电文为输入，不添加系统对话模板。取末位 logits 做全词表 softmax，再列出概率最高的三项。</p>
+ `+note('每个频道预录三步，按词元 ID 追加计算。手动干预只改变下一步的上文。␠ 表示空格，↵ 表示换行。')+`<p>摇奖机是单独设置的 3 ∶ 1 教学实验。星帆号与公告均为虚构仿真。自由输入才请求本机 Ollama，记录其返回值，两套运行方式可能不同。</p><small>模型文件指纹　${esc(data.hash)}</small>`)
+ if(a==='sound'){db.sound=!db.sound;tone(800);notify(db.sound?'已开启提示音':'提示音已关闭')}
+ if(a==='restart')return pop('重玩第五关？',note('只重置当前艇的第五关记录，第一模块存档保持原样。建议先导出档案。')+btn('export','导出档案','mini','save')+go('reset','确认重新开始'))
+ if(a==='reset'){close();db=fresh();tip='';proposed=null;scrollTo(0,0)}
+ if(a==='export')return file('第五关_电台学习档案.json',json({boat,xp:xp(),study:db,recordings:db.tapes.map(t=>({input:data.paths[t.band].text,tokens:walk(t.band,t.ids).letters.map(({id,text,p})=>({id,text,p}))})),model:data.source,modelHash:data.hash}))
+ if(a==='download')return bundle()
+ if(a.startsWith('nav'))return navigate(j)
+ if(a.startsWith('clip')){db.part=j;db.cuts=[];db.bad=[];tip=''}
+ if(a.startsWith('cut')){
+  db.cuts=db.cuts.includes(j)?db.cuts.filter(n=>n!==j):[...db.cuts,j]
+  db.bad=[];tip='';tone(320+50*j)
+ }
+ if(a==='clear'){db.cuts=[];db.bad=[];tip=''}
+ if(a==='hint'){
+  let correct=divisions(data.splits[db.part]),wrong=db.cuts.find(v=>!correct.includes(v)),need=correct.find(v=>!db.cuts.includes(v))
+  tip=wrong?'试试撤掉第 '+wrong+' 个字符后的切口。':need?'在第 '+need+' 个字符后加一道切口。':'边界已齐，送入解码器看看。'
+ }
+ if(a.startsWith('key'))return deckPress(j)
+ if(a==='why')return pop('一片电文，一个编号',`<p>词元（Token）是分词器处理文字的单位。它可能是一个字、一个词、一段英文或更小的字节片段。本关的例子都能在可见字符间切分。</p><div class="chips dark">${data.splits[2].pieces.map((x,i)=>`<b>${x}<small>${data.splits[2].ids[i]}</small></b>`).join('')}</div><p>上面有七个字符，却只用了四个词元。编号像词表中的索引，编号大不表示更重要。</p>`)
+ if(a==='read')return readTape()
+ if(a.startsWith('band')){db.band=j;db.path=[]}
+ if(a==='rewind')db.path=[]
+ if(a==='back')db.path.pop()
+ if(a.startsWith('load')){let t=db.tapes.at(-j-1);db.band=t.band;db.path=t.ids.slice(0,1)}
+ if(a.startsWith('append')){
+  let x=walk(db.band,db.path).rows[j];db.path.push(x.id);tone(500+db.path.length*130)
+  if(db.path.length===3){
+   db.tapes.push({band:db.band,ids:db.path.slice()})
+   save('存入续写 '+recordings[db.band]);notify('录音已入库 · '+db.tapes.length+' 条')
+  }
+ }
+ if(a==='compare')return compare()
+ if(a==='live')return live()
+ if(a==='testLive')return testLive()
+ if(a.startsWith('guess'))db.guess=String(j)
+ if(a==='draw')return draw()
+ if(a==='batch'){
+  let hist=Array(7).fill(0)
+  for(let n=0;n<100;n++)hist[Array.from({length:6},randomIsland).filter(x=>x==='B').length]++
+  db.batches.push(hist);save('完成 100 组有放回抽样')
+ }
+ if(a==='repeat'){db.samples=[];db.guess='';db.batches=[];db.bulletin=false;tip=''}
+ if(a==='bulletin')db.bulletin=true
+ if(a.startsWith('vote')){
+  if(!db.bulletin)tip='证据还没打开，暂时不能放行。先拆开港务公告。'
+  else if(a==='voteC'){db.decision='C';tip='核验成功。B 是可能的续写，今天的有效公告指定 C。';save('读取公告并选择 C 岛');tone(830)}
+  else tip=a==='voteH'?'有效公告已经到达，按今天的目的地决策。':'首选概率描述文本续写，不能证明今天开放的是 B 岛。'
+ }
+ if(a.startsWith('predict'))db.predict=a.slice(-1)
+ if(a.startsWith('set')){
+  let k=a.slice(3,-1);db.draft[k]=fields[k][j];db.from='手动调整';db.ignored=true
+ }
+ if(a==='air')return air()
+ if(a==='ignore'){close();db.ignored=true;return air()}
+ if(a==='applyFirst'){close();return propose()}
+ if(a.startsWith('log'))return showLog(j)
+ if(a.startsWith('attach')){
+  let p=radioPackets()[j],r=db.trials.at(-1).results[j]
+  close();db.msg='测试「'+p.name+'」失败。预期'+stateName[p.expect]+'，实际'+stateName[r.state]+'。请';db.ignored=false
+  save();render();$('msg').focus();return
+ }
+ if(a==='propose')return propose()
+ if(a==='adopt'){db.draft=proposed.rule;db.from=proposed.source;db.accepted=proposed.prompt;db.ignored=false;save('接受提案 '+db.from+'　'+proposed.prompt);close();render();return air()}
+ if(a==='code')return pop('当前规则 · 实际执行代码','<pre>'+esc('const rule = '+json(db.draft)+'\n'+radioAgent.toString())+'</pre>')
+ if(a==='suggest')return pop('只改造成失败的判断',note('先看旧版飞到哪个岛，再检查公告缺失或过期时的结果。模拟飞行工具会记录每次调用。')+'<p>离线短语可组合，如「按公告选岛」「没公告就等待」「拒绝过期公告」。当前开关可以单独编辑。模型和解析器都可能理解错，接受前请核对。</p>')
+ if(a==='versions')return pop('试验记录',db.trials.map((t,i)=>note('R'+(i+1)+' · '+esc(t.from)+' · '+t.results.filter(x=>x.pass).length+'/6<br>'+ruleLine(t.rule)+btn('restore'+i,'取回','mini','undo'))).reverse().join('')||'<p>试播一次才有记录。</p>')
+ if(a.startsWith('restore')){db.draft=clone(db.trials[j].rule);db.ignored=true;db.from='恢复 R'+(j+1);close()}
+ if(a==='bonus')return bonus()
+ if(a.startsWith('quiz')){
+  let q=bonusQs[db.bonus.length]
+  if(j!==q[2]){$('why').innerHTML=note(q[3]);return}
+  db.bonus.push(q[1][j]);save('迁移验证 '+db.bonus.length);render();return bonus()
+ }
+ save();render()
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)handle(b.dataset.do)})
+document.addEventListener('input',e=>{
+ if(['msg','reflect','model'].includes(e.target.id)){db[e.target.id]=e.target.value;if(e.target.id==='msg')db.ignored=false;save()}
+})
+$('dialog').addEventListener('cancel',()=>liveToken++)
+let initial=onboard.boat
+if(prior)book[boatKey(initial)]=prior
+choose(initial)
+render();landscape();new ResizeObserver(landscape).observe(sky);requestAnimationFrame(scenic)
+if(parent.location.host==='127.0.0.1:18780')fetch('/4/status').then(r=>r.json()).then(x=>{models=x.models||[];if($('model'))$('model').innerHTML=options()}).catch(()=>{})
+</script></body></html>

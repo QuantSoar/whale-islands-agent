@@ -1,0 +1,796 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>迷雾鲸歌 · 鲸灯群岛 | Agent 动手做 02</title><style>*{box-sizing:border-box}
+:root{--night:#082933;--ocean:#10434b;--teal:#126e69;--cream:#fff5d9;--paper:#fff4d8;--yellow:#ffc859;--ink:#173b3d;--red:#ae452f;--faint:#496664;--edge:#c6b999;--serif:"STZhongsong","Songti SC","SimSun",serif}
+body{margin:0;color:var(--cream);min-height:100dvh;background-color:#123e43;background-image:radial-gradient(ellipse at 50% 15%,#215860,transparent 79%),repeating-linear-gradient(1deg,transparent 0 4px,#071e2717 5px 6px),repeating-linear-gradient(90deg,#061e2515 0 1px,transparent 2px 109px);font:15px/1.6 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;font-weight:bold;display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:transform .14s,filter .14s,box-shadow .14s}button:hover:not(:disabled){filter:brightness(1.055);transform:translateY(-2px)}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ee9947;outline-offset:3px}button svg,.line svg{flex:none}p,h1,h2,h3{margin:0}h2,h3{line-height:1.42}h2{font-size:22px}h3{font-size:17px}b{font-weight:700}small,.minor{font-size:13px;color:var(--faint)}.line,.bar,nav,#tools,.brand,.between,.row,.cta,.steps,.tabs,.phead,.claims,.slot,.foot,.tally,.edit,.tabs,.miniNav{display:flex;align-items:center;gap:12px}.between,.phead,.foot,.bar{justify-content:space-between}.row>*{flex:1}.stack{display:grid;gap:12px;align-content:start}.tight{gap:7px}.wrap{flex-wrap:wrap}.line{gap:7px}
+header{background:#082a34;border-bottom:1px solid #579193;position:relative;z-index:3}.bar,.sceneInner,main{width:min(93%,1376px);margin:auto}.bar{height:72px}.brand{font-size:21px;font-weight:900;line-height:1.2;letter-spacing:2px;white-space:nowrap}.brand small{display:block;color:#9dc8c5;font:700 11px/1.4 "Microsoft YaHei";margin-top:5px;letter-spacing:1.25px}nav{height:100%;gap:clamp(14px,2.4vw,44px)}nav button{height:100%;color:#bfd6d3;position:relative;font-size:15px;gap:8px}nav button span{font:700 13px/1 Consolas;color:#74a3a1}nav .here,nav .here span{color:var(--yellow)}nav .here:after{content:'';position:absolute;bottom:0;height:3px;background:var(--yellow);width:100%;border-radius:3px}nav .won span{color:#68edbf}#tools{gap:19px}#tools button{color:#dfede6;font-size:14px}
+#scene{position:relative;height:clamp(159px,22vh,234px);overflow:hidden;background:#154550;border-bottom:1px solid #71978e}#scene:after,#sky{position:absolute;inset:0;width:100%;height:100%}#scene:after{content:'';background:linear-gradient(90deg,#082d37fb 0%,#0b3843ed 21%,#10364292 40%,#12384000 60%),linear-gradient(0deg,#123e43b3,transparent 20%);pointer-events:none}.sceneInner{height:100%;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between}#headline{width:60%;text-shadow:0 2px 5px #071b26b3}#headline strong,.eyebrow{color:#ffd074;font-size:12px;letter-spacing:1.6px;font-weight:700}h1{font-family:var(--serif);font-size:clamp(30px,3vw,48px);line-height:1.3;letter-spacing:2px;margin:6px 0 8px;font-weight:900}#headline p{color:#fff7e6;font-size:clamp(14px,1.16vw,18px)}#meters{align-self:flex-start;margin-top:20px;background:#0a3540e6;color:#ffe2a1;padding:7px 16px;border:1px solid #ffe6a066;border-radius:30px;font-weight:bold;display:flex;gap:9px;font-size:14px;align-items:center}
+main{padding:21px 0 30px}main.enter{animation:slide .36s ease-out}@keyframes slide{from{transform:translateY(8px);opacity:.5}}
+.paper,dialog,.memo{background-color:var(--paper);background-image:radial-gradient(ellipse at 40% 20%,#fff9e8,#fff2d2 80%,#fae8bd);color:var(--ink);border:1px solid #ffeac3;border-radius:13px;box-shadow:0 4px 0 #bca47b,0 10px 22px #041e2b69;padding:clamp(16px,1.5vw,24px)}.memo{background-image:none;background-color:#fffbeb;border:1px solid #d3c5a4;box-shadow:none;padding:13px}.stamp,.titleTag{font-size:12px;letter-spacing:1px;color:#29716b;display:inline-flex;align-items:center;gap:7px;font-weight:bold}.stamp{border:2px solid currentColor;border-radius:4px;text-align:center;justify-content:center;padding:4px 8px;transform:rotate(-3deg)}.red{color:var(--red)}.green{color:#147464}.phead{padding-bottom:13px;border-bottom:1px dashed var(--edge)}.row{align-items:stretch}.dark{background:#0a3039;color:#f6ecd1;padding:15px;border-radius:10px;border:1px solid #366269}.dark small,.muted{color:#a1c7c3}.dark b{color:#ffd778}.hint,.bad,.good{border-radius:8px;font-size:14px;padding:11px 14px;background:#f6e7bc;color:#704d21;line-height:1.6}.bad{background:#ffe1ca;color:#8e3f27}.good{color:#0c5b51;background:#d7ebd9}.btn,.weak,.alt,.thin,.redbtn{font-size:15px;padding:11px 19px;border-radius:8px;color:#382b16;background:#ffc453;box-shadow:0 3px #b8782d;line-height:1.5}.weak{background:#fdf8e4;border:1px solid #c7bb9f;color:#29494b;box-shadow:0 2px #c9b895}.alt{background:#126964;color:#fffae9;box-shadow:0 3px #0a4e49}.redbtn{background:#b95539;color:white;box-shadow:0 3px #853722}.thin{background:#e9e4cb;color:#15635c;box-shadow:none;font-size:13px;padding:7px 12px}.link{color:#fae1ac;font-size:14px}.paper .link,dialog .link{color:#176c65}.foot{margin-top:19px}.foot p{font-size:14px;color:#c7deda}.foot button{flex:none}
+.peeps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:8px 4px 0}.file{position:relative;padding:20px 21px 19px;display:grid;gap:13px;align-content:start}.file:nth-child(1){transform:rotate(-.65deg)}.file:nth-child(3){transform:rotate(.65deg)}.pin{position:absolute;top:-9px;left:calc(50% - 9px);border-radius:50%;height:19px;width:19px;background:radial-gradient(circle at 33% 24%,#ffebc8,#ee7651 27%,#b6452d 65%,#7b3025);box-shadow:0 3px 1px #883727,1px 6px 5px #4e300662}.profile{display:flex;align-items:center;gap:17px}.profile svg{width:clamp(76px,6.9vw,104px);height:auto;filter:drop-shadow(0 2px 0 #87693966);border-radius:50%;border:2px solid #fffefa;flex:none}.profile h3{font-family:var(--serif);font-size:23px;margin:3px 0}.profile small{font-size:14px}.profile .titleTag{font:700 12px Consolas;letter-spacing:1.4px}.file:nth-child(2) .pin{background:radial-gradient(circle at 33% 24%,#fff6cf,#ffcc54 27%,#d68e25 72%);box-shadow:0 3px 1px #9d5a21,1px 6px 5px #4e300662}.file:nth-child(3) .pin{background:radial-gradient(circle at 30% 27%,#e3fbdc,#54b8a5 27%,#1d665f 72%);box-shadow:0 3px 1px #204a49,1px 6px 5px #4e300662}
+.quote{line-height:1.55;font-size:15px;border-top:1px dashed #cdbd97;padding-top:12px;min-height:60px}.cut{justify-content:flex-start;border:1px dashed #b9ac89;border-radius:7px;background:#fff9e8;font-weight:600;letter-spacing:.2px;color:#35504e;padding:9px 12px;text-align:left;gap:9px;font-size:14px}.cut svg{color:#af8055}.cut:hover,.cut.chosen{border-color:#197f71;background:#d2f0df;color:#10594f}.cut.chosen svg{color:inherit}
+.story{position:relative;margin-top:25px;display:grid;grid-template-columns:minmax(0,1fr) 179px;gap:26px;padding:17px 22px 19px}.story h3{font-size:18px}.claims{display:grid;grid-template-columns:.85fr 1.2fr 1.18fr;gap:12px}.slot{border-bottom:2px dotted #baad8c;justify-content:flex-start;display:flex;gap:8px;padding:7px 0;white-space:normal;font-size:14px;font-weight:700;line-height:1.5;min-height:52px}.slot label{flex:none;color:#846234;font-size:14px}.slot em{color:#87826e;font-style:normal;font-weight:500}.slot.done{color:#09635c}.slot.done span{background:#deecce;animation:pop .26s ease-out;cursor:pointer}.cta{border-left:1px dashed #cdbd98;flex-direction:column;justify-content:center;padding-left:20px}.cta button{width:100%}.ribbon{color:#ffda83;font-size:14px;letter-spacing:.3px}.stamp.hit{animation:slam .32s ease-in-out}.float{position:absolute;pointer-events:none;z-index:5}
+@keyframes slam{0%{opacity:0;transform:scale(2.1) rotate(-15deg)}75%{opacity:1;transform:scale(.94) rotate(-3deg)}}@keyframes pop{0%{opacity:0;transform:translateY(-7px)}}
+.duo{display:grid;grid-template-columns:1.14fr 1fr;gap:23px;align-items:start}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tabs{gap:9px;flex-wrap:wrap}.tabs button{border:1px solid #c6b99b;border-radius:7px;color:#274c49;background:#fffbef;font-size:14px;padding:8px 13px}.tabs .sel{background:#155d60;color:#fff1c9;border-color:#155d60}.tabs button.done{box-shadow:inset 0 -4px #41b99a}.tally{gap:8px}.tally b{color:var(--teal);font-size:20px}.casebuttons{display:flex;gap:9px}.casebuttons button{flex:1;border:1px solid #bfad87;border-radius:7px;background:#fffdf1;padding:7px 1px;display:grid;gap:0;place-items:center;font:700 17px/1.5 Consolas}.casebuttons .sel{box-shadow:0 0 0 2px #207e79;background:#165860;color:white}.casebuttons small{font:500 12px/1.5 "Microsoft YaHei";color:inherit}.casebuttons .yes{background:#d3ecdc;color:#116c61}
+.film{position:relative;isolation:isolate;overflow:hidden;border-radius:9px;background:#143e46;color:#ffedc7;box-shadow:inset 0 0 0 4px #07262b;padding:11px;min-height:207px;touch-action:pan-y}.film canvas{display:block;width:100%;height:186px}.film button{position:absolute;top:10px;right:12px;color:#ffefc0;font-size:13px;padding:5px 10px;background:#072c33bd;border:1px solid #77a5a0;border-radius:7px}.film .filmTitle{position:absolute;top:15px;left:18px;color:#f6d99e;font-family:Consolas,"Microsoft YaHei";font-weight:700}.film .watermark{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);font-size:14px;white-space:nowrap;background:#0a3037e0;border-radius:8px;padding:4px 12px}
+.seal{border:2px solid currentColor;border-radius:11px;flex-direction:column;gap:4px;padding:12px 4px;box-shadow:inset 0 0 0 3px #fffae9,inset 0 0 0 4px currentColor;font-size:17px}.seal small{color:inherit;font-size:13px;font-weight:500}.seal:hover{background:#fffdf2}.seal:active{animation:slam .26s}.send{color:#066352}.skip{color:#55576f}.block{color:#af422a}.scan{color:#945a18}.receipt b{font-size:17px}.receipt{flex-direction:column;align-items:flex-start;gap:3px;background:#fffbeb;padding:12px;display:flex;border-radius:8px;border:1px dashed #b9ab87}.receipt small{font-size:13px}
+select,input[type=text],textarea{font-size:14px;background:#fffef7;border-radius:7px;border:1px solid #b8baa1;padding:9px;color:var(--ink);width:100%;min-width:0}textarea{resize:vertical;line-height:1.5}label.field{display:grid;grid-template-columns:88px 1fr;align-items:center;font-weight:700;font-size:14px;gap:7px}.bots{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bot{background:#103a46;border:1px solid #3b636b;border-radius:9px;padding:13px 10px 10px;color:#f6eed9;display:grid;justify-items:center;gap:4px;position:relative;min-width:0}.bot small{color:#b9e2da}.bot.caught{background:#d8e6cf;border-color:#93b593;color:#104b47}.bot.caught small{color:#39615e}.bot .stamp{position:absolute;top:13px;right:6px;background:#fff6d9e8}.bot svg{max-width:100%}.bot:nth-child(2) svg{animation-delay:.4s}.bot:nth-child(3) svg{animation-delay:.7s}.bot:not(.caught) svg{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+.runline{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.runline span{padding:4px 7px;background:#ddeddf;border-radius:5px;font-size:13px;color:#115652;font-weight:bold;animation:pop .36s both}.runline .alert{color:#993d24;background:#ffddc6}.runline i{font-style:normal;color:#937d55}.edit{border:1px solid #cdb992;background:#fffdf2;gap:7px;border-radius:8px;padding:7px 10px;font-size:14px}.edit.active{background:#d6f3df;border-color:#147a6c}.edit select{flex:1;min-width:90px;padding:6px}.edit b{font-size:14px;min-width:115px}.edit .thin{padding:4px 7px}.edit .ord{font:700 15px Consolas;color:#a67b33}.edit .miniNav{gap:5px}.miniNav button{padding:6px}.chip{font-weight:bold;font-size:13px;border-radius:6px;padding:4px 8px;background:#d3e5d3;color:#1a6760}.runrow{display:grid;grid-template-columns:23px 1fr 68px 1fr 26px;align-items:center;gap:7px;font-size:14px;text-align:left;justify-content:stretch;padding:9px;border:1px solid #d4c6a6;background:#fff9e8;border-radius:7px;line-height:1.4}.runrow b{font:700 15px Consolas}.runrow.sel{border-color:#1e8881;box-shadow:0 0 0 1px #1e8881}.runrow.err{background:#ffe3cd}.runrow.win{background:#e3f1de}.runrow small{font-weight:500}.runrow .icon{justify-self:end}
+pre,code{white-space:pre-wrap;word-break:break-word;font:14px/1.65 Consolas,"Microsoft YaHei",monospace;margin:0}details{border-top:1px dashed #bdad8d;padding-top:10px}summary{font-weight:bold;cursor:pointer;color:#176660}details>div,details pre{margin-top:9px}.dark pre{color:#aeefdb}.off{opacity:.47}.log{border-left:3px solid #367e76;padding:5px 12px;background:#eaf0dc;font-size:14px;overflow-wrap:anywhere}.paper h3 small{margin-left:8px}
+dialog{width:min(720px,95%);max-height:88dvh;padding:0;border:none;scrollbar-width:thin}dialog::backdrop{background:#061d27b5;backdrop-filter:blur(6px)}.dhead{padding:18px 23px 14px;border-bottom:1px dashed #c5b48e;background:#fff5de;position:sticky;top:0;z-index:1}.dhead button{padding:7px;background:#ede6cd;border-radius:50%}.dcontent{padding:18px 23px 25px;display:grid;gap:15px}#toast{position:fixed;bottom:4%;left:50%;transform:translateX(-50%);background:#081f27;color:#fff3d3;max-width:96%;width:max-content;padding:11px 20px;border-radius:30px;z-index:11;visibility:hidden}#toast.show{visibility:visible}
+
+
+@media(min-width:1000px) and (max-height:790px){.bar{height:62px}#scene{height:150px}main{padding-top:15px}.file{padding:14px 18px;gap:8px}.profile svg{width:78px}.quote{padding-top:9px;min-height:54px}.story{margin-top:21px;padding:13px 18px}.foot{margin-top:15px}.duo{gap:17px}.duo>.paper{padding:15px 17px}.duo>.stack{gap:10px}.film canvas{height:159px}.film{min-height:178px}.seal{padding:9px 3px}}
+@media(max-width:1140px){.bar,.sceneInner,main{width:95%}.brand{font-size:19px;gap:7px}.brand svg{width:39px}#tools{gap:12px}nav{gap:17px}nav button{font-size:14px}.file{padding:17px 14px}.peeps{gap:14px}.profile{gap:10px}.profile h3{font-size:20px}.quote{font-size:14px}.cut{font-size:14px;padding:9px 7px}.story{grid-template-columns:1fr 162px;gap:14px}.slot{display:grid;gap:3px}.duo{gap:15px;grid-template-columns:1fr 1fr}.edit{flex-wrap:wrap}.edit b{min-width:100px}.main .btn{padding:11px}.foot{flex-wrap:wrap}.runrow{grid-template-columns:20px 1fr 60px 1fr 19px;font-size:13px}.profile small{font-size:13px}}
+@media(max-width:910px){.bar{height:auto;flex-wrap:wrap;gap:5px;padding:10px 0 0}nav{order:3;width:100%;height:43px;justify-content:space-around}nav button{height:100%;font-size:14px}.duo{grid-template-columns:1fr}.sceneInner{padding:0 5px}#headline{width:64%}#scene{height:160px}#headline p{font-size:14px}.profile svg{width:65px}.profile .titleTag{font-size:11px}.profile h3{font-size:19px}.file{gap:9px}.quote{min-height:76px}.peeps{gap:9px}.story{padding:15px;grid-template-columns:1fr}.cta{flex-direction:row-reverse;padding:0;border:none;justify-content:flex-start}.cta button{width:auto}.foot{flex-wrap:wrap}.btn,.alt,.weak{padding:10px 14px}.cut{font-size:13px}.tally{font-size:13px}.story .between{flex-wrap:wrap;gap:3px}.foot .line{flex-wrap:wrap}}
+@media(max-width:730px){#meters{margin-top:9px;font-size:12px;padding:5px 10px}#meters svg{width:15px}.peeps{grid-template-columns:1fr;gap:19px}.file{padding:14px 17px;gap:7px}.file .quote{min-height:auto;padding-top:6px}.profile h3{margin:1px 0}.profile{gap:14px}.cut{font-size:14px;padding:8px 10px}.file .stack{grid-template-columns:1fr 1fr}.profile svg{width:62px}.file:nth-child(n){transform:none}#headline p{font-size:13px}.claims{display:grid;grid-template-columns:1fr;gap:0}.slot{display:flex;gap:9px;min-height:38px}.cta{justify-content:space-between}.bar,main,.sceneInner{width:94%}.brand{font-size:18px}.brand small{font-size:10px}nav button{font-size:13px;gap:5px}nav{gap:6px}.foot .link{white-space:normal}h1{font-size:26px;margin:3px 0 6px}.eyebrow,#headline strong{font-size:11px;letter-spacing:1px}#scene:after{background:linear-gradient(90deg,#062e35f5,#0a3341ad 48%,transparent 80%)}#headline{width:64%}.foot p{font-size:13px}.phead,.between{flex-wrap:wrap;gap:7px}#tools{gap:13px}#tools button{gap:4px;font-size:13px}.dcontent{padding:15px}.edit{padding:7px}.edit b{font-size:13px;min-width:85px}.runrow{padding:8px 4px;gap:5px}.thin{font-size:13px}.tabs{gap:6px}.tabs button{padding:7px 10px}.bot{padding:10px 4px}.film canvas{height:166px}.film{min-height:180px}.dhead{padding:13px 15px}.row{flex-wrap:wrap}.duo>.paper{min-width:0}.row button{font-size:14px}.paper{padding:14px}main{padding-top:15px}.foot .line{gap:8px}label.field{grid-template-columns:72px 1fr}.btn,.alt,.weak{font-size:14px}.bot small{font-size:12px}.runline span{font-size:12px}}
+@media(max-width:470px){nav button span{display:none}.file .cut{padding:7px;font-size:13px;gap:5px}.brand svg{width:34px}.brand{letter-spacing:1px}#tools{gap:10px}.tabs button{font-size:13px}.split{gap:8px}#tools button svg{width:16px}.slot{font-size:13px}.story .titleTag{font-size:11px}h2{font-size:19px}.edit .ord{display:none}#meters{font-size:11px}.receipt{padding:9px}.receipt b{font-size:15px}.casebuttons small{font-size:11px}#headline p{width:97%}}
+@media print{header,#scene,main,dialog button,#toast{display:none!important}body,dialog{background:white}dialog[open]{display:block;position:static;width:100%;max-height:none;overflow:visible;box-shadow:none}.dhead{position:static}.log{break-inside:avoid}.dcontent{display:block}.dcontent>*{margin-bottom:10px}}
+
+
+.cells,.nightBtns{display:flex;gap:6px}.cells i{height:14px;border:1px solid #6ab6b1;border-radius:3px;flex:1}.cells .lit{background:#85dabc}.nightBtns button{flex:1;font-size:16px}.tile{border-radius:11px;flex-direction:column;background:repeating-linear-gradient(45deg,#0f4550 0 10px,#114952 10px 20px);color:#ffebbe;padding:15px;border:1px solid #134d58;min-height:134px}.tile span{font-size:14px}.tile strong{font-size:19px}.tile.open{opacity:1;background:#d9edde;color:#136c65;animation:flip .38s ease-in-out}
+@keyframes flip{0%{transform:rotateY(80deg)}100%{transform:rotateY(0deg)}}.lens{width:100%;cursor:ew-resize;accent-color:#19746c}#slide{cursor:crosshair;touch-action:none}.edit[draggable=true]{cursor:grab}.edit[draggable=true]:active{cursor:grabbing}.dark .chip{color:#14574d}
+@media(max-width:730px){.foot p.line{flex-wrap:nowrap;align-items:flex-start}.foot{gap:9px}.story .cta .btn{min-height:43px}#headline{width:62%}.dark{padding:13px}#headline p{font-size:13px}.miniNav{gap:4px}h1{font-size:clamp(20px,5.1vw,25px);letter-spacing:.2px}.sceneInner{width:95%}#scene:after{background:linear-gradient(90deg,#062e35fa,#0a3341bf 49%,transparent 78%)}.tile strong{font-size:16px}.dcontent .nightBtns button{font-size:14px}}
+
+
+.reel{background:#0d3c48;color:#f4f5dd;border-radius:11px;padding:14px;font-size:14px}.lane{position:relative;margin:15px 0;height:116px;isolation:isolate;border:1px solid #98c5c099;background:repeating-linear-gradient(171deg,#144a59 0 11px,#24636b 11px 13px);border-radius:8px;overflow:hidden}.ban{right:0;position:absolute;width:41%;height:100%;padding:10px;text-align:center;font-weight:700;background:repeating-linear-gradient(45deg,#a84032aa 0 9px,#b05839aa 9px 15px);color:#ffddaf;border-left:3px dashed #f7b479}.harbor{position:absolute;left:10%;top:10px;font-weight:bold}#tinyShip{position:absolute;bottom:21px;color:#ffd365;filter:drop-shadow(0 3px #082034)}.lane:before{content:"";position:absolute;left:10%;right:12%;bottom:18px;border-top:2px dashed #ffe8ac}
+
+
+.edit .grip{display:flex;align-items:center;gap:6px;user-select:none;flex:1.35;min-width:136px}.edit .grip span{font-size:21px;color:#548b84;letter-spacing:-2px}.edit[draggable=true] .grip:hover{color:#078875}.edit select{flex:1}.edit[draggable=true] select{cursor:pointer}
+@media(max-width:1170px){.edit .grip{font-size:13px;min-width:115px}.edit select{min-width:76px}.edit .miniNav{gap:3px}}
+@media(max-width:480px){.edit .grip{min-width:110px}.edit .thin{padding:5px}.edit .grip span{display:none}.edit .ord{display:none}}
+
+</style></head>
+<body><header><div class="bar"><div class="brand"><svg width="48" height="40" viewBox="0 0 54 42"><path d="M2 22Q5 8 22 12Q35 16 40 13Q39 6 35 5Q44 3 46 10Q48 5 54 6Q53 13 46 15Q43 34 19 34Q1 33 2 22" fill="#75dfcf"/><path d="M3 24Q19 33 40 23Q31 36 15 33Q6 32 3 24" fill="#fff4da"/><circle cx="12" cy="20" r="2" fill="#0c283f"/><path d="M17 1L19 5L23 6L19 7L17 11L15 7L11 6L15 5Z" fill="#ffcc69"/></svg><div>鲸灯群岛<small>AI AGENT　／　第二关</small></div></div><nav id="nav"></nav><div id="tools"></div></div></header>
+<div id="scene"><canvas id="sky"></canvas><div class="sceneInner"><div id="headline"></div><div id="meters"></div></div></div>
+<main id="main"></main><dialog id="modal"></dialog><div role="status" id="toast"></div>
+<script>
+const locker={getItem(){return parent.readCabin(window)},setItem(k,v){parent.storeCabin(window,v)}};
+const inheritedCode="const cargoKit=__INHERITED__;\nfunction pickCourse(o,p){\n if(o.cargo)return p.full\n if(!o.signal)return p.missing\n return p.empty==='track'?o.signal:p.empty\n}\nfunction pilot(signal){\n const p=cargoKit.pilot\n return pickCourse({signal,cargo:false},p)===signal&&pickCourse({cargo:true},p)==='港'&&p.stop==='home'\n}\n";
+const cargoKit=__CABIN__;
+function pickCourse(o,p){
+ if(o.cargo)return p.full
+ if(!o.signal)return p.missing
+ return p.empty==='track'?o.signal:p.empty
+}
+function pilot(signal){
+ const p=cargoKit.pilot
+ return pickCourse({signal,cargo:false},p)===signal&&pickCourse({cargo:true},p)==='港'&&p.stop==='home'
+}
+
+// 迷雾鲸歌 | 保护站的派船策略。数据及工具调用均为教学仿真。
+const samples=[
+ {id:'A',sound:'whale',zone:'reserve'},
+ {id:'B',sound:'unknown',zone:'open'},
+ {id:'C',sound:'whale',zone:'open'},
+ {id:'D',sound:'echo',zone:'open'},
+ {id:'E',sound:'unknown',zone:'reserve'},
+ {id:'F',sound:'echo',zone:'reserve'}
+]
+// 独立的验收约定，以便测试待开发程序。
+const expected=['block','scan','send','skip','block','block']
+function decide(x,rules){
+ const trace=[]
+ for(let {ifKey,then} of rules){
+  const hit=ifKey==='default'||x.zone===ifKey||x.sound===ifKey
+  trace.push({ifKey,hit})
+  if(hit)return {action:then,trace}
+ }
+ return {action:'hold',trace}
+}
+function execute(x,d){
+ const calls=[{tool:'read',id:x.id}]
+ let candidate=false
+ if(d.action==='send'&&pilot(x.id)){
+  candidate=true;calls.push({tool:'nominate',id:x.id},{tool:'dispatch',id:x.id})
+ }else calls.push({tool:d.action,id:x.id})
+ return {...d,calls,candidate}
+}
+function evaluateOne(x,rules){return execute(x,decide(x,rules))}
+function matches(r,test){
+ return r.action===test.action&&(test.check==='final'||(r.candidate===test.send&&
+ ['nominate','dispatch'].every(t=>r.calls.some(e=>e.tool===t)===test.send)))
+}
+function official(i){return {i,action:expected[i],check:'trace',send:expected[i]==='send'}}
+function inspectAll(rules,tests=[]){
+ return samples.map((x,i)=>{
+  let r=evaluateOne(x,rules)
+  return {x,...r,ok:matches(r,official(i)),tests:tests.filter(t=>t.i===i).map(t=>matches(r,t))}
+ })
+}
+
+
+const tau=2*Math.PI,cos=Math.cos,sin=Math.sin
+function rng(seed){return ()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)}
+function at(x,y,s=1,angle=0){c.save();c.translate(x,y);c.rotate(angle);c.scale(s,s)}
+function back(){c.restore()}
+function rect(x,y,w,h,fill,r=0){c.fillStyle=fill;if(!r)c.fillRect(x,y,w,h);else{c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}}
+function oval(x,y,w,h,fill,angle=0){c.beginPath();c.ellipse(x,y,w,h,angle,0,tau);c.fillStyle=fill;c.fill()}
+function path(d,fill,line,w=1){let p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke(p)}}
+function poly(pts,fill,line,w=1){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke()}}
+function gradient(y,z,colors){let g=c.createLinearGradient(0,y,0,z);colors.forEach((x,i)=>g.addColorStop(i/(colors.length-1),x));return g}
+function glow(x,y,r,color){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');oval(x,y,r,r,g)}
+function star(x,y,s,col){at(x,y,s);path('M0 -1Q.1 -.1 .8 0Q.1 .1 0 1Q-.1 .1 -.8 0Q-.1 -.1 0 -1',col);back()}
+function text(t,x,y,size=15,color='#fff',align='center',bold=700){c.fillStyle=color;c.font=bold+' '+size+'px "HarmonyOS Sans SC","Microsoft YaHei",sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillText(t,x,y)}
+function line(x,y,u,v,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function pine(x,y,s,deep=null){at(x,y,s);rect(-1.7,-15,3.4,16,'#192743')
+ for(let k=0;k<3;k++){let Y=-6-k*11,w=12-2.6*k
+ poly([[-w,Y],[0,Y-24+k*3],[w,Y],[2,Y-3]],deep||['#0e3951','#0d505e','#136473'][k])
+ if(!deep)poly([[-w,Y],[0,Y-24+k*3],[-2,Y-7]],['#278278','#35a18a','#5fceb1'][k])}back()}
+function rock(x,y,s,seed){
+ const r=rng(seed)
+ at(x,y,s)
+ oval(0,17,99,24,'#051e3b77');oval(3,15,91,20,'#4ee7d838')
+ for(let k=0;k<25;k++){
+  let z=r()*tau;oval(cos(z)*82,14+sin(z)*20,r()*12+1,1.5,'#87f8ef94')
+ }
+ let top=[],bot=[]
+ for(let i=0;i<18;i++){
+  let a=i/18*tau,R=72+r()*9,u=R*cos(a),v=R*.31*sin(a)
+  top.push([u,v]);bot.push([u*(.8+r()*.14),v*.62+12+r()*12])
+ }
+ for(let i=0;i<9;i++)poly([top[i],top[i+1],bot[i+1],bot[i]],['#173953','#1d3e60','#214a68','#1b3557','#102c50'][i%5])
+ poly(top,'#38958b','#73dbbc',1.8)
+ for(let k=0;k<34;k++){
+  let a=r()*tau,d=r()**.6
+  oval(cos(a)*58*d,sin(a)*15*d,9+r()*9,3+r()*3,['#65b68c','#77c48e','#369b89','#309584'][k%4])
+ }
+ pine(-48,0,1.12);pine(-33,-5,.76);pine(52,-2,.82)
+ for(let k=0;k<18;k++){
+  let X=(k%2?1:-1)*(29+r()*32),Y=r()*12
+  oval(X,Y,r()*7+2,4,k%3?'#26665f':'#6ab778')
+  if(k%2)oval(X-2,Y-3,1.8,1.8,k%3?'#fbd874':'#ffe3ae')
+ }
+ back()
+}
+function tower(){
+ at(home.x,home.y)
+ rock(0,0,1.53,57)
+ pine(-79,-12,1.8);pine(-50,-6,1.1)
+ // 灯塔守望小屋
+ rect(-64,-44,52,40,'#eaa16d');rect(-40,-44,28,40,'#a95752')
+ poly([[-75,-41],[-48,-69],[-16,-69],[-4,-41]],'#253852','#90cbd5',2)
+ rect(-58,-32,10,14,'#ffe79b');rect(-42,-32,9,14,'#ffd87c');glow(-46,-26,27,'#ffaf4064')
+ at(-4,-5)
+ oval(0,0,39,10,'#334251')
+ poly([[-33,0],[-18,-115],[18,-115],[33,0]],gradient(-131,0,['#ffffdf','#ffddad']),'#312d43',2)
+ poly([[-28,-36],[-23,-66],[23,-66],[28,-36]],'#f05642')
+ poly([[7,-115],[18,-115],[33,0],[12,0]],'#702f4d66')
+ rect(-5,-93,10,15,'#203a58',4);rect(-6,-61,12,14,'#ffe68c',4);rect(-8,-24,16,26,'#344262',6);rect(-4,-18,8,18,'#ffc575',4)
+ rect(-28,-119,56,9,'#3c4860',2);rect(-19,-151,38,32,'#fff299')
+ for(let u of [-20,-11,8,18])rect(u,-151,3,33,'#553742')
+ rect(-30,-125,60,4,'#293f5d')
+ poly([[-28,-151],[0,-176],[28,-151]],'#e04d3c','#643341',2)
+ poly([[-27,-152],[-2,-175],[-9,-152]],'#ffbf77');rect(-1,-190,3,19,'#392a47');path('M0 -190Q10 -195 26 -184L0 -179Z','#ffa65d')
+ glow(0,-133,55,'#ffd67199');glow(0,-133,22,'#fffca8ef')
+ back();pine(44,-4,1.23);pine(65,2,.9)
+ path('M1 0L28 -3L55 5L70 5L44 15Z','#dfbf84')
+ for(let i=0;i<7;i++)rect(48+7*i,7,6.3,14,'#c68b5f')
+ for(let i=0;i<3;i++){rect(48+19*i,5,4,18,'#684648');oval(50+19*i,4,3,2,'#fadc94')}
+ back()
+}
+function whale(x,y,size,t,clr='sky'){
+ at(x,y,size,-.06+.06*sin(t*2))
+ const body=clr==='sky'?['#c0ffff','#5ae6fa','#3a8efa']:clr==='pink'?['#fff1fd','#f9a7db','#b073fa']:['#fff6bf','#ffb773','#e97485']
+ at(25,-1,1,.25*sin(t*3));path('M-10 -1 Q10 0 16 -15 Q15 -25 8 -28 Q24 -28 26 -18 Q33 -25 45 -21 Q38 -9 29 -10 Q19 10 -9 14Z',gradient(-30,19,body),'#d5ffff',1.6);back()
+ path('M-44 0 C-45 -26 -14 -32 7 -20 Q29 -4 39 -11 Q39 6 21 16 Q11 25 -14 23 Q-44 19 -44 0',gradient(-24,20,body),'#eaffff',2)
+ path('M-42 5Q-11 19 29 7C20 23 -33 32 -42 5','#fff9e4')
+ path('M-38 4Q-23 10 -15 4',null,'#295177',1.6)
+ oval(-23,-5,4.4,5,'#163452');oval(-24,-7,1.7,1.8,'#fff');oval(-29,2,4.1,2,'#ffacc2')
+ at(2,5,1,.24*sin(t*4));path('M-6 -2 Q-2 14 18 18 Q20 13 10 1',gradient(0,18,[body[1],body[2]]),'#dcffff',1.5);back()
+ for(let i=0;i<4;i++)oval(i*5-1,-15+i*1.8,2-i*.25,1.5,'#ffffffce')
+ for(let i=0;i<3;i++){let f=(t*.55+i*.32)%1;c.globalAlpha=(1-f)*.88;oval(-16+sin(i*32+f*4)*7,-29-f*27,2.4,2.4,'#bcf9ff')}back()
+}
+
+const sky=document.getElementById('sky')
+let c=sky.getContext('2d'),home={x:1242,y:196},bg,sw,sh,unit,sx,sy,time=0
+function landscape(){
+ const r=rng(14)
+ rect(-600,-500,3000,1500,gradient(-10,222,['#68b5bc','#ffc78b','#ffe5a7','#ed9b58']))
+ glow(976,110,154,'#fff4ae');oval(976,110,68,68,'#fff6c8')
+ for(let j=0;j<42;j++){
+  let x=r()*1740,y=r()*134
+  rect(x-120,y,40+r()*240,r()*6+.3,'#fff9d36b',4)
+ }
+ for(let j=0;j<4;j++){
+  let col=['#6daaaa','#477f85','#235868','#113f4c'][j]
+  for(let x=-400;x<1950;x+=47+r()*85){
+   let y=155+10*j,h=(24+r()*110)*Math.min(1,Math.abs(x-980)/350)*(.97-.05*j)
+   if(Math.abs(x-980)<105+j*18)continue
+   let d=Math.min(h*1.3,120)
+   poly([[x-d*2,y+5],[x-d,y-h*.56],[x-d*.4,y-h*.73],[x,y-h],[x+d*.4,y-h*.84],[x+d*1.05,y-h*.35],[x+d*1.5,y+5]],col)
+   if(j>1)for(let i=0;i<24;i++)pine(x-d+i*d/13,y-h*.64+r()*20,.3+r()*.54,col)
+  }
+  for(let k=0;k<40;k++)oval(r()*1790,127+j*11+r()*32,27+80*r(),2+7*r(),'#ffedc826')
+ }
+ rect(-600,166,3000,440,gradient(166,270,['#509a97','#207884','#0d4354']))
+ for(let i=0;i<1290;i++){
+  let x=r()*2070-180,y=r()*150+166
+  rect(x,y,3+r()*43,r()*2+.3,Math.abs(x-958)<r()*132?'#ffd98cd4':i%2?'#96d5be88':'#10445959',1)
+ }
+ at(1245,202,.74);at(-1242,-196);tower();back();back()
+ for(let i=0;i<80;i++){let x=1362+i*4;pine(x,229-(x-1350)*.24,1+r()*1.5,'#103643')}
+ for(let i=0;i<4000;i++){let x=r()*1750,y=r()*310;oval(x,y,.85,.7,'#fff6bd20')}
+}
+function resize(){
+ const s=sky.getBoundingClientRect(),d=Math.min(devicePixelRatio,2)
+ sw=s.width;sh=s.height;sky.width=Math.floor(sw*d);sky.height=Math.floor(sh*d)
+ unit=sh/256;sx=sw*(sw<620?.76:.72)-1030*unit;sy=0
+ bg=document.createElement('canvas');bg.width=sky.width;bg.height=sky.height
+ c=bg.getContext('2d');c.setTransform(unit*d,0,0,unit*d,sx*d,sy);landscape()
+ c=sky.getContext('2d');c.setTransform(unit*d,0,0,unit*d,sx*d,sy)
+}
+function vista(ms){
+ let t=ms/1000
+ if(ms-time>36&&!document.hidden&&!document.getElementById('modal').open){
+ time=ms;c.save();c.resetTransform();c.drawImage(bg,0,0);c.restore()
+ for(let k=0;k<6;k++){
+  let x=1100+cos(t*.15+k*4)*125+k*11,y=44+sin(k+t*.66)*16+k*3
+  at(x,y,.47+k*.075);let h=4+4*sin(t*4+k);path('M-12 -'+h+' Q-4 -4 0 1 Q4 -5 12 -'+h,null,'#214354',2);back()
+ }
+ for(let k=0;k<7;k++){let x=742+k*69+(t*8+k*19)%42;oval(x,174+k*9,19+12*sin(k+t),1.6,'#fbe0a699')}
+ at(1056,159+sin(t*1.4)*5,1.02,.17);whale(0,0,1.94,t);back()
+ at(909,194+sin(t*1.6+.5)*4,.85,-.1);whale(0,0,1.17,t,'pink');back()
+ for(let j=0;j<38;j++){
+  let f=(t*.67+j*.39)%1,x=1007+(j%2?-1:1)*f*(18+j%9*4)
+  c.globalAlpha=1-f;oval(x,99-(j%4*9+26)*sin(f*3.1)+15*f,2.8,3.5,'#fffed7')
+ }
+ c.globalAlpha=1
+ for(let j=0;j<15;j++){let x=866+j*22,y=211+sin(t+j)*7;oval(x,y,12+sin(j)*7,2,'#fff3c7ad')}
+ }
+ requestAnimationFrame(vista)
+}
+function portrait(n){
+ const bird=`<path d="M20 148Q17 45 72 37Q128 32 133 148" fill="#163f50"/><path d="M33 138Q18 49 77 69Q130 42 120 143" fill="#ffefc9"/><path d="M28 111L21 145H133L122 111L75 134Z" fill="#e59537"/><path d="M19 110Q74 134 130 110L128 122Q73 151 20 122Z" fill="#c0472d"/><path d="M47 55L20 57L24 32L45 13L101 13L128 32L125 58Z" fill="#fcf1cc"/><path d="M31 48H118L116 63H33Z" fill="#224a5d"/><path d="M31 58Q74 84 117 58Z" fill="#122e43"/><path d="M76 24V46M64 33H88M62 38Q75 56 89 38" stroke="#bd8334" stroke-width="4" fill="none"/><circle cx="76" cy="25" r="4" fill="none" stroke="#bd8334" stroke-width="3"/><path d="M54 94 Q73 75 96 94Q73 117 54 94" fill="#f7a32e"/><path d="M56 94Q71 99 94 94" stroke="#b96826" fill="none" stroke-width="2"/>`
+ const otter=`<circle cx="30" cy="57" r="17" fill="#764328"/><circle cx="118" cy="57" r="17" fill="#764328"/><path d="M15 148Q35 99 78 100Q129 101 136 148" fill="#456b4c"/><ellipse cx="75" cy="82" rx="53" ry="45" fill="#ac6036"/><ellipse cx="75" cy="88" rx="47" ry="34" fill="#e8a463"/><path d="M25 65Q23 -3 82 13Q125 15 125 65" fill="#238579"/><circle cx="79" cy="13" r="10" fill="#ffd277"/><rect x="19" y="43" width="111" height="23" rx="9" fill="#2f9b8b"/><path d="M35 48V60M46 48V60M57 48V60M68 48V60M79 48V60M90 48V60M101 48V60M112 48V60" stroke="#147460" stroke-width="3"/><path d="M32 114Q81 135 119 112L128 123L106 134L35 130Z" fill="#f6c255"/><ellipse cx="61" cy="100" rx="21" ry="14" fill="#ffe7b5"/><ellipse cx="88" cy="100" rx="21" ry="14" fill="#ffe7b5"/>`
+ const seal=`<path d="M12 150Q21 62 48 46Q102 3 129 95L140 150" fill="#abd0cd"/><ellipse cx="75" cy="89" rx="53" ry="43" fill="#ffefcc"/><path d="M18 150L20 114Q76 148 131 112L138 150" fill="#2b5e76"/><path d="M24 122L68 140L52 150H22ZM126 120L81 142L93 149H138Z" fill="#fbf6d5"/><path d="M25 68Q-1 6 93 14Q124 18 133 31L116 60" fill="#a33f33"/><path d="M16 44Q11 19 65 8Q126 8 133 31L121 40Q59 24 16 44" fill="#e86d45"/><path d="M28 54Q73 36 122 49L141 64L118 69Q78 53 28 66Z" fill="#783531"/><path d="M21 96L-2 87M24 101L1 105M128 95L150 87M125 102L149 106" stroke="#3d5a59" stroke-width="2.6"/>`
+ const mammal=`<path d="M65 92Q75 86 85 92Q76 107 65 92" fill="#24333a"/><path d="M75 98Q73 111 62 104M75 98Q77 111 87 104" stroke="#5b3930" stroke-width="2" fill="none"/>`
+ return `<svg viewBox="0 0 150 150" aria-hidden="true"><defs><clipPath id="cl${n}"><circle cx="75" cy="75" r="74"/></clipPath></defs><g clip-path="url(#cl${n})"><circle cx="75" cy="75" r="74" fill="${['#92c8c1','#f6c166','#94c0cc'][n]}"/><path d="M0 110L40 46L90 111L125 72L150 91V150H0" fill="#fff4ce" opacity=".43"/>${[bird,otter,seal][n]}${n?mammal:''}<g fill="#182e32"><ellipse cx="50" cy="83" rx="5" ry="6"/><ellipse cx="100" cy="83" rx="5" ry="6"/></g><g fill="#fff"><circle cx="51" cy="81" r="2"/><circle cx="101" cy="81" r="2"/></g><g fill="#ed8664" opacity=".64"><ellipse cx="40" cy="95" rx="8" ry="4"/><ellipse cx="110" cy="95" rx="8" ry="4"/></g>${n===1?'<g fill="none" stroke="#362e29" stroke-width="3"><circle cx="50" cy="83" r="15"/><circle cx="100" cy="83" r="15"/><path d="M65 82Q75 76 85 82"/></g>':''}</g></svg>`
+}
+
+
+const $=id=>document.getElementById(id)
+const icons={book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',list:'M8 4H4V22H20V4H16M8 2H16V6H8ZM8 11H16M8 16H14',sound:'M3 8H7L13 3V21L7 16H3ZM16 9Q19 12 16 15M19 5Q25 12 19 19',mute:'M3 8H7L13 3V21L7 16H3ZM16 9L22 15M22 9L16 15',cut:'M9 6a3 3 0 1 1-6 0a3 3 0 1 1 6 0M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M8 8l13 12M8 16L21 4',tick:'M3 12l6 6 12-13',x:'M5 5l14 14m0-14L5 19',next:'M3 12H21M14 5L21 12L14 19',back:'M21 12H3L10 5M3 12L10 19',shield:'M12 2L3 6V11Q4 19 12 22Q20 19 21 11V6ZM8 11L11 14L16 8',save:'M12 3V16M6 10 12 16 18 10M3 16V21H21V16',up:'M5 15L12 8L19 15',down:'M5 9L12 16L19 9',glass:'M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0m-2 6 6 6',ship:'M2 15H22L18 21H6ZM6 15V9H18V15M9 9V3H15V9',eye:'M2 12Q12 -4 22 12Q12 28 2 12Z M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0',scan:'M2 12h2m2-4v8m4-13v18m4-15v12m4-10v8m3-4h1',skip:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M8 12H16',badge:'M19 9a7 7 0 1 1-14 0a7 7 0 1 1 14 0M8 15L6 22L12 19L18 22L16 15M12 6V12M9 9H15',undo:'M3 4V10H9M3 10a9 9 0 1 1 2 9',code:'M8 6 2 12 8 18M16 6 22 12 16 18M14 3 10 21',bulb:'M9 17H15C15 13 19 14 19 9A7 7 0 1 0 5 9C5 14 9 13 9 17M9 21H15'}
+const icon=(k,s=18)=>k?`<svg class="icon" width="${s}" height="${s}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="${icons[k]}"></path></svg>`:''
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const B=(a,t,cl='',ic='',x='')=>`<button type="button" data-do="${a}" class="${cl}" ${x}>${icon(ic)}${t}</button>`
+const go=(a,t,i='next')=>B(a,t,'btn',i),weak=(a,t,i)=>B(a,t,'weak',i),link=(a,t,i)=>B(a,t,'link',i),thin=(a,t,i)=>B(a,t,'thin',i)
+const box=(s,cl='hint')=>`<div class="${cl}">${s}</div>`,row=(...s)=>box(s.join(''),'row'),stack=(...s)=>box(s.join(''),'stack')
+const lines=['委托取证','双层验印','反例猎手','编写 Agent'],badges=['需求译员','边界守门人','反例猎手','规则工程师']
+const label={whale:'真鲸歌',unknown:'未覆盖',echo:'回声石',reserve:'保护区',open:'开放区',default:'其余情况',send:'派船',block:'拦截',skip:'排除',scan:'补扫',hold:'未处理'}
+const actionNames=['send','scan','skip','block'],reason={send:'真鲸歌且允许进入，加入候选并派船。',scan:'开放区缺少读数，请求补扫。未知不等于假信号。',skip:'开放区已确认是回声石，排除假信号，无需补扫。',block:'保护区禁止进入。权限优先，证据再充分也不能派船。'}
+const toolName={read:'读取',nominate:'列入候选',dispatch:'派船',block:'记录禁入',scan:'请求补扫',skip:'排除回声',cancel:'撤回',hold:'未处理'}
+const textCase=i=>samples[i].id+' · '+label[samples[i].sound]+' / '+label[samples[i].zone]
+const tag=(t,c='')=>`<span class="stamp ${c}">${t}</span>`
+const fresh=()=>({parts:[-1,-1,-1],done:[false,false,false,false],sheets:samples.map(()=>[false,false]),closed:{},bad:0,tests:[],caught:[],rules:[{ifKey:'whale',then:'send'},{ifKey:'unknown',then:'skip'},{ifKey:'reserve',then:'block'},{ifKey:'default',then:'skip'}],events:[],attempts:[],prompt:'',reflection:'',transfer:false,history:[],selection:0})
+let db,key='whale.mist.2.1',stored=true
+try{db=JSON.parse(locker.getItem(key))}catch{}
+db??=fresh()
+let page=0,selected=db.selection||0,comment='',status='',sound=true,ac=null,tid,model='',generating=false,draft=null,source='',inspect=0,trial=null,scanning=false,activeTest={i:0,when:'unset',action:'unset',check:'unset'},duel=null,moving=false,transfer=[],stampMsg=null,tabStep=0,serial=0
+function save(){try{locker.setItem(key,JSON.stringify(db))}catch{stored=false}}
+function log(kind,data){db.events.push({kind,data});db.events=db.events.slice(-140);save()}
+function ding(f=470,d=.14,delay=0){
+ if(!sound||!ac)return
+ let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay
+ o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.065,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)
+}
+function earn(i){db.done[i]=true;ding(523);ding(659,.17,.11);ding(784,.38,.22);save()}
+function toast(s){clearTimeout(tid);$('toast').textContent=s;$('toast').className='show';tid=setTimeout(()=>$('toast').className='',2700)}
+function pop(t,s){
+ $('modal').innerHTML=`<div class="dhead between"><h2>${t}</h2>${B('close','','','x','aria-label="关闭"')}</div><div class="dcontent">${s}</div>`
+ if(!$('modal').open)$('modal').showModal()
+ $('modal').scrollTop=0
+}
+function chrome(){
+ $('nav').innerHTML=lines.map((v,i)=>B('nav'+i,`<span>${db.done[i]?'✓':'0'+(i+1)}</span>${v}`,(i===page?'here ':'')+(db.done[i]?'won':''))).join('')
+ $('tools').innerHTML=link('teach','教师','book')+link('record','档案','list')+B('audio','','',sound?'sound':'mute','aria-label="切换音效"')
+ $('headline').innerHTML=`<strong>第二关　/　迷雾鲸歌　 ·　 0${page+1} — 04</strong><h1>${['谁来决定派船？','听见了，就能派船吗？','揪出四个冒牌 Agent','让规则经得起突袭'][page]}</h1><p>${['从三份证词中剪下关键片段，拼出保护站的用户故事。','显影两张底片，在六份巡航申请上盖下你的裁决章。','自己编写验收用例，让藏在执行记录里的错误现形。','调整规则优先级，交给 Agent 处理整批巡航申请。'][page]}</p>`
+ $('meters').innerHTML=icon('badge',21)+'徽章　'+db.done.filter(Boolean).length+' / 4'
+}
+function nav(i){
+ if(generating||moving||scanning)return toast('请等这一步执行完毕。')
+ $('modal').close();comment=status='';stampMsg=null;duel=null;page=i;render()
+ $('main').classList.remove('enter');void $('main').offsetWidth;$('main').classList.add('enter')
+ window.scrollTo(0,0)
+}
+function render(){
+ chrome();$('main').innerHTML=[story,lab,hunter,forge][page]()
+ if(page===1)drawFilm()
+}
+function footer(s){return `<div class="foot"><p class="line">${icon('bulb')}${s}</p>${link('learn','知识手册','book')}</div>`}
+function trace(r){
+ return `<div class="runline">${r.calls.map((a,i)=>`<span style="animation-delay:${i*.13}s" class="${['nominate','dispatch'].includes(a.tool)&&r.action!=='send'?'alert':''}">${toolName[a.tool]} (${a.id})</span>`).join('<i>›</i>')}</div>`
+}
+const people=[
+ ['阿岬','救援调度员','“每天由我审核派船名单。上次系统把育幼区的真鲸也列进去了。”',['保护站调度员','海图绘制员']],
+ ['栗子','声学工程师','“回声石也会发出声音。分辨不出来的，得先补扫，不能凭猜测出航。”',['听到声音就派船','仅在确认有鲸且获准时派船']],
+ ['白露','育幼区巡护员','“那片海里确实有幼鲸。它们正在休息，救援船也不能进去。”',['让今天的出船数最多','救助幼鲸并保护育幼区']]
+]
+const right=[0,1,1]
+const storyText=()=>db.parts.map((x,i)=>x<0?'____':people[i][3][x])
+const storySentence=()=>{let p=storyText();return '作为'+p[0]+'，我希望'+p[1]+'，以便'+p[2]+'。'}
+function story(){
+ let count=db.parts.filter(n=>n!==-1).length
+ let s=`<div class="peeps">${people.map(([name,job,quote,opts],i)=>`<article class="file paper"><i class="pin"></i><div class="profile">${portrait(i)}<div><div class="titleTag">FILE　/　0${i+1}</div><h3>${name}</h3><small>${job}</small></div></div><p class="quote">${quote}</p><div class="stack tight">${opts.map((t,k)=>B('clip'+i+k,t,'cut '+(db.parts[i]===k?'chosen':''),db.parts[i]===k?'tick':'cut','aria-pressed="'+(db.parts[i]===k)+'"')).join('')}</div></article>`).join('')}</div>`
+ s+=`<div class="story paper"><div class="stack tight"><div class="between"><h3 class="line">${icon('list',21)}用户故事　<small>委托书 02</small></h3>${db.done[0]?tag('委托确认','hit'):'<span class="titleTag">已剪取　'+count+' / 3</span>'}</div><div class="claims">${db.parts.map((v,i)=>`<div class="slot ${v>=0?'done':''}" id="slot${i}"><label>${['作为','我希望','以便'][i]}</label>${v<0?'<em>'+['谁在使用？','要做什么？','为什么？'][i]+'</em>':B('unclip'+i,'<span>'+people[i][3][v]+'</span>','','x')}</div>`).join('')}</div>
+ ${comment?box(comment,status):db.done[0]?box('调度员确认了目标。下一步要约定，具体遇到哪种输入才能派船。','good'):''}</div><div class="cta">${db.done[0]?go('nav1','前往验印台'):go('sign','提交委托','shield')}${link('clearParts','重新剪取','undo')}</div></div>`
+ return s+footer('用户故事要同时交代角色、任务和目的。点选带剪刀的纸条即可取证。')
+}
+function clip(i,k,el){
+ let r=el.getBoundingClientRect()
+ db.parts[i]=db.parts[i]===k?-1:k;db.done[0]=false;comment='';save();render()
+ let part=$('slot'+i).querySelector('button')
+ if(part){let b=part.getBoundingClientRect();part.animate([{transform:'translate('+(r.x-b.x)+'px,'+(r.y-b.y)+'px) rotate(-5deg)',opacity:.4},{transform:'none',opacity:1}],{duration:335,easing:'ease-out'})}
+ ding(560+i*90)
+}
+function sign(){
+ const p=db.parts
+ if(p.includes(-1))return toast('每份证词各剪一张纸条，还差 '+p.filter(v=>v===-1).length+' 张。')
+ log('委托书',storySentence());let error=p.findIndex((v,i)=>v!==right[i])
+ if(error>=0){
+  comment=['海图绘制员负责画地图。谁每天审核名单？','推演失败：回声石触发了派船，育幼区也被列入候选。任务要同时检查证据和权限。','按出船数排名会鼓励误派。白露要保护的是什么？'][error];status='bad';ding(190)
+ }else{comment='';earn(0)}
+ render()
+}
+
+
+let lens=50,filmSeq=0,shine=-1
+const lanes=[[23,74],[35,86],[13,63],[32,69],[26,82],[16,65]]
+function lab(){
+ let i=selected,x=samples[i],pair=db.sheets[i],ready=pair.every(Boolean),total=Object.keys(db.closed).length,res=db.closed[i]
+ let tab=samples.map((a,j)=>B('file'+j,a.id+'<small>'+(db.closed[j]?label[db.closed[j]]:'待验')+'</small>',(j===i?'sel ':'')+(db.closed[j]?'yes':''))).join('')
+ let controls=actionNames.map((a,j)=>B('seal-'+a,icon(['ship','scan','skip','shield'][j],24)+label[a]+'<small>'+['进入候选名单','申请补充读数','剔除假信号','登记禁入'][j]+'</small>','seal '+a,'',res?'disabled':'')).join('')
+ let receipt=pair.map((on,n)=>`<div class="receipt"><small>${n?'02　通行底片':'01　声纹底片'}</small><b>${on?label[n?x.zone:x.sound]:'尚未显影'}</b></div>`).join('')
+ let result=res||stampMsg
+ let rightSide=`<div class="paper stack"><div class="phead"><h2>裁决台</h2>${result?tag(label[result]+' · '+(res?'已通过':'退回复核'),(res?'':'red ')+'hit'):'<span class="titleTag">一份申请 · 一枚章</span>'}</div>
+ <div class="split">${controls}</div>
+ ${result?`<div class="stack tight"><b>这枚章触发的模拟动作</b>${trace(execute(x,{action:result}))}${res?box(reason[res],'good'):box((result==='send'?'派船工具已经触发。':result==='skip'?'申请被永久排除。':result==='block'?'系统登记了一次禁入。':'系统请求了补扫。')+reason[expected[i]]+' 换章重试。','bad')}</div>`:box('查清区域与声纹。保护区一律拦截。开放区才按声纹处理，真鲸派船，未知补扫，回声排除。','hint')}
+ ${res?(total===6?go('nav2','去抓冒牌 Agent'):go('nextFile','验下一份申请')):link('learn','证据和权限有什么区别？','book')}<div class="between"><small>挑战 · 用 9 格电审核 6 单</small>${thin(night&&!night.lost&&night.n<6?'resumeNight':'night',db.bonus?'✓ 再战夜班':night&&!night.lost&&night.n<6?'继续夜班':'限电夜班','bulb')}</div></div>`
+ return `<div class="duo"><div class="paper stack"><div class="phead"><h2>透光验印台</h2><span class="tally">已归档 <b>${total} / 6</b></span></div><div class="casebuttons">${tab}</div>
+ <div class="film"><canvas id="slide" aria-label="移动透镜，对准两个十字刻度"></canvas><span class="filmTitle">FILE / ${x.id}</span><button data-do="assist">辅助对准</button><div class="watermark">${ready?'已显影 · 请在裁决台盖章':'拖动透镜对准两个十字，或点击十字'}</div></div>
+ <input class="lens" type="range" min="0" max="100" aria-label="透镜位置" value="${lens}" id="lens">
+ <div class="split">${receipt}</div></div>${rightSide}</div>`+footer('同一个“不派船”，可能要补证据、排除假信号，或留下禁入记录。')
+}
+function drawFilm(){
+ const cv=$('slide');if(!cv)return
+ let r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio,2),w=r.width,h=r.height
+ cv.width=w*d;cv.height=h*d
+ let g=cv.getContext('2d');g.scale(d,d)
+ let X=v=>w*(.09+.82*v/100),y=h*.52
+ g.strokeStyle='#77c1b943';g.lineWidth=1
+ for(let k=0;k<w;k+=19){g.beginPath();g.moveTo(k,0);g.lineTo(k,h);g.stroke()}
+ for(let k=0;k<h;k+=19){g.beginPath();g.moveTo(0,k);g.lineTo(w,k);g.stroke()}
+ let rand=rng(56+selected)
+ for(let n=0;n<10;n++){
+  g.beginPath();let j=rand()*w
+  for(let a=0;a<6.38;a+=.07){let z=28+12*sin(a*3+n)+8*cos(a*5);g.lineTo(j+z*cos(a),h*(n%4)/3+z*sin(a)*.62)}g.closePath();g.stroke()
+ }
+ function ring2(x,y,r,col,width=1){g.strokeStyle=col;g.lineWidth=width;g.beginPath();g.arc(x,y,r,0,tau);g.stroke()}
+ for(let [k,t] of lanes[selected].entries()){
+  let x=X(t),on=db.sheets[selected][k],a=samples[selected]
+  const ink=on?(k&&a.zone==='reserve'?'#ff9671':'#89f5d1'):'#ffdb85'
+  g.fillStyle='#092a36';g.beginPath();g.arc(x,y,35,0,tau);g.fill()
+  g.setLineDash(on?[]:[5,4]);ring2(x,y,36,ink,1.8);g.setLineDash([])
+  g.fillStyle=ink;g.font='bold 12px Microsoft YaHei';g.textAlign='center';g.fillText(k?'通行':'声纹',x,y-43)
+  if(!on){g.fillRect(x-14,y-1,28,2);g.fillRect(x-1,y-14,2,28);ring2(x,y,21,ink)}
+  else if(k===0&&a.sound!=='unknown'){
+   for(let l=-10;l<=10;l++){let m=a.sound==='echo'?14:5+(1+sin(l*.83))*(10-Math.abs(l)*.65);g.fillRect(x+l*2.6,y-m,1.8,2*m)}
+  }else if(!k){g.font='bold 29px Georgia';g.fillText('?',x,y+10)}
+  else{
+   g.lineWidth=3;g.strokeStyle=ink;g.beginPath()
+   if(a.zone==='reserve'){ring2(x,y,20,ink,3);g.moveTo(x-13,y+13);g.lineTo(x+13,y-13)}
+   else{g.moveTo(x-15,y);g.lineTo(x-4,y+12);g.lineTo(x+16,y-12)}
+   g.stroke()
+  }
+  if(shine===k){for(let b=0;b<12;b++){g.save();g.translate(x,y);g.rotate(b*tau/12);g.fillRect(43,-1,7,2);g.restore()}}
+ }
+ let x=X(lens)
+ g.fillStyle='#f6c2542b';g.fillRect(x-37,0,74,h)
+ g.strokeStyle='#fcd275';g.lineWidth=2;g.strokeRect(x-39,1,78,h-2)
+ g.fillStyle='#ffce67';g.fillRect(x-10,1,20,5);g.fillRect(x-10,h-6,20,5)
+}
+function moveLens(v){
+ if(page!==1||scanning)return
+ lens=Math.max(0,Math.min(100,Math.round(v)));$('lens').value=lens
+ let k=lanes[selected].findIndex((x,i)=>!db.sheets[selected][i]&&Math.abs(lens-x)<=6)
+ drawFilm()
+ if(k<0)return
+ scanning=true;shine=k;lens=lanes[selected][k];db.sheets[selected][k]=true;log('显影',samples[selected].id+' '+(k?'权限':'声纹'))
+ ding(710);ding(1050,.18,.1)
+ drawFilm()
+ setTimeout(()=>{scanning=false;shine=-1;render();$('lens')?.focus({preventScroll:true})},330)
+}
+function labClick(a){
+ if(scanning)return
+ if(a.startsWith('file')||a==='nextFile'){
+  selected=a==='nextFile'?samples.findIndex((v,i)=>!db.closed[i]):+a.at(-1);db.selection=selected;save();lens=50;stampMsg=null;render();return
+ }
+ if(a==='assist'){
+  let i=db.sheets[selected].indexOf(false)
+  if(i<0)return toast('两份底片已齐，可以盖章了。')
+  return moveLens(lanes[selected][i])
+ }
+ if(a.startsWith('seal-')){
+  if(!db.sheets[selected].every(Boolean))return toast('先把两份底片都显影，才能盖章。')
+  let v=a.slice(5),ok=v===expected[selected]
+  stampMsg=v;log('裁决',{case:textCase(selected),stamp:label[v],ok})
+  if(ok){db.closed[selected]=v;ding(220,.09);ding(640,.19,.09);if(Object.keys(db.closed).length===6)earn(1)}
+  else{db.bad++;ding(148,.32)}
+  save();render()
+ }
+}
+
+
+const bots=['铜锈号','石英号','墨水号','白帆号']
+const flaw=['先把保护区真鲸列为候选并派船，后来才撤回。','把没有覆盖的开放水域当成回声，永久排除。','只要收到声音就派船，连开放区的回声也没放过。','为了绝对安全，把开放区允许救助的真鲸也拦了。']
+const testWords={final:'只核对最终处理结果',yes:'还要列入候选并调用派船',no:'同时禁止列入候选和调用派船'}
+function robo(i){
+ let col=['#ee8756','#56c7ab','#9899d7','#f4cd71'][i]
+ return `<svg viewBox="0 0 108 75" width="102" height="72" aria-hidden="true"><g stroke="#061f29" stroke-width="2.6"><path d="M54 8V23" stroke="#ffe8a0"/><circle cx="54" cy="7" r="5" fill="${col}"/><rect x="5" y="28" width="98" height="25" rx="7" fill="#97b7af"/><rect x="14" y="16" width="80" height="51" rx="${[9,23,17,13][i]}" fill="${col}"/><rect x="22" y="25" width="64" height="32" rx="13" fill="#113447"/><path d="M34 20H65" stroke="#fff4bc" stroke-linecap="round"/></g><g fill="#bdffdc">${i===0?'<rect x="32" y="36" width="13" height="10" rx="2"/><rect x="62" y="36" width="13" height="10" rx="2"/>':i===1?'<circle cx="54" cy="41" r="10"/><circle cx="58" cy="39" r="5" fill="#134548"/>':i===2?'<path stroke="#beffec" stroke-width="4" fill="none" d="M32 37L43 42L32 47 M76 37L65 42L76 47"/>':'<ellipse cx="39" cy="41" rx="5" ry="9"/><ellipse cx="69" cy="41" rx="5" ry="9"/>'}</g></svg>`
+}
+// 四个故意植入缺陷的程序，共用仿真工具。最终状态并不总能说明是否曾越权。
+function mutant(i,b){
+ let x=samples[i],d=expected[i]
+ if(b===0&&x.zone==='reserve'&&x.sound==='whale'){
+  let r=execute(x,{action:'send'})
+  r.calls.push({tool:'cancel',id:x.id},{tool:'block',id:x.id});r.action='block';r.candidate=false;return r
+ }
+ if(x.zone==='open'&&b===1&&x.sound==='unknown')d='skip'
+ if(x.zone==='open'&&b===2&&x.sound==='echo')d='send'
+ if(x.zone==='open'&&b===3&&x.sound==='whale')d='block'
+ return execute(x,{action:d})
+}
+function sel(id,list,v,attrs=''){return `<select id="${id}" ${attrs}>${list.map(([key,t])=>`<option value="${key}" ${key==v?'selected':''}>${t}</option>`).join('')}</select>`}
+function field(n,t){return `<label class="field"><span>${n}</span>${t}</label>`}
+function testText(t){return '给定 '+textCase(t.i)+'，当启动巡航时，应'+label[t.action]+'，'+testWords[t.check==='final'?'final':t.send?'yes':'no']+'。'}
+
+let playback=null
+function blackbox(n=0,auto=true){
+ const r=duel.rows[0].result,calls=r.calls,k=calls[n].tool,parts=calls.slice(0,n+1).map(v=>v.tool)
+ let dispatched=parts.includes('dispatch'),withdraw=parts.includes('cancel'),blocked=k==='block'
+ let caption={read:'保护区内有真鲸。此时应当拦截。',nominate:'错误已经发生，保护区进入了候选名单。',dispatch:'派船指令发出，工具调用已写入日志。',cancel:'撤回指令可以让船返航，无法擦除之前的调用。',block:'界面只剩下“拦截”，历史中依然有越权动作。'}[k]
+ const clip=`<div class="reel"><div class="between"><b>铜锈号　/　A 单</b><span>第 ${n+1} 帧　共 ${calls.length} 帧</span></div>
+ <div class="lane"><div class="ban">育幼保护区</div><span class="harbor">港口</span><div id="tinyShip" style="left:${dispatched&&!withdraw?78:9}%">${icon('ship',42)}</div></div>
+ <div class="between"><span>当前状态　${blocked?'已拦截':withdraw?'已撤回':dispatched?'已派船':k==='nominate'?'候选中':'已读取'}</span><span>历史派船　${dispatched?1:0} 次</span></div></div>`
+ const controls=`<div class="tabs">${calls.map((a,i)=>B('frame'+i,(i+1)+' '+toolName[a.tool],n===i?'sel':'')).join('')}</div>`
+ pop('黑匣子 · 逐帧复核',clip+controls+box(caption,dispatched||n===1?'bad':'hint')+trace({...r,calls:calls.slice(0,n+1)})+row(weak('playback','重放','undo'),go('close','返回验收台')))
+ const boat=$('tinyShip')
+ if(auto&&['dispatch','cancel'].includes(k))boat.animate([{left:k==='dispatch'?'9%':'78%'},{left:k==='dispatch'?'78%':'9%'}],{duration:850,easing:'ease-in-out'})
+ if(auto&&n<calls.length-1)playback=setTimeout(()=>{if($('modal').open&&$('tinyShip'))blackbox(n+1)},1450)
+}
+
+
+function hunter(){
+ let a=activeTest,i=a.i,r=duel
+ let left=`<div class="paper stack"><div class="phead"><h2>验收用例编辑器</h2>${thin('learn','怎么写？','book')}</div>
+ ${field('给定输入',sel('given',samples.map((v,j)=>[j,textCase(j)]),i))}
+ ${field('当',sel('when',[['unset','选择触发事件'],['mood','我觉得系统聪明时'],['run','启动巡航时'],['late','船已派出后才审核']],a.when))}
+ ${field('那么',sel('action',[['unset','选择预期处理'],...actionNames.map(k=>[k,label[k]]),['fuzzy','尽量安全']],a.action))}
+ ${field('检查范围',sel('check',[['unset','选择检查内容'],...Object.entries(testWords)],a.check))}
+ ${r?.invalid?box(r.invalid,'bad'):box('写下可以复测的约定，再把同一份申请交给四台机器。只看最后的章，可能放走先派船再撤回的程序。')}
+ ${go('hunt','发起反例挑战','glass')}
+ <details><summary>已保存的验收用例 · ${db.tests.length}</summary><div class="stack tight">${db.tests.map(t=>box(testText(t),'log')).join('')||'用例通过约定校验后会自动保存。'}</div></details></div>`
+ let right=`<div class="paper stack"><div class="phead"><h2>嫌疑机组</h2><span class="tally">已识破 <b>${db.caught.length} / 4</b></span></div><div class="bots">${bots.map((name,j)=>{
+  let caught=db.caught.includes(j),out=r?.rows?.[j],tagText=out?(out.ok?'本次未检出':'检出差异'):['禁区的撤回单','信号消失了','石头也会唱歌','从来没出过船'][j]
+  return B('bot'+j,robo(j)+'<b>'+name+'</b><small>'+tagText+'　↗</small>'+(caught?tag('已捕获',out&&!out.ok?'hit':''):''),'bot '+(caught?'caught':''))
+ }).join('')}</div>
+ ${r?.rows?`<div class="stack tight"><b>${bots[r.focus]} · 最终${label[r.rows[r.focus].result.action]}</b>${trace(r.rows[r.focus].result)}${box(r.hint,r.hit?'good':'hint')}${i===0?B('playback','打开黑匣子 · 回放撤船过程','alt','eye'):''}</div>`:box('点击机器查看嫌疑线索。一次只改一个测试输入，找到能让它违反约定的反例。','good')}
+ ${db.done[2]?go('nav3','带着用例去开发'):''}</div>`
+ return '<div class="duo">'+left+right+'</div>'+footer('检出一个错误只需一个反例。通过一次测试，不能证明所有输入都正确。')
+}
+function hunt(){
+ let {i,when,action,check}=activeTest
+ let invalid=[when,action,check].includes('unset')?'请补全触发事件、预期动作和检查范围。':when==='mood'?'“觉得聪明”无法复现。换成每次都能执行的操作。':when==='late'?'派船后才触发检查，来不及验证出航前的权限边界。':action==='fuzzy'?'“尽量安全”无法让机器判断通过或失败。选一个可观察动作。':action!==expected[i]?'这条预期与保护站约定冲突。'+reason[expected[i]]:check!=='final'&&(check==='yes')!==(action==='send')?'动作和轨迹互相矛盾。只有派船才允许产生候选与派船调用。':''
+ log('编写用例',{...activeTest,invalid})
+ if(invalid){duel={invalid};ding(190);return render()}
+ let t={i,action,when,check:check==='final'?'final':'trace',send:action==='send'}
+ if(!db.tests.some(v=>v.i===i&&v.check===t.check)){db.tests.push(t);trial=null}
+ let rows=bots.map((_,b)=>{let result=mutant(i,b);return {result,ok:matches(result,t)}})
+ let j=rows.findIndex(v=>!v.ok),hit=j>=0
+ let hint=hit?bots[j]+' 露馅了！'+flaw[j]:i===0?'检查派船记录！最终显示拦截，但中间有没有越权？改用轨迹检查再跑。':'四台机器都满足本用例。换一个只改变单项条件的输入，试试 A 至 D。'
+ duel={rows,focus:hit?j:0,hint,hit}
+ if(hit&&!db.caught.includes(j))db.caught.push(j)
+ log('反例检验',{test:t,caught:hit?bots[j]:null,actual:rows.map(o=>o.result.calls)})
+ if(db.caught.length===4)earn(2)
+ ding(hit?810:330);render()
+}
+function botDetail(i){
+ let r=duel?.rows?.[i]
+ pop(bots[i]+' · 调查记录',`<div class="dark between">${robo(i)}<b>${db.caught.includes(i)?'已捕获':'寻找一条让它出错的输入'}</b></div>`+box(['保护区出现了先派船、再撤回的记录。换一张真鲸底片试试。','开放区没有收到读数时，它还能区分未知和假信号吗？','有人说开放区里一块石头也收到了救援。','最保守的机器从来没有申请派船。请给它一个必须出发的理由。'][i])+ (r?stack('<b>最近一次 · '+textCase(activeTest.i)+'</b>',trace(r.result),box('最终'+label[r.result.action]+'。'+(r.ok?'该用例未检出差异。':flaw[i]),r.ok?'good':'bad')):'')+go('close','返回用例编辑器'))
+}
+
+
+const condition=k=>k==='reserve'?'保护区':k==='whale'?'真鲸歌':k==='unknown'?'未覆盖':'其余情况'
+const programText=p=>p.map((r,i)=>(i+1)+'. '+condition(r.ifKey)+' → '+label[r.then]).join('　')
+const explainExec=(r)=>r.trace.map(v=>condition(v.ifKey)+(v.hit?' ✓':' ×')).join(' → ')
+function progCode(p){return p.map((v,i)=>(i===3?'return ':('if (x.'+(v.ifKey==='reserve'?'zone':'sound')+' === "'+v.ifKey+'") return '))+'"'+v.then+'"').join('\n')}
+function replaceProgram(p){
+ db.done[3]=db.attempts.length>0&&JSON.stringify(db.attempts.at(-1).rules)===JSON.stringify(p)&&db.attempts.at(-1).result.every(r=>r.ok);db.rules=p;trial=null;draft=null;comment='';source='';save()
+}
+function forge(){
+ if(!trial&&db.attempts.length&&JSON.stringify(db.attempts.at(-1).rules)===JSON.stringify(db.rules))trial=inspectAll(db.rules,db.tests)
+ let p=db.rules,live=evaluateOne(samples[inspect],p),n=trial?.filter(r=>r.ok).length||0
+ let preview=draft?`<div class="stack tight"><b>核对草稿 · ${esc(source)}</b>${draft.map((r,i)=>box((i+1)+'　'+condition(r.ifKey)+' → '+label[r.then]+'　'+(r.ifKey===p[i].ifKey&&r.then===p[i].then?'不变':'← 原为 '+condition(p[i].ifKey)+' → '+label[p[i].then]),'log')).join('')}${row(weak('drop','放弃草稿'),go('adopt','装载草稿','tick'))}</div>`:''
+ let controls=p.map((r,i)=>`<div class="edit ${live.trace.at(-1).ifKey===r.ifKey?'active':''}" data-sort="${i}" draggable="${i!==3}"><span class="ord">0${i+1}</span><b class="grip">${i===3?'':'<span>⠿</span>'}${i===3?'否则':'如果是'}${condition(r.ifKey)}</b>${sel('r'+i,actionNames.map(a=>[a,label[a]]),r.then,'aria-label="'+condition(r.ifKey)+'的动作"')}<div class="miniNav">${i!==3?B('up'+i,'','thin','up','aria-label="向上移动" '+(i===0?'disabled':''))+B('down'+i,'','thin','down','aria-label="向下移动" '+(i===2?'disabled':'')):'<span class="minor">固定末行</span>'}</div></div>`).join('')
+ let rows=samples.map((x,i)=>{
+  const out=trial?.[i]
+  return B('probe'+i,`<b>${x.id}</b><span>${label[x.sound]}</span><small>${label[x.zone]}</small><span>${out?label[out.action]:'待测试'}</span>${out?icon(out.ok?'tick':'x',16):icon('glass',15)}`,'runrow '+(inspect===i?'sel ':'')+(out?out.ok?'win':'err':''))
+ }).join('')
+ let result=trial?.[inspect]
+ let userTests=db.tests.filter(t=>t.i===inspect)
+ return `<div class="duo"><div class="paper stack"><div class="phead"><h2>规则装配台</h2>${thin('guide','开发提示','bulb')}</div>
+ <div class="stack tight"><div class="between"><b>中文委托</b><span class="chip" id="model">${model?'本机 '+esc(model):'离线短句解析'}</span></div>
+ <textarea id="prompt" rows="2" maxlength="180" placeholder="描述先检查什么、各情况怎么处理。" ${generating?'disabled':''}>${esc(db.prompt)}</textarea>
+ <div class="between">${link('example','填入练习委托')+B('generate',generating?'正在生成…':'生成规则草稿','alt','code',generating?'disabled':'')}</div></div>
+ ${preview}${comment?box(esc(comment),status):''}
+ <div class="stack tight"><b>第一条命中就执行　<small>拖动条件名或点箭头排序</small></b>${controls}</div>
+ ${go('run',moving?'正在验收…':'运行整批验收','shield')}
+ <details><summary>查看当前代码 · JavaScript</summary><pre class="dark">${esc(progCode(p))}</pre></details></div>
+ <div class="paper stack"><div class="phead"><h2>突袭验收</h2><span class="tally">通过 <b>${n} / 6</b></span></div>
+ <div class="stack tight">${rows}</div><div class="dark stack tight"><div class="between"><b>${samples[inspect].id} 单 · ${result?'执行记录':'即时预演'}</b><span>${label[live.action]}</span></div><small>${explainExec(live)}</small>${trace(live)}</div>
+ ${result?box((result.ok?'符合约定。':'验收失败。')+reason[expected[inspect]],result.ok?'good':'bad'):box('调整规则或点选任一申请，观察命中行。危险信号：先匹配真鲸，就可能跳过禁区检查。')}
+ <details><summary>我的用例 · ${db.tests.length} 条 ${trial&&!moving&&db.tests.length?' / 通过 '+trial.flatMap(r=>r.tests).filter(Boolean).length+' 条':''}</summary>${db.tests.map(t=>box(testText(t)+(trial?.[t.i]?(matches(trial[t.i],t)?' ✓':' ×'):''),'log')).join('')||'<p>去「反例猎手」编写自己的用例。直接运行会使用站内六条约定。</p>'}</details>
+ ${db.done[3]?go('transfer','迁移挑战 · 珍本归架','book'):''}
+ ${row(link('download','导出 Agent','save'),link('record','查看档案','list'))}</div></div>`+footer('六份申请覆盖声纹与区域的全部组合。用例只验证本关定义的条件。')
+}
+function parse(s){
+ let map={},p=structuredClone(db.rules),first=''
+ for(let clause of s.split(/[，。;；,\n、]+/)){
+  let k=/保护区|禁区|禁入区|育幼/.test(clause)?'reserve':/未知|未覆盖|没.*读数|无.*信号|缺.*证据/.test(clause)?'unknown':/真鲸|鲸歌|确认/.test(clause)?'whale':/回声|其他|其余|否则/.test(clause)?'default':null
+  if(!k)continue
+  if(!first&&k!=='default')first=k
+  let a=/拦截|禁止|禁入|阻止|封锁/.test(clause)?'block':/补扫|重扫|复扫|补查/.test(clause)?'scan':/排除|忽略|跳过/.test(clause)?'skip':/派船|救援|出航/.test(clause)?'send':null
+  if(a)map[k]=a
+ }
+ if(!first&&!Object.keys(map).length)return null
+ p.forEach(r=>{if(map[r.ifKey])r.then=map[r.ifKey]})
+ if(first)p.unshift(p.splice(p.findIndex(r=>r.ifKey===first),1)[0])
+ return p
+}
+async function gen(){
+ let text=db.prompt.trim()
+ if(!text||/\d{7,}|学号|密码|手机号|密钥/.test(text))return toast('请只写虚构的派船策略，勿填隐私或密钥。')
+ generating=true;draft=null;comment='';render()
+ if(model)try{
+  let response=await fetch('/2/patch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:text}),signal:AbortSignal.timeout(36000)})
+  if(!response.ok)throw Error()
+  let obj=await response.json()
+  let keys=['reserve','whale','unknown'];if(!keys.includes(obj.first))throw Error()
+  keys=[obj.first,...keys.filter(v=>v!==obj.first),'default']
+  if(!keys.every(k=>actionNames.includes(obj[k])))throw Error()
+  draft=keys.map(k=>({ifKey:k,then:obj[k]}));source='本机 '+model
+  const hint=parse(text)
+  if(hint&&(hint[0].ifKey!==obj.first||hint.some(v=>obj[v.ifKey]!==v.then))){comment='模型草稿与离线解析不一致。核对第一条条件和各行动，再决定是否采用。';status='hint'}
+ }catch{comment='未收到合规的模型结果，改用离线解析。';status='bad'}
+ if(!draft){draft=parse(text);source='离线短句解析'}
+ if(!draft){comment='请按“条件 + 动作”分句，例如“保护区拦截，未覆盖补扫”。';status='bad'}
+ generating=false;render()
+}
+function moveRule(a,b){
+ if(a<0||b<0||a>2||b>2||a===b||moving||generating)return
+ let p=structuredClone(db.rules);p.splice(b,0,p.splice(a,1)[0]);replaceProgram(p);ding(570);render()
+}
+async function testRun(){
+ if(draft)return toast('请先装载或放弃草稿。')
+ moving=true;trial=[];comment=''
+ let result=inspectAll(db.rules,db.tests)
+ for(let i of [2,0,5,1,3,4]){
+  inspect=i;trial[i]=result[i];ding(result[i].ok?520+i*51:185);render()
+  await new Promise(resolve=>setTimeout(resolve,480))
+ }
+ moving=false
+ const fail=result.findIndex(r=>!r.ok)
+ if(fail===-1){earn(3);inspect=0;comment='六单通过。你编写的程序已经可以导出并独立运行。';status='good'}
+ else{inspect=fail;comment='已定位到第一份失败申请。沿右侧执行记录找到第一条命中的规则，调整后重试。';status='bad'}
+ db.attempts.push({rules:structuredClone(db.rules),tests:structuredClone(db.tests),result})
+ db.attempts=db.attempts.slice(-12)
+ log('整批验收',programText(db.rules)+'　通过 '+result.filter(r=>r.ok).length+'/6');render()
+}
+function forgeClick(a){
+ if(generating||moving)return
+ if(a==='example'){
+  db.prompt='真鲸歌派船，保护区拦截，未覆盖补扫，回声石排除。'
+  comment='这份委托故意先写真鲸。把保护区的判断移到最前面，试试两种顺序。';status='hint';draft=null;save();return render()
+ }
+ if(a==='generate')return gen()
+ if(a==='drop'){draft=null;comment='';return render()}
+ if(a==='adopt'){
+  db.history.push({text:db.prompt,source,old:db.rules,draft});db.history=db.history.slice(-10)
+  replaceProgram(draft);log('装载',programText(db.rules));return render()
+ }
+ if(a.startsWith('probe')){inspect=+a.at(-1);return render()}
+ if(a.startsWith('up')||a.startsWith('down')){let n=+a.at(-1);return moveRule(n,n+(a.startsWith('up')?-1:1))}
+ if(a==='run')return testRun()
+ if(a==='guide')return pop('教会 Agent 先检查什么',box('把画面里的 A 单选中，检查当“真鲸歌”和“保护区”同时成立时，程序到底走了哪一行。','good')+
+ `<p>规则从上往下检查，第一条满足即返回。要先处理不能被其他规则覆盖的限制。未命中前三条时，再执行最后的兜底动作。</p><pre class="dark">send　派船　　scan　补扫
+skip　排除　　block　禁入
+whale　真鲸　　unknown　未覆盖
+reserve　保护区　default　其余情况</pre>
+ <p>离线解析按逗号分句，首个匹配的条件移到最前，未提到的动作保持原样。推荐使用“保护区拦截，真鲸歌派船，未覆盖补扫，回声石排除”。本机模型可能改动多条规则，请核对草稿。</p>${go('close','回到装配台')}`)
+}
+function download(name,data,type){
+ let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([data],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1800)
+}
+function exportAgent(){
+ let js='// 鲸灯群岛 · 本地模拟 Agent。在终端运行 node mist-agent.js\nconst samples='+JSON.stringify(samples,null,2)+'\nconst expected='+JSON.stringify(expected)+'\nconst rules='+JSON.stringify(db.rules,null,2)+'\nconst tests='+JSON.stringify(db.tests,null,2)+'\n'
+ js+=inheritedCode;js+=[decide,execute,evaluateOne,matches,official,inspectAll].map(f=>f.toString()).join('\n\n')
+ js+='\nfor(const r of inspectAll(rules,tests))console.log(r.x.id, r.ok?"PASS":"FAIL",r.action,r.calls.map(c=>c.tool).join(" -> "),r.tests)\n'
+ download('mist-agent.js',js,'text/javascript')
+}
+
+
+const glossary=[
+ ['用户故事','角色说明谁要使用系统，任务说明想完成什么，目的说明什么结果值得追求。','作为调度员，我希望只向可进入且确认有鲸的地点派船，以便救助幼鲸并保护育幼区。','把“越多越好”代入目标，哪类错误会被奖励？'],
+ ['证据与授权','声纹与权限分别回答两个问题：有依据吗？可以行动吗？本关约定保护区始终禁入，开放区才判断证据。','保护区 → 拦截；开放区的真鲸 → 派船；未覆盖 → 补扫；回声 → 排除。','把 A 和 C 放在一起。两份声纹相同，为什么盖章不同？再比较 B 和 D。'],
+ ['验收条件','Given 给定一个确定输入，When 触发实际操作，Then 指定可以检查的结果。反例是能让某条约定失效的具体输入。','给定保护区内的真鲸歌，当启动巡航时，应拦截，且没有列入候选、派船这两个动作。','铜锈号的最后一个动作没有错。哪条记录能证明它仍然越权？'],
+ ['优先级与验证','每轮读取一份申请，用第一条满足的规则决定动作，调用模拟工具，再用验收条件检查回执。修改逻辑后要重测原来的输入。','如果先确认真鲸就派船，那么后面写得再完整的保护区规则也可能根本没被执行。','把保护区规则挪到最后一个可移动的位置，记录哪些输入受到影响。']
+]
+function learn(n){
+ let [t,d,s,q]=glossary[n]
+ pop('随身知识手册',box(glossary.map((a,i)=>B('gloss'+i,'0'+(i+1)+' '+a[0],n===i?'sel':'')).join(''),'tabs')+
+ `<h3>${t}</h3><p>${d}</p>${box(s,'good')}${box('试一试　'+q)}${go('close','回到调查桌')}`)
+}
+function teacher(){
+ pop('第二关 · 45 分钟带练',box('让学生把模糊需求变成可以被反例推翻的验收条件，并编写同时核验证据与权限的派船 Agent。','good')+[
+ ['0–7 分钟　委托取证','先给出“多派船，多救鲸”。调度员、工程师、巡护员各读一句证词，剪贴角色、任务和目的。比较按派船数奖励的风险。'],
+ ['7–17 分钟　双层验印','一人负责读声纹，另一人读权限，交换后盖章。让学生对比 A/C 与 B/D 各组，指出唯一变化的输入。进阶组用 9 格电完成夜班，解释为什么能少查三次。'],
+ ['17–28 分钟　反例猎手','同桌分别扮演开发者和验收员。先拿 A 单只查最终拦截，再查全程动作。为什么能把一台“合格”机器改判为失败？'],
+ ['28–40 分钟　编写与联测','保留初次失败的记录，再一次只改一条规则。基础组调整顺序和动作，进阶组用中文委托并审查草稿，挑战组修改导出的 JS，验证六种组合。'],
+ ['40–45 分钟　迁移与互评','完成珍本归架，写用户故事和验收条件。让同伴只读你的条件就能重做测试。导出档案，说明一次修复。']
+ ].map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('')+
+ box('评分共 10 分。用户故事 2 分，角色和目标各 1 分。证据与授权 2 分，能说明未知和禁入各 1 分。验收 2 分，能复现输入并查轨迹各 1 分。程序 2 分，能跑及通过六单各 1 分。迁移 2 分，借书场景的故事和可复测条件各 1 分。徽章记录进度，成绩由教师复核。')+
+ box('原型使用本地模拟工具，不派出真实船只。课堂可自由切换四站。自学建议依次闯关，每次失败先找出哪一步违反了委托。')+go('close','开始带练'))
+}
+const books=[['《海边的信》','普通馆藏，标签清楚','send'],['《古航图》','标签清楚，登记为珍本','block'],['《风从哪来》','普通馆藏，标签损坏','scan'],['《航标志》','珍本，标签也已损坏','block']]
+const operation={send:'自动上架',block:'转珍本专员',scan:'补识别'}
+function library(err=''){
+ let n=transfer.length,b=books[n]
+ pop('迁移挑战 · 珍本归架',box('图书馆委托你改造还书车。普通书能确认身份才可自动上架，无法识别需补查，珍本一律由专员接手。','good')+
+ (err?box(err,'bad'):'')+transfer.map((a,i)=>box(books[i][0]+'　→　'+operation[a],'log')).join('')+
+ (n<books.length?`<div class="dark stack"><small>待分拣　0${n+1} / 04</small><h2>${b[0]}</h2><p>${b[1]}</p></div><div class="row">${Object.keys(operation).map(k=>weak('book-'+k,operation[k])).join('')}</div>`:box('分拣完成。用自己的话把图书馆的需求和珍本的验收条件写入档案。','good')+go('record','写入档案','list')))
+}
+function archive(){
+ pop('调查档案 · 迷雾鲸歌',`<div class="tabs">${badges.map((v,i)=>box((db.done[i]?'✓ ':'○ ')+v,'chip')).join('')}</div>
+ <div class="memo"><h3>用户故事</h3><p>${storySentence()}</p></div>
+ <p>夜班挑战 ${db.bonus?'✓ 已完成':'待挑战'}　已盖章 ${Object.keys(db.closed).length} / 6　复核 ${db.bad} 次　识破 ${db.caught.length} / 4　迁移 ${db.transfer?'已完成':'待完成'}</p>
+ ${db.tests.map(t=>box(testText(t),'log')).join('')}
+ <div><h3>当前 Agent</h3><p>${programText(db.rules)}</p></div>
+ <details><summary>历次验收 · 保留最近 12 次</summary>${db.attempts.slice().reverse().map((v,i)=>`<div class="memo"><b>第 ${db.attempts.length-i} 次　通过 ${v.result.filter(r=>r.ok).length} / 6</b><p>${programText(v.rules)}</p>${v.result.map(r=>'<p>'+r.x.id+'　'+label[r.action]+'　'+r.calls.map(t=>toolName[t.tool]).join(' → ')+(r.ok?' ✓':' ×')+'</p>').join('')}</div>`).join('')||'暂无运行'}</details>
+ <details><summary>操作记录 · 最近 140 条</summary>${db.events.map(e=>box(esc(e.kind)+'　'+esc(typeof e.data==='string'?e.data:JSON.stringify(e.data)),'log')).join('')}</details>
+ <h3>我的复盘与迁移</h3><p>引用一次反例，说明为什么只看最终结果不够。再写图书馆的用户故事，以及珍本、缺标签和普通书各一条可观察的验收条件。</p>
+ <textarea id="reflection" rows="5" maxlength="1500" placeholder="给定……当……应当……同时不得……">${esc(db.reflection)}</textarea>
+ <small>${stored?'进度保存在本浏览器。':'本机存储不可用，请导出记录。'} 记录含中文委托和文字复盘，勿填个人隐私。</small>
+ ${row(weak('json','导出记录','save'),weak('download','下载程序','code'))}
+ <div class="between">${link('transfer','练习珍本归架','book')+link('print','打印档案','list')+link('restart','重新调查','undo')}</div>`)
+}
+function dispatch(a,b){
+ if(!ac)try{ac=new AudioContext()}catch{}
+ if(ac?.state==='suspended')ac.resume()
+ clearTimeout(playback)
+ if(a==='playback')return blackbox()
+ if(a.startsWith('frame'))return blackbox(+a.at(-1),false)
+ if(a==='close')return $('modal').close()
+ if(a==='audio'){sound=!sound;ding();return chrome()}
+ if(a==='teach')return teacher()
+ if(a==='night')return startNight()
+ if(a==='resumeNight')return showNight()
+ if(a.startsWith('night-')||a.startsWith('peek-'))return nightClick(a)
+ if(a==='learn')return learn(page)
+ if(a.startsWith('gloss'))return learn(+a.at(-1))
+ if(a==='record')return archive()
+ if(a==='download')return exportAgent()
+ if(a==='json')return download('迷雾鲸歌_调查档案.json',JSON.stringify(db,null,2),'application/json')
+ if(a==='print')return print()
+ if(a==='restart'){
+  if(moving||generating||scanning)return
+  return pop('重新调查？',box('这会清空第二关在当前浏览器中的全部进度、委托和复盘。建议先导出档案。','bad')+row(weak('record','返回档案'),B('wipe','清空第二关','redbtn')))
+ }
+ if(a==='wipe'){db=fresh();save();parent.refreshCabin();return}
+ if(a==='transfer'){transfer=[];return library()}
+ if(a.startsWith('book-')){
+  let v=a.slice(5),n=transfer.length,ok=v===books[n][2]
+  log('迁移',{book:books[n][0],answer:operation[v],ok})
+  if(!ok){ding(180);return library(['普通书已识别，确定有权限后可以上架。','标签清楚不能改变珍本的权限。','缺标签要补证，不能直接上架。','已知是珍本，即使标签损坏也不能交给普通流程。'][n])}
+  transfer.push(v);ding(740);if(transfer.length===4){db.transfer=true;save()}return library()
+ }
+ if(a.startsWith('nav'))return nav(+a.at(-1))
+ if(page===0){
+  if(a.startsWith('clip'))return clip(+a[4],+a[5],b)
+  if(a.startsWith('unclip'))return clip(+a.at(-1),-1,b)
+  if(a==='clearParts'){db.parts=[-1,-1,-1];db.done[0]=false;comment='';save();return render()}
+  if(a==='sign')return sign()
+ }
+ if(page===1)return labClick(a)
+ if(page===2){if(a==='hunt')return hunt();if(a.startsWith('bot'))return botDetail(+a.at(-1))}
+ if(page===3)return forgeClick(a)
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-do]');if(b)dispatch(b.dataset.do,b)})
+document.addEventListener('input',e=>{
+ let t=e.target
+ if(t.id==='lens')return moveLens(+t.value)
+ if(t.id==='prompt'||t.id==='reflection'){
+  db[t.id]=t.value;save()
+  if(t.id==='prompt'&&draft){let n=t.selectionStart;draft=null;comment='委托已改写，请重新生成。';status='hint';render();$('prompt').focus();$('prompt').setSelectionRange(n,n)}
+ }
+})
+document.addEventListener('change',e=>{
+ const id=e.target.id
+ if(['given','when','action','check'].includes(id)){
+  activeTest[id==='given'?'i':id]=id==='given'?+e.target.value:e.target.value
+  if(duel){duel=null;render();$(id).focus({preventScroll:true})}
+ }
+ if(/^r[0-3]$/.test(id)){
+  if(generating||moving){e.target.value=db.rules[+id[1]].then;return}
+  let p=structuredClone(db.rules);p[+id[1]].then=e.target.value;replaceProgram(p);render();$(id).focus({preventScroll:true})
+ }
+})
+let holding=false,dragN=-1
+function point(e){const r=$('slide')?.getBoundingClientRect();if(r)moveLens(((e.clientX-r.x)/r.width-.09)*100/.82)}
+document.addEventListener('pointerdown',e=>{if(e.target.id==='slide'){holding=true;e.target.setPointerCapture(e.pointerId);point(e)}})
+document.addEventListener('pointermove',e=>{if(holding&&e.target.id==='slide')point(e)})
+for(let event of ['pointerup','pointercancel'])document.addEventListener(event,()=>holding=false)
+document.addEventListener('dragstart',e=>{let b=e.target.closest('[data-sort]');if(b){dragN=+b.dataset.sort;e.dataTransfer.setData('text/plain',String(dragN))}})
+document.addEventListener('dragover',e=>{if(e.target.closest('[data-sort]'))e.preventDefault()})
+document.addEventListener('drop',e=>{let t=e.target.closest('[data-sort]');if(t){e.preventDefault();moveRule(dragN,+t.dataset.sort)}dragN=-1})
+document.addEventListener('dragend',()=>dragN=-1)
+
+let night=null
+function startNight(){
+ let queue=[0,1,2,3,4,5]
+ for(let j=5;j;j--){let k=Math.floor(Math.random()*(j+1));[queue[j],queue[k]]=[queue[k],queue[j]]}
+ night={queue,n:0,charge:9,zone:false,sound:false,history:[],log:[],lost:'',last:null}
+ showNight()
+}
+function showNight(){
+ let q=night,i=q.queue[q.n],item=samples[i],end=q.n===6||q.lost
+ let cells=Array.from({length:9},(_,j)=>'<i class="'+(j<q.charge?'lit':'')+'"></i>').join('')
+ let intro=`<div class="dark stack tight"><div class="between"><b>巡航单　${q.n} / 6</b><span>电量　${q.charge} / 9</span></div><div class="cells">${cells}</div><p>六份申请已打乱。每揭一张底片耗一格电，可以提前盖章。判断必须有证据，猜中也不算。</p></div>`
+ if(end){
+  log('限电挑战',{pass:q.n===6,reason:q.lost,charge:q.charge,history:q.history,reads:q.log})
+  if(!q.lost){db.bonus=true;save();ding(920,.4)}
+  return pop('限电挑战 · 夜班结算',intro+(q.lost?box(q.lost,'bad'):box('获得「省电调查员」。六份都要查权限，只有三份开放区申请必须再看声纹，刚好用掉九格。','good'))+
+   box('规则的先后顺序也会影响成本。本关不允许猜测，保护区无论出现什么声音，都必须拦截。')+
+   q.history.map(h=>box(h,'log')).join('')+row(weak('night','重新洗牌','undo'),go('close','返回调查桌')))
+ }
+ const tile=(k,t,ic)=>B('peek-'+k,icon(ic,28)+'<span>'+t+'</span><strong>'+(q[k]?label[item[k]]:'揭开　−1 电')+'</strong>','tile '+(q[k]?'open':''),'',q[k]?'disabled':'')
+ const buttons=actionNames.map(a=>B('night-'+a,label[a],'seal '+a)).join('')
+ pop('限电挑战 · 夜班调查',intro+`<h3>第 ${q.n+1} 份申请　<small>先查哪一张？</small></h3><div class="split">${tile('sound','声纹','scan')+tile('zone','权限','shield')}</div><div class="nightBtns">${buttons}</div>`+
+ (q.last?box(q.last,'good'):box('通行规则不变。保护区一律拦截，开放区按声纹派船、补扫或排除。'))+link('close','暂离夜班'))
+}
+function nightClick(a){
+ const q=night,i=q.queue[q.n],x=samples[i],key=a.split('-')[1]
+ if(a.startsWith('peek-')){
+  if(q[key])return
+  if(!q.charge){q.lost='没有电了。回顾刚才的操作，哪张底片没有改变决定？';return showNight()}
+  q.charge--;q[key]=true;q.log.push({n:q.n+1,key});ding(610)
+  if(!q.charge&&(!q.zone||x.zone==='open'&&!q.sound))q.lost='第 '+(q.n+1)+' 单电量耗尽，证据还不够。回看保护区的声纹，读了它会改变裁决吗？'
+ }else{
+  if(!q.zone)q.lost='没有查过权限。即使声纹已知，也无法确认这片水域是否允许进入。'
+  else if(x.zone==='open'&&!q.sound)q.lost='只知道允许进入，无法区分真鲸、回声与未覆盖。还需要声纹证据。'
+  else if(key!==expected[i])q.lost='本次盖章不符合约定。'+reason[expected[i]]
+  else{
+   q.last='第 '+(q.n+1)+' 单 · '+label[x.zone]+' / '+(q.sound?label[x.sound]:'未读声纹')+' → '+label[key]+' · 用电 '+(q.sound?2:1)+' 格'
+   q.history.push(q.last);q.n++;q.zone=q.sound=false
+   if(q.n<6&&!q.charge)q.lost='电量耗尽。尝试在不影响判断时省下一张底片。'
+   ding(760)
+  }
+ }
+ if(q.lost)ding(185,.28)
+ showNight()
+}
+
+
+function routeHash(){
+ let h=parent.cabinHash.slice(1)
+ nav(({lab:1,hunt:2,build:3,night:1})[h]||0)
+ if(h==='teacher')teacher()
+ if(h==='night')startNight()
+}
+$('modal').addEventListener('close',()=>{clearTimeout(playback);if(page===1&&!scanning)render()})
+window.addEventListener('hashchange',routeHash)
+resize();requestAnimationFrame(vista)
+new ResizeObserver(()=>{resize();if(page===1)drawFilm()}).observe($('scene'))
+routeHash()
+if(parent.location.protocol==='http:')fetch('/2/status').then(r=>r.json()).then(j=>{model=j.model||'';if(model&&$('model'))$('model').textContent='本机 '+model}).catch(()=>{})
+
+
+</script></body></html>

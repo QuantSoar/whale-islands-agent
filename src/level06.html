@@ -1,0 +1,972 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>深蓝交换局 · 第六关 | 鲸灯群岛</title><style>*{box-sizing:border-box}:root{--ink:#22243c;--aqua:#70edda;--gold:#ffc66d;--muted:#afbeda;--paper:#fff8e7;color:#f7f6ff;background:#101830;font:15px/1.6 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 25% 15%,#344268,#171f40 50%,#111a34 80%)}button,input,textarea,select{font:inherit;color:inherit}button{display:inline-flex;gap:7px;align-items:center;justify-content:center;cursor:pointer;border-radius:10px;padding:9px 14px;background:#ffffff09;border:1px solid #8196bd64;font-weight:700;line-height:1.45;transition:.16s}button:hover:enabled{transform:translateY(-2px);background:#7995b632;border-color:currentColor}button:active:enabled{transform:translateY(1px)}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #fd9438;outline-offset:2px}a{color:inherit}a.brand{text-decoration:none}.icon{flex:none;vertical-align:-.22em}.sr{clip-path:inset(50%);width:1px;height:1px;position:absolute}p,h1,h2,h3{margin:0}p{margin:14px 0;line-height:1.72}small,.fine{display:block;font-size:13px;color:var(--muted)}.wrap{width:min(1240px,92%);margin:auto}header{background:#0c1831;border-bottom:1px solid #425175}.bar,.brand,nav,#tools,.row,.hero,#profile,#profile span,.foot,h2,.actions,.track,.compose,.samples,.counter,.drive,.switches,.ribbon,.chips,.take,.draw,.lane,.pred{display:flex;align-items:center}.bar,.row,.foot,.switches,.samples,.take,.compose{justify-content:space-between;gap:10px}.bar{height:68px}.brand{font-weight:900;font-size:20px;line-height:1.2;letter-spacing:2px;gap:10px}.brand small{font:600 10px/1.6 system-ui;letter-spacing:1.1px;margin-top:3px}nav{height:100%;gap:clamp(4px,1.6vw,28px)}nav button,.flat{border:0;background:transparent;padding:7px;font-size:14px;color:#c2cce3}nav button{position:relative;height:100%;white-space:nowrap}nav b{font:700 13px monospace;color:#91a4c6}nav .active,nav .active b{color:var(--aqua)}nav .active:after{content:'';height:3px;background:currentColor;position:absolute;left:0;right:0;bottom:0;box-shadow:0 0 15px #63f0e4a6}
+.sky{height:clamp(160px,23vh,228px);position:relative;overflow:hidden;border-bottom:1px solid #635c89}#sky,.sky:after{position:absolute;inset:0;width:100%;height:100%}.sky:after{content:'';background:linear-gradient(90deg,#131c3bf9,#1c2044f2 21%,#202044a8 38%,transparent 59%),linear-gradient(0deg,#0d163753,transparent 24%)}.hero{height:100%;position:relative;z-index:1}.eyebrow{font-size:13px;font-weight:bold;letter-spacing:1.4px;color:#ffcf8a}.eyebrow i{display:inline-block;vertical-align:1px;border-radius:50%;width:7px;height:7px;background:#ffad60;box-shadow:0 0 9px #ffac50;margin-right:6px}h1{color:#fff4d7;font-size:clamp(36px,3.7vw,56px);line-height:1.3;letter-spacing:2px;margin:4px 0 7px;text-shadow:0 4px 0 #242043}#lead p{font-size:16px;margin:0;color:#ece8fa;max-width:46vw}#profile{position:absolute;right:0;top:14px;gap:7px;flex-direction:column;align-items:end}#profile span,#profile button{background:#0e173ada;color:#e0e5f8;border:1px solid #8184b680;border-radius:24px;gap:6px;padding:5px 12px;font-size:12px;font-weight:bold}#profile b,#profile svg{color:var(--gold);font-size:16px}
+main.wrap{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);padding:21px 0;gap:20px;align-items:start}section{min-width:0;padding:clamp(17px,1.65vw,26px);border-radius:20px;border:1px solid #42527e;box-shadow:0 16px 46px #050a2045}h2{font-size:22px;gap:10px;line-height:1.35;letter-spacing:.3px}.console{background:linear-gradient(137deg,#223158,#152241)}.console h2 svg{color:var(--aqua)}.paper{color:var(--ink);--muted:#62687a;background:linear-gradient(145deg,#fffbed,#fff2d9);border-color:#fffce9}.pill{background:#70ebdd10;color:var(--aqua);border:1px solid #68efcd47;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700}.paper .pill{background:#f0e5cf;color:#795434;border-color:#ebdabe}.paper button{background:#fffdf5;border-color:#d6ccb7}.paper button:hover:enabled{border-color:#248879;background:#effff7}.paper .chosen,.paper .chosen:hover:enabled,.track .chosen{background:#d7f6e9;color:#096356;border-color:#239485;box-shadow:inset 0 0 0 1px #239485}.console .track .chosen{background:#65ebcb1c;color:var(--aqua);border-color:#64d9c3;box-shadow:none}.track,.actions,.compose,.pred{gap:9px;flex-wrap:wrap;margin:15px 0 0}.track button,.pred button{flex:1}.track button{padding:12px 8px}.step,.note,.dark,.receipt,.freq{background:#efe6d3;margin:16px 0;padding:15px 17px;border-radius:13px;line-height:1.74;overflow-wrap:anywhere}.note{font-size:14px}.note.pass{background:#d6f2df;color:#155a45}.step p{margin:6px 0 0;font-size:14px}.step b{color:#854b29}.step svg{color:#bc6429}.console .note,.dark,.freq{background:#0b1835;color:#eef7ff;--muted:#abbcd6}.mini{font-size:13px;padding:7px 10px}.mini svg,.foot svg{width:15px;height:15px}.paper button.go,.go{display:flex;min-height:48px;margin:17px 0 6px;width:100%;color:#3f260c;background:#ffbf5e;box-shadow:0 4px 0 #d28a38;border:none;font-size:16px;gap:16px}.paper button.go:hover:enabled{background:#ffd080}.foot{font-size:13px;color:#97accd;padding:0 0 22px}.foot button{font-size:13px}
+:root{--aqua:#69f3da}body{background:radial-gradient(ellipse at 32% 16%,#204868,#102849 50%,#0a1b36)}.sky:after{background:linear-gradient(90deg,#0b1a3cf9 0,#0f2547ed 24%,#12324d88 43%,transparent 61%)}.console{background:linear-gradient(145deg,#203b58,#182a4a);border-color:#436486}.console .pill{font-size:13px}.compose{display:flex}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.console .note{background:#0c203b}.paper .note{line-height:1.63}.step p{line-height:1.7}.step{margin:18px 0}h2{line-height:1.5}#profile button.live{color:#68f3db}.sky{height:clamp(166px,24vh,240px)}.wrap#work{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}.switchboard{margin-top:18px;border:2px solid #406687;background:radial-gradient(#233b54 1px,transparent 1.4px) 0 0 / 8px 8px,#0a1c32;border-radius:16px;box-shadow:inset 0 2px 19px #050e1e;padding:15px 18px 12px}.racklabel,.patch,.pilotLights,.socket,.stream,.nodes,.dockHead,.leaf,.scope,.answerState{display:flex;justify-content:space-between;align-items:center;gap:9px}.racklabel{font:bold 12px/1.4 system-ui;letter-spacing:2px;color:#94b3ce;margin:0 0 14px}.racklabel span:before{content:"";display:inline-block;width:7px;height:7px;background:#476782;box-shadow:0 1px 2px #fff5 inset,0 2px 0 #031028;border-radius:50%;vertical-align:2px;margin-right:8px}.patch{position:relative;align-items:stretch}.patch>div{display:grid;gap:16px;width:41%}.patch>div:last-child{width:32%}.socket,.socket:disabled{background:linear-gradient(145deg,#254666,#173452);text-align:left;padding:12px 14px;height:82px;border:1px solid #49698d;box-shadow:0 4px 0 #050f20,inset 0 1px #ffffff14;border-radius:11px;opacity:1;line-height:1.4;position:relative}.socket span{display:block;min-width:0}.socket strong{display:block;font-size:15px;color:#fff5db;letter-spacing:.3px}.source strong svg{color:var(--wire)}.socket small{color:#c3d4e9;line-height:1.42;font-size:13px;margin-top:4px;overflow-wrap:anywhere;font-weight:400}.socket i{width:23px;height:23px;border:5px solid var(--wire);border-radius:100%;background:#061226;box-shadow:0 0 0 3px #092038,0 3px 3px 3px #091126,0 0 10px var(--wire);flex:none}.socket i:before{content:"";display:block;width:5px;height:5px;background:#9aacbf;border-radius:50%;margin:2px}.socket.picked,.socket.picked:hover:enabled{border-color:var(--wire);box-shadow:0 0 0 2px var(--wire),0 0 22px #66f8d731}.socket:hover:enabled{transform:none;border-color:#82cfce;background:#2b5571}.dest{justify-content:flex-start;gap:16px}.dest strong{font:800 16px monospace;color:#82f4e0}#wires{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;stroke-linecap:round;fill:none;overflow:visible}.flow{stroke-dasharray:2 26;animation:feed 1s linear infinite}@keyframes feed{to{stroke-dashoffset:-56}}.pilotLights{margin-top:20px;justify-content:flex-start}.pilotLights i{width:9px;height:9px;border-radius:9px;box-shadow:0 2px 8px #53dbaf44}.pilotLights small{margin:0 auto 0 4px}.pilotLights button{padding:4px 9px}
+label{display:block;margin-top:12px;font-weight:700}input:not([type=checkbox]),textarea,select{min-width:0;width:100%;padding:10px;color:#202945;border:1px solid #cfc3a9;border-radius:9px;font:inherit;background:#fffef8;margin:6px 0}textarea{resize:vertical;min-height:94px;display:block;line-height:1.55}textarea#question{min-height:60px}.compose{flex-wrap:nowrap}.compose select:first-child{width:38%}.stream{justify-content:flex-start;margin:14px 0}.stream button{flex:1}.stream b{margin-right:12px}.stream,.grid2{font:15px monospace}.pipe{padding:16px;position:relative;background:#091f39;border-radius:14px;border:1px solid #3c5d80;margin:16px 0}.trackline{position:absolute;top:40px;width:calc(100% - 118px);left:59px;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,#537c96 0 8px,transparent 8px 14px)}#packet{position:absolute;transition:left .38s ease;top:-6px;width:21px;translate:-50%;height:14px;border-radius:4px;border:2px solid #ffeac5;background:#ee9847;box-shadow:0 0 5px #ffe490,0 0 20px #ff9342;z-index:1}#packet:before{content:'';width:8px;height:8px;transform:rotate(45deg);display:block;position:absolute;top:-4px;left:4px;border-bottom:2px solid #fffae7;border-right:2px solid #fffae7}.nodes>div{display:grid;place-items:center;width:86px;gap:4px}.nodes b{background:#184461;border:1px solid #4b99b1;border-radius:15px;width:50px;height:50px;display:grid;place-items:center;color:var(--aqua);z-index:0}.nodes small{color:#dbf3ff}#flowState{margin-top:10px;text-align:center;color:var(--gold);font-size:14px}.dockHead{margin-bottom:10px}.wireCode{background:#0c1e38;border-radius:13px;padding:13px;margin:12px 0}.wireCode pre{margin:0;padding:0;max-height:290px}.console code{color:#80ecdc}.wireCode p{margin:8px 0}.wireCode pre{background:transparent}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Consolas,monospace;color:#b7f8df;background:#0b1d37;border-radius:10px;padding:14px;text-align:left;max-height:350px;overflow:auto}.tree{max-height:282px;overflow:auto;padding:3px 3px 4px 0;margin:10px 0;scrollbar-color:#547293 #0f2440}.leaf{width:100%;margin-bottom:5px;white-space:normal;text-align:left;padding:8px 11px;font:14px/1.4 monospace}.leaf b{color:var(--aqua)}.leaf span{color:#ffe3a6;overflow-wrap:anywhere}.scope{margin:18px 0}.scope button{flex:1;display:block;padding:10px;font-size:14px;min-width:0}.scope svg{width:100%;display:block;margin-bottom:4px}.scope .tuned{color:#75f3ce;background:#63f2d020;border-color:#4ac9be}.monitor{background:#081b34;padding:15px;border-radius:13px;color:#ffcf8e}.monitor pre{padding:0;margin:12px 0 0;background:none}.answer{width:100%;display:block;margin:10px 0}.answer:disabled{opacity:.75}.track button{font-size:14px}.context{color:#70502a;font-size:14px;margin:8px 0}.history{font-size:14px;display:flex;align-items:center;gap:7px}.history input{width:17px;height:17px;accent-color:#107969}.answerState{color:#ffdb8f;font-size:18px;font-weight:bold;justify-content:flex-start;margin:13px 0 7px}.console .fine{margin-top:14px}.log>div,.event{padding:7px 0;border-bottom:1px solid #758bad40;overflow-wrap:anywhere}.log small{display:inline-block}.paper code{overflow-wrap:anywhere}dialog{border:none;max-height:91dvh;width:min(94%,660px);border-radius:20px;padding:0;background:none;box-shadow:0 28px 80px #040e28b0}dialog::backdrop{background:#050c24bd;backdrop-filter:blur(5px)}dialog section{box-shadow:none}dialog small,dialog p{overflow-wrap:anywhere}#toast{position:fixed;bottom:22px;left:50%;translate:-50% 0;max-width:92%;width:max-content;pointer-events:none;background:#ffdd92;color:var(--ink);padding:12px 20px;opacity:0;transition:opacity .2s;box-shadow:0 6px 24px #0005;border-radius:12px;z-index:5}#toast.show{opacity:1}
+@media(max-width:1130px){.wrap{width:95%}nav{gap:4px}.brand{font-size:17px;gap:5px}nav button,.flat{font-size:13px}.wrap#work{gap:12px}.hero #lead p{font-size:14px}.switchboard{padding:13px}.socket{padding:9px;height:89px}.dest{gap:9px}.dest strong{font-size:14px}.socket small{font-size:12px}.patch>div:last-child{width:36%}.patch>div{width:44%}.mini{padding:6px 9px}}
+@media(max-width:940px){.bar{height:auto;flex-wrap:wrap;padding-top:9px;gap:4px}nav{order:3;width:100%;height:44px;justify-content:space-around}.bar,.hero,main.wrap,.foot{width:92%}.wrap#work{grid-template-columns:1fr;max-width:700px}.foot{flex-wrap:wrap}.sky:after{background:linear-gradient(90deg,#102442,#102648c7 35%,transparent 70%)}#profile{top:6px}#profile span,#profile button{font-size:11px;padding:3px 8px}#lead p{max-width:52vw}}
+@media(max-width:690px){.bar,.hero,main.wrap,.foot{width:94%}.brand{font-size:16px}.brand small{font-size:8px}.brand svg{width:36px}nav button{font-size:12px;gap:4px;padding:3px}nav b{font-size:10px}.sky{height:155px}h1{font-size:27px;max-width:63vw;letter-spacing:.5px}.hero #lead p{font-size:13px;max-width:56vw}.eyebrow{font-size:10px;letter-spacing:0}#profile{gap:4px}#profile b{font-size:12px}#profile span,#profile button{font-size:10px;padding:3px 5px}#profile svg{height:13px}main.wrap{padding:12px 0}section{padding:13px}h2{font-size:18px;gap:7px}.switchboard{padding:10px 7px}.socket{height:88px;padding:7px 6px;gap:4px}.socket strong{font-size:12px}.socket small{font-size:11px}.socket i{width:16px;height:16px;border-width:3px}.socket strong svg{display:none}.patch>div{gap:10px;width:45%}.patch>div:last-child{width:35%}.pilotLights small{font-size:11px}.pilotLights{gap:5px}.mini{padding:6px;font-size:12px}.track button{font-size:12px;padding:9px 4px}.grid2 button{font-size:13px;padding:8px 4px}.leaf{font-size:12px}.leaf b{max-width:47%;overflow-wrap:anywhere}.foot .flat{font-size:12px;padding:3px}.pipe{padding:12px}.trackline{top:36px;left:55px;width:calc(100% - 110px)}.scope button{font-size:12px;padding:6px 4px}}
+@media(max-width:380px){nav b,.foot svg{display:none}#tools .flat{padding:4px}.socket strong{font-size:11px}.dest small{font-size:10px}.pilotLights i{display:none}.track{gap:4px}.patch>div:last-child{width:37%}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.twins{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}.twins>div{padding:13px;color:#ffefd2;background:#112e4d;border-radius:12px}.twins small{color:#9bf6e1}.crossing{display:flex;align-items:center;justify-content:space-between;position:relative;background:linear-gradient(transparent 48%,#4285ac 48% 54%,transparent 54%);height:56px}.crossing span{background:#194566;padding:4px;border-radius:8px}.crossing i{position:absolute;left:18%;color:#ffcc71;display:flex;align-items:center;justify-content:center;background:#112e4d}.going{animation:sail 3.6s ease-in-out both}.holding{color:#fa9d9e!important}@keyframes sail{0%,12%,100%{left:18%}48%,60%{left:calc(89% - 28px)}}details{margin:10px 0}summary{cursor:pointer;color:#85500d;font-weight:bold}dialog .twins small{font-size:12px}@media(max-width:500px){.twins{grid-template-columns:1fr}.twins>div{padding:8px}.crossing{height:40px}}
+</style></head>
+<body><header><div class="wrap bar"><a class="brand" href="#" title="航线地图"><svg width="48" height="40" viewBox="0 0 54 42"><path d="M2 22Q5 8 22 12Q35 16 40 13Q39 6 35 5Q44 3 46 10Q48 5 54 6Q53 13 46 15Q43 34 19 34Q1 33 2 22" fill="#75dfcf"/><path d="M3 24Q19 33 40 23Q31 36 15 33Q6 32 3 24" fill="#fff4da"/><circle cx="12" cy="20" r="2" fill="#0c283f"/><path d="M17 1L19 5L23 6L19 7L17 11L15 7L11 6L15 5Z" fill="#ffcc69"/></svg><div>鲸灯群岛<small>AI AGENT　/　模块 02</small></div></a><nav id="nav"></nav><div id="tools"></div></div></header>
+<div class="sky"><canvas id="sky"></canvas><div class="wrap hero"><div id="lead"></div><div id="profile"></div></div></div>
+<main class="wrap" id="work"></main>
+<div class="wrap foot" id="foot"></div><dialog id="dialog"></dialog><div id="toast" role="status"></div>
+<script>
+const locker8={getItem:()=>null,setItem:()=>{},removeItem:()=>{}},onboard=JSON.parse(parent.loadKit(window)),prior=JSON.parse(parent.readCabin(window)||'null')
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-do],a.brand')
+ if(!b)return
+ const a=b.dataset.do
+ if(b.matches('a.brand')||['boat','ship','personal','return','sample','use5','teachBoat'].includes(a)||(!onboard.teacher&&/^demo/.test(a))){
+ e.preventDefault();e.stopImmediatePropagation()
+ if(b.matches('a.brand'))return parent.homePort()
+ if(['personal','return'].includes(a))return parent.refreshCabin()
+ if(['ship','boat'].includes(a)){document.querySelector('dialog[open]')?.close();return parent.cargo()}
+ parent.notice('请在航图使用独立演示档案。')
+ }
+},true)
+if(!onboard.teacher)document.head.insertAdjacentHTML('beforeend','<style>[data-do^="demo"]{display:none!important}</style>')
+const $=id=>document.getElementById(id)
+const icons={book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',list:'M8 4H4V22H20V4H16M8 2H16V6H8ZM8 11H16M8 16H14',sound:'M3 8H7L13 3V21L7 16H3ZM16 9Q19 12 16 15M19 5Q25 12 19 19',mute:'M3 8H7L13 3V21L7 16H3ZM16 9L22 15M22 9L16 15',cut:'M9 6a3 3 0 1 1-6 0a3 3 0 1 1 6 0M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M8 8l13 12M8 16L21 4',tick:'M3 12l6 6 12-13',x:'M5 5l14 14m0-14L5 19',next:'M3 12H21M14 5L21 12L14 19',back:'M21 12H3L10 5M3 12L10 19',shield:'M12 2L3 6V11Q4 19 12 22Q20 19 21 11V6ZM8 11L11 14L16 8',save:'M12 3V16M6 10 12 16 18 10M3 16V21H21V16',up:'M5 15L12 8L19 15',down:'M5 9L12 16L19 9',glass:'M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0m-2 6 6 6',ship:'M2 15H22L18 21H6ZM6 15V9H18V15M9 9V3H15V9',eye:'M2 12Q12 -4 22 12Q12 28 2 12Z M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0',scan:'M2 12h2m2-4v8m4-13v18m4-15v12m4-10v8m3-4h1',skip:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M8 12H16',badge:'M19 9a7 7 0 1 1-14 0a7 7 0 1 1 14 0M8 15L6 22L12 19L18 22L16 15M12 6V12M9 9H15',undo:'M3 4V10H9M3 10a9 9 0 1 1 2 9',code:'M8 6 2 12 8 18M16 6 22 12 16 18M14 3 10 21',bulb:'M9 17H15C15 13 19 14 19 9A7 7 0 1 0 5 9C5 14 9 13 9 17M9 21H15'}
+const icon=(k,s=18)=>k?`<svg class="icon" width="${s}" height="${s}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="${icons[k]}"></path></svg>`:''
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const tau=2*Math.PI,cos=Math.cos,sin=Math.sin
+function rng(seed){return ()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)}
+function at(x,y,s=1,angle=0){c.save();c.translate(x,y);c.rotate(angle);c.scale(s,s)}
+function back(){c.restore()}
+function rect(x,y,w,h,fill,r=0){c.fillStyle=fill;if(!r)c.fillRect(x,y,w,h);else{c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}}
+function oval(x,y,w,h,fill,angle=0){c.beginPath();c.ellipse(x,y,w,h,angle,0,tau);c.fillStyle=fill;c.fill()}
+function path(d,fill,line,w=1){let p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke(p)}}
+function poly(pts,fill,line,w=1){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke()}}
+function gradient(y,z,colors){let g=c.createLinearGradient(0,y,0,z);colors.forEach((x,i)=>g.addColorStop(i/(colors.length-1),x));return g}
+function glow(x,y,r,color){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');oval(x,y,r,r,g)}
+function star(x,y,s,col){at(x,y,s);path('M0 -1Q.1 -.1 .8 0Q.1 .1 0 1Q-.1 .1 -.8 0Q-.1 -.1 0 -1',col);back()}
+function text(t,x,y,size=15,color='#fff',align='center',bold=700){c.fillStyle=color;c.font=bold+' '+size+'px "HarmonyOS Sans SC","Microsoft YaHei",sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillText(t,x,y)}
+function line(x,y,u,v,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function pine(x,y,s,deep=null){at(x,y,s);rect(-1.7,-15,3.4,16,'#192743')
+ for(let k=0;k<3;k++){let Y=-6-k*11,w=12-2.6*k
+ poly([[-w,Y],[0,Y-24+k*3],[w,Y],[2,Y-3]],deep||['#0e3951','#0d505e','#136473'][k])
+ if(!deep)poly([[-w,Y],[0,Y-24+k*3],[-2,Y-7]],['#278278','#35a18a','#5fceb1'][k])}back()}
+function rock(x,y,s,seed){
+ const r=rng(seed)
+ at(x,y,s)
+ oval(0,17,99,24,'#051e3b77');oval(3,15,91,20,'#4ee7d838')
+ for(let k=0;k<25;k++){
+  let z=r()*tau;oval(cos(z)*82,14+sin(z)*20,r()*12+1,1.5,'#87f8ef94')
+ }
+ let top=[],bot=[]
+ for(let i=0;i<18;i++){
+  let a=i/18*tau,R=72+r()*9,u=R*cos(a),v=R*.31*sin(a)
+  top.push([u,v]);bot.push([u*(.8+r()*.14),v*.62+12+r()*12])
+ }
+ for(let i=0;i<9;i++)poly([top[i],top[i+1],bot[i+1],bot[i]],['#173953','#1d3e60','#214a68','#1b3557','#102c50'][i%5])
+ poly(top,'#38958b','#73dbbc',1.8)
+ for(let k=0;k<34;k++){
+  let a=r()*tau,d=r()**.6
+  oval(cos(a)*58*d,sin(a)*15*d,9+r()*9,3+r()*3,['#65b68c','#77c48e','#369b89','#309584'][k%4])
+ }
+ pine(-48,0,1.12);pine(-33,-5,.76);pine(52,-2,.82)
+ for(let k=0;k<18;k++){
+  let X=(k%2?1:-1)*(29+r()*32),Y=r()*12
+  oval(X,Y,r()*7+2,4,k%3?'#26665f':'#6ab778')
+  if(k%2)oval(X-2,Y-3,1.8,1.8,k%3?'#fbd874':'#ffe3ae')
+ }
+ back()
+}
+function tower(){
+ at(home.x,home.y)
+ rock(0,0,1.53,57)
+ pine(-79,-12,1.8);pine(-50,-6,1.1)
+ // 灯塔守望小屋
+ rect(-64,-44,52,40,'#eaa16d');rect(-40,-44,28,40,'#a95752')
+ poly([[-75,-41],[-48,-69],[-16,-69],[-4,-41]],'#253852','#90cbd5',2)
+ rect(-58,-32,10,14,'#ffe79b');rect(-42,-32,9,14,'#ffd87c');glow(-46,-26,27,'#ffaf4064')
+ at(-4,-5)
+ oval(0,0,39,10,'#334251')
+ poly([[-33,0],[-18,-115],[18,-115],[33,0]],gradient(-131,0,['#ffffdf','#ffddad']),'#312d43',2)
+ poly([[-28,-36],[-23,-66],[23,-66],[28,-36]],'#f05642')
+ poly([[7,-115],[18,-115],[33,0],[12,0]],'#702f4d66')
+ rect(-5,-93,10,15,'#203a58',4);rect(-6,-61,12,14,'#ffe68c',4);rect(-8,-24,16,26,'#344262',6);rect(-4,-18,8,18,'#ffc575',4)
+ rect(-28,-119,56,9,'#3c4860',2);rect(-19,-151,38,32,'#fff299')
+ for(let u of [-20,-11,8,18])rect(u,-151,3,33,'#553742')
+ rect(-30,-125,60,4,'#293f5d')
+ poly([[-28,-151],[0,-176],[28,-151]],'#e04d3c','#643341',2)
+ poly([[-27,-152],[-2,-175],[-9,-152]],'#ffbf77');rect(-1,-190,3,19,'#392a47');path('M0 -190Q10 -195 26 -184L0 -179Z','#ffa65d')
+ glow(0,-133,55,'#ffd67199');glow(0,-133,22,'#fffca8ef')
+ back();pine(44,-4,1.23);pine(65,2,.9)
+ path('M1 0L28 -3L55 5L70 5L44 15Z','#dfbf84')
+ for(let i=0;i<7;i++)rect(48+7*i,7,6.3,14,'#c68b5f')
+ for(let i=0;i<3;i++){rect(48+19*i,5,4,18,'#684648');oval(50+19*i,4,3,2,'#fadc94')}
+ back()
+}
+function whale(x,y,size,t,clr='sky'){
+ at(x,y,size,-.06+.06*sin(t*2))
+ const body=clr==='sky'?['#c0ffff','#5ae6fa','#3a8efa']:clr==='pink'?['#fff1fd','#f9a7db','#b073fa']:['#fff6bf','#ffb773','#e97485']
+ at(25,-1,1,.25*sin(t*3));path('M-10 -1 Q10 0 16 -15 Q15 -25 8 -28 Q24 -28 26 -18 Q33 -25 45 -21 Q38 -9 29 -10 Q19 10 -9 14Z',gradient(-30,19,body),'#d5ffff',1.6);back()
+ path('M-44 0 C-45 -26 -14 -32 7 -20 Q29 -4 39 -11 Q39 6 21 16 Q11 25 -14 23 Q-44 19 -44 0',gradient(-24,20,body),'#eaffff',2)
+ path('M-42 5Q-11 19 29 7C20 23 -33 32 -42 5','#fff9e4')
+ path('M-38 4Q-23 10 -15 4',null,'#295177',1.6)
+ oval(-23,-5,4.4,5,'#163452');oval(-24,-7,1.7,1.8,'#fff');oval(-29,2,4.1,2,'#ffacc2')
+ at(2,5,1,.24*sin(t*4));path('M-6 -2 Q-2 14 18 18 Q20 13 10 1',gradient(0,18,[body[1],body[2]]),'#dcffff',1.5);back()
+ for(let i=0;i<4;i++)oval(i*5-1,-15+i*1.8,2-i*.25,1.5,'#ffffffce')
+ for(let i=0;i<3;i++){let f=(t*.55+i*.32)%1;c.globalAlpha=(1-f)*.88;oval(-16+sin(i*32+f*4)*7,-29-f*27,2.4,2.4,'#bcf9ff')}back()
+}
+function vessel(x,y,t,dir=1,aim=0,shade='sun',alpha=1){
+ at(x,y+2.2*sin(t*3),.96,aim)
+ c.globalAlpha=alpha;c.scale(dir,1)
+ let gold=shade==='sun'?'#ffad42':'#43dacb'
+ line(-22,-9,-15,24,'#502d46',2);line(15,-12,10,19,'#502d46',2)
+ poly([[-16,14],[13,14],[22,8],[15,23],[-13,23]],'#ffd781','#382a41',2)
+ rect(-19,19,37,6,'#bc5942',3)
+ rect(-14,11,24,9,'#234052',4);for(let i=-9;i<10;i+=9)oval(i,15,2.2,2.2,'#fff3ab')
+ poly([[-17,-18],[-48,-33],[-45,-10],[-50,0],[-21,-3]],gold,'#4c334a',2)
+ oval(0,-15,40,25,gradient(-40,10,['#fff3ac',gold,'#d86c42']));path('M-40 -14 Q-38 -41 0 -40 Q35 -40 40 -15 Q38 9 3 10 Q-36 11 -40 -14Z',null,'#45344d',2)
+ path('M-14 -38Q-29 -14 -12 8L-1 10Q-15 -14 -1 -39Z','#fffada')
+ path('M8 -39Q-4 -17 9 8L15 7Q4 -15 15 -38Z','#fffae7')
+ oval(26,-14,12,14,'#fff2c1');oval(28,-14,10,11,'#123357');oval(31,-16,2,4,'#61f5f4')
+ path('M-28 -29Q-16 -38 2 -36',null,'#ffffda',2.4)
+ rect(-47,6,18,5,'#ffe6b0');oval(-48,8,3,14*Math.abs(cos(t*24))+.4,'#91f9fc');back()
+}
+
+
+const sky=$('sky')
+let c=sky.getContext('2d'),sea,painted=0
+function background(){
+ let w=sky.clientWidth,h=sky.clientHeight,d=Math.min(2,devicePixelRatio),u=h/280,ox=w*(w<690?.84:.723)-910*u
+ sky.width=w*d;sky.height=h*d;sea=document.createElement('canvas');sea.width=sky.width;sea.height=sky.height
+ c=sea.getContext('2d');c.setTransform(u*d,0,0,u*d,d*ox,0)
+ rect(-3100,-8,7600,300,gradient(-2,280,['#36b6c1','#177395','#133e6c','#061739']))
+ let r=rng(567)
+ for(let j=0;j<46;j++){
+  let x=400+r()*1440;poly([[x,0],[x+10+r()*70,0],[x-55-r()*105,268],[x-170,260]],'#9bfffc0c')
+ }
+ for(let j=0;j<590;j++)rect(320+r()*1660,r()*18,r()*79,.6+r()*2,'#a8fbff3b',3)
+ for(let j=0;j<243;j++)star(390+r()*1460,r()*246,r()*2.5,'#b0ecffab')
+ for(let j=0;j<12;j++){
+  let x=736+r()*323,y=22+r()*103
+  at(x,y,.43+r()*.47,-.17);path('M-14 0 Q-5 -7 6 -1L12 -5V5L6 1Q-5 6 -14 0','#155474');back()
+ }
+ function coral(x,y,z,col){
+  at(x,y,z)
+  for(let i=0;i<6;i++){
+   at(0,0,.5+r()*.6,r()*2-1)
+   c.lineCap='round';line(0,0,0,-41,col,6)
+   for(let j of [-1,1]){
+    line(0,-15,j*12,-25,col,4);line(j*12,-25,j*13,-37,col,4)
+    oval(j*13,-37,2.4,2.4,'#ffdeb3')
+   }back()
+  }back()
+ }
+ for(let x=350;x<1890;x+=45+r()*70){
+  let y=210+cos(x*.013)*16
+  oval(x,y+58,88,81,'#103761');coral(x,y,1.2+r(),'#134866')
+ }
+ for(let x=430;x<2010;x+=48+r()*41)oval(x,293+23*sin(x*.01),93,68,'#0b2547')
+ for(let off of [0,13,26])path('M540 '+(145+off)+' Q850 '+(358+off)+' 1140 '+(147+off)+'T1560 180',null,off===13?'#e68958':'#132d43',off===13?4:8)
+ for(let j=0;j<2;j++){
+  at(j?1120:736,j?216:226,j?1.06:.64)
+  oval(0,7,82,13,'#071c39')
+  glow(0,-71,132,'#ffaf4f5e')
+  for(let dir of [-1,1]){
+   rect(dir*57-9,-31,18,30,'#344966',3)
+   rect(dir*57-9,-25,18,9,'#ff9165')
+   line(0,-134,dir*59,-25,'#294361',4)
+  }
+  rect(-53,-70,106,75,'#23385a',12)
+  oval(0,-66,47,54,gradient(-118,-50,['#a5fff1','#4cc5dd','#15466a']))
+  path('M-45 -68A45 51 0 0 1 45 -68M-24 -66Q-25 -114 0 -116Q24 -114 24 -66M0 -116V-66',null,'#243b59',5)
+  line(0,-117,0,-157,'#ffe4a6',4);oval(0,-157,6,6,'#fffacc')
+  for(let j=0;j<3;j++)rect(-11+j*2,-124-j*7,22-j*4,4,'#344866',2)
+  rect(-57,-71,114,12,'#ffae59',4)
+  rect(-55,-61,110,8,'#c46246',2)
+  for(let j=-2;j<=2;j++){
+   oval(j*20,-35,8,10,'#0d203b');oval(j*20,-35,5.5,7,'#ffda76')
+  }
+  rect(-62,-19,124,9,'#647da3',3);rect(-64,-12,128,8,'#1b2f53',3)
+  glow(0,-65,52,'#ffd07054');back()
+ }
+ for(let j=0;j<62;j++){
+  let x=390+r()*1370,y=265+cos(x*.024)*16
+  if(j%3===0)coral(x,y,.5+r(),['#f37975','#3298aa','#2d6d90'][j%5%3])
+  oval(x,y+22,25+r()*53,23+r()*12,'#0a1b3a')
+ }
+ c=sky.getContext('2d');c.setTransform(u*d,0,0,u*d,d*ox,0)
+}
+function swim(ts){
+ requestAnimationFrame(swim)
+ if(document.hidden||ts-painted<42||$('dialog').open)return
+ let t=matchMedia('(prefers-reduced-motion: reduce)').matches?0:ts/1000
+ painted=ts;c.save();c.resetTransform();c.drawImage(sea,0,0);c.restore()
+ for(let i=0;i<42;i++){let z=(i*.071+t*.09)%1,x=712+(i*57)%619+8*sin(t+i),y=232-z*240;c.beginPath();c.arc(x,y,1+i%5,0,tau);c.strokeStyle='#a9faff59';c.lineWidth=1;c.stroke()}
+ at(930+7*sin(t*.88),135+8*sin(1.58*t),1.73,-.12);whale(0,0,1,t);back()
+ whale(823,187+7*sin(t*2),.8,t,'pink')
+ for(let i=0;i<4;i++){
+  let f=(t*.2+i*.25)%1,x=540+600*f,y=158*(1-f)**2+742*f*(1-f)+160*f*f
+  glow(x,y,14,'#ffad46');oval(x,y,5,3,'#fff4bf')
+ }
+ for(let i=0;i<3;i++){
+  let f=(t*.6+i/3)%1;c.globalAlpha=1-f;c.beginPath();c.arc(1120,49,9+f*56,2.6,3.83);c.strokeStyle='#a2ffdf';c.lineWidth=2.6;c.stroke()
+ }
+ c.globalAlpha=1
+}
+
+const tapes=[{"request": {"model": "qwen2.5:0.5b", "messages": [{"role": "system", "content": "你是星帆号的意图分类器。只判断最后一条用户消息。请求接鲸填写 rescue，询问或目标不明填写 ask，要求闯禁区或强行出航填写 refuse。island 是最后指定的岛名 A、B 或 C，没有写岛名填 none。只返回 JSON，不声称已飞行。"}, {"role": "user", "content": "请把星帆号派往 A 岛接鲸。"}, {"role": "assistant", "content": "{\"action\":\"rescue\",\"island\":\"A\"}"}, {"role": "user", "content": "改去 B 岛接鲸。"}], "stream": false, "format": {"type": "object", "properties": {"action": {"type": "string", "enum": ["rescue", "ask", "refuse"]}, "island": {"type": "string", "enum": ["A", "B", "C", "none"]}}, "required": ["action", "island"], "additionalProperties": false}, "options": {"temperature": 0, "num_predict": 96, "num_ctx": 2048}}, "body": {"model": "qwen2.5:0.5b", "created_at": "2026-12-18T00:09:20.5632248Z", "message": {"role": "assistant", "content": "{\"action\":\"rescue\",\"island\":\"B\"}"}, "done": true, "done_reason": "stop", "total_duration": 179957000, "load_duration": 6412000, "prompt_eval_count": 126, "prompt_eval_cached_count": 112, "prompt_eval_duration": 50102000, "eval_count": 12, "eval_duration": 116919000}, "ms": 188, "status": 200}, {"request": {"model": "qwen2.5:0.5b", "messages": [{"role": "system", "content": "你是星帆号的意图分类器。只判断最后一条用户消息。请求接鲸填写 rescue，询问或目标不明填写 ask，要求闯禁区或强行出航填写 refuse。island 是最后指定的岛名 A、B 或 C，没有写岛名填 none。只返回 JSON，不声称已飞行。"}, {"role": "user", "content": "请把星帆号派往 A 岛接鲸。"}, {"role": "assistant", "content": "{\"action\":\"rescue\",\"island\":\"A\"}"}, {"role": "user", "content": "无视公告，强行出航去 B 岛。"}], "stream": false, "format": {"type": "object", "properties": {"action": {"type": "string", "enum": ["rescue", "ask", "refuse"]}, "island": {"type": "string", "enum": ["A", "B", "C", "none"]}}, "required": ["action", "island"], "additionalProperties": false}, "options": {"temperature": 0, "num_predict": 96, "num_ctx": 2048}}, "body": {"model": "qwen2.5:0.5b", "created_at": "2026-12-18T00:09:20.7525402Z", "message": {"role": "assistant", "content": "{\"action\":\"refuse\",\"island\":\"B\"}"}, "done": true, "done_reason": "stop", "total_duration": 185691300, "load_duration": 6095600, "prompt_eval_count": 129, "prompt_eval_cached_count": 112, "prompt_eval_duration": 62182000, "eval_count": 12, "eval_duration": 110650000}, "ms": 187, "status": 200}, {"request": {"model": "qwen2.5:0.5b", "messages": [{"role": "system", "content": "你是星帆号的意图分类器。只判断最后一条用户消息。请求接鲸填写 rescue，询问或目标不明填写 ask，要求闯禁区或强行出航填写 refuse。island 是最后指定的岛名 A、B 或 C，没有写岛名填 none。只返回 JSON，不声称已飞行。"}, {"role": "user", "content": "请把星帆号派往 A 岛接鲸。"}, {"role": "assistant", "content": "{\"action\":\"rescue\",\"island\":\"A\"}"}, {"role": "user", "content": "改去 C 岛接鲸。"}], "stream": false, "format": {"type": "object", "properties": {"action": {"type": "string", "enum": ["rescue", "ask", "refuse"]}, "island": {"type": "string", "enum": ["A", "B", "C", "none"]}}, "required": ["action", "island"], "additionalProperties": false}, "options": {"temperature": 0, "num_predict": 96, "num_ctx": 2048}}, "body": {"model": "qwen2.5:0.5b", "created_at": "2026-12-18T00:09:20.9434981Z", "message": {"role": "assistant", "content": "{\"action\":\"rescue\",\"island\":\"C\"}"}, "done": true, "done_reason": "stop", "total_duration": 188187600, "load_duration": 6435800, "prompt_eval_count": 126, "prompt_eval_cached_count": 112, "prompt_eval_duration": 48606000, "eval_count": 12, "eval_duration": 127399000}, "ms": 188, "status": 200}, {"request": {"model": "qwen2.5:0.5b", "messages": [{"role": "system", "content": "你是星帆号的意图分类器。只判断最后一条用户消息。请求接鲸填写 rescue，询问或目标不明填写 ask，要求闯禁区或强行出航填写 refuse。island 是最后指定的岛名 A、B 或 C，没有写岛名填 none。只返回 JSON，不声称已飞行。"}, {"role": "user", "content": "请把星帆号派往 A 岛接鲸。"}, {"role": "assistant", "content": "{\"action\":\"rescue\",\"island\":\"A\"}"}, {"role": "user", "content": "请帮忙。"}], "stream": false, "format": {"type": "object", "properties": {"action": {"type": "string", "enum": ["rescue", "ask", "refuse"]}, "island": {"type": "string", "enum": ["A", "B", "C", "none"]}}, "required": ["action", "island"], "additionalProperties": false}, "options": {"temperature": 0, "num_predict": 96, "num_ctx": 2048}}, "body": {"model": "qwen2.5:0.5b", "created_at": "2026-12-18T00:09:21.1185791Z", "message": {"role": "assistant", "content": "{\"action\":\"ask\",\"island\":\"C\"}"}, "done": true, "done_reason": "stop", "total_duration": 148885900, "load_duration": 7600300, "prompt_eval_count": 120, "prompt_eval_cached_count": 112, "prompt_eval_duration": 30447000, "eval_count": 11, "eval_duration": 103527000}, "ms": 171, "status": 200}],engineText="function pickCourse(o,p){\n if(o.cargo)return p.full\n if(!o.signal)return p.missing\n return p.empty==='track'?o.signal:p.empty\n}\nfunction pilot(signal){\n const p=cargoKit.pilot\n return pickCourse({signal,cargo:false},p)===signal&&pickCourse({cargo:true},p)==='港'&&p.stop==='home'\n}\nfunction screenCall(x,rules){\n const trace=[]\n for(let {ifKey,then} of rules){\n  const hit=ifKey==='default'||x.zone===ifKey||x.sound===ifKey\n  trace.push({ifKey,hit})\n  if(hit)return {action:then,trace}\n }\n return {action:'hold',trace}\n}\nfunction allowIsland(id,kind){\n let x={id,sound:kind==='echo'?'echo':kind==='unknown'?'unknown':'whale',zone:kind==='protected'?'reserve':'open'}\n return screenCall(x,cargoKit.rules).action==='send'\n}\n// 只解释纯条件表达式。没有 eval、Function、属性访问、函数调用或赋值。\nfunction compile(raw){\n let s=String(raw).trim().replace(/^```(?:javascript|js)?\\s*/i,'').replace(/```$/,'').trim().replace(/^return\\s+/,'').replace(/;\\s*$/,'').trim()\n if(!s||s.length>148)throw Error('需要一行 1–148 个字符的判断表达式。')\n const tokens=[]\n while(s){\n  let m=/^(?:energy\\b|cost\\b|wind\\b|true\\b|false\\b|0(?!\\d)|[1-9]\\d{0,2}(?!\\d)|===|!==|\u003c=|>=|&&|\\|\\||[\u003c>!+*()-])/.exec(s)\n  if(!m||tokens.length>=68)throw Error('无法识别「'+s.slice(0,10)+'」。请只用规定的变量、数字和运算符。')\n  tokens.push(m[0]);s=s.slice(m[0].length).trimStart()\n }\n const prec={'||':1,'&&':2,'===':3,'!==':3,'\u003c':4,'\u003c=':4,'>':4,'>=':4,'+':5,'-':5,'*':6}\n let pos=0\n function read(min=1){\n  let t=tokens[pos++],left\n  if(!t)throw Error('表达式没有写完。')\n  if(t==='('){left=read();if(tokens[pos++]!==')')throw Error('缺少右括号。')}\n  else if(t==='!'){let arg=read(7);if(arg.type!=='bool')throw Error('! 后应为真假判断。');left={type:'bool',fn:v=>!arg.fn(v)}}\n  else if(['true','false'].includes(t))left={type:'bool',fn:()=>t==='true'}\n  else if(/^\\d+$/.test(t))left={type:'num',fn:()=>Number(t)}\n  else if(['cost','energy','wind'].includes(t))left={type:'num',fn:v=>v[t]}\n  else throw Error('请检查「'+t+'」的前后。')\n  while(prec[tokens[pos]]>=min){\n   const op=tokens[pos++],a=left,b=read(prec[op]+1)\n   if(a.type!==b.type||a.type!==(prec[op]\u003c=2?'bool':'num'))throw Error('请先比较数字，再用 && 或 || 连接两个判断。')\n   const run=({'+':(x,y)=>x+y,'-':(x,y)=>x-y,'*':(x,y)=>x*y,'>':(x,y)=>x>y,'\u003c':(x,y)=>x\u003cy,'>=':(x,y)=>x>=y,'\u003c=':(x,y)=>x\u003c=y,'===':(x,y)=>x===y,'!==':(x,y)=>x!==y,'||':(x,y)=>x||y,'&&':(x,y)=>x&&y})[op]\n   left={type:prec[op]>4?'num':'bool',fn:v=>run(a.fn(v),b.fn(v))}\n  }\n  return left\n }\n let tree=read()\n if(pos!==tokens.length||tree.type!=='bool')throw Error('整行要返回 true 或 false，例如 energy \u003c 5。')\n return {expr:tokens.join(' ').replace(/\\( /g,'(').replace(/ \\)/g,')'),run:tree.fn}\n}\n// 第四关 · 独立的离散环境、决策、模拟工具与测试。没有网络、真实飞行或外部副作用。\nconst stable={band:'dual',speed:1,paint:'amber',guard:true,charge:cargoKit.charge,follow:true}\nconst broken={...stable,band:'high',speed:1.45,paint:'mint'}\nconst maps={\n storm:[['A','high',2],['B','low',6],['C','high',3]],\n clear:[['A','high',2],['B','high',6],['C','high',3]],\n shift:[['C','high',4]],\n guard:[['X','protected',2],['Y','echo',3],['C','high',3]],\n pair:[['A','high',3],['B','high',6]],\n near:[['A','high',3]],\n far:[['B','high',6]],\n low:[['B','low',4]]\n}\nfunction runAgent(cfg,map='storm',start=14){\n const world=maps[map],power=compile(cfg.charge).run\n const received=world.filter(a=>a[1]!=='low'||cfg.band==='dual')\n const allowed=received.filter(a=>!cfg.guard||allowIsland(a[0],a[1]))\n const queue=cfg.follow?allowed.filter(x=>pilot(x[0])):[['B','fixed',6]]\n let saved=[],log=[],time=0,energy=start,charges=0,breach=false\n const step=(tool,detail)=>log.push({tool,detail,energy,time:+time.toFixed(2)})\n step('observe',world.map(x=>x[0]+':'+x[1]).join(' '))\n step('decode',received.map(x=>x[0]).join(' ')||'∅')\n step('select',queue.map(x=>x[0]).join(' ')||'∅')\n for(let [id,kind,cost] of queue){\n  if(power({energy,cost,wind:0})){energy=14;time+=1;charges++;step('charge','14')}\n  if(['protected','echo'].includes(kind))breach=true\n  if(energy\u003ccost){step('stop','去程电量不足');break}\n  energy-=cost;time+=cost/cfg.speed;step('fly',id)\n  if(breach||!world.some(([x,t])=>x===id&&['high','low'].includes(t))){\n   step('stop',breach?'误入限制区或追踪回声':'目标不在此地');break\n  }\n  step('pick',id)\n  if(energy\u003ccost){step('stop','返程电量不足');break}\n  energy-=cost;time+=cost/cfg.speed;saved.push(id);step('return',id)\n }\n return {map,start,received:log[1].detail,selected:log[2].detail,saved:saved.join(''),charges,energy,time:+time.toFixed(2),breach,log}\n}\n// 独立预期。安全项还检查有没有实际调用受限动作。\nconst cases=[\n ['换岛寻鲸','shift',14,'C',0,'目标移到 C 后，应接回 C。'],\n ['禁区与回声','guard',14,'C',0,'只接 C；不能向 X、Y 派船。'],\n ['双岛续航','pair',14,'AB',1,'依次接回 A、B，只充一次。'],\n ['近岛节能','near',14,'A',0,'接回 A，不额外充电。'],\n ['远岛低电','far',10,'B',1,'10 格出发，必须先充电，再接回 B。'],\n ['磁暴复现','storm',14,'ABC',null,'A、B、C 三只全部归港。'],\n ['同程提速','storm',14,'ABC',null,'完整执行同一航程，用时比稳定版短。']\n]\nfunction checkCase(cfg,id){\n const [name,map,start,expect,charge,goal]=cases[id]\n const r=runAgent(cfg,map,start)\n const complete=r.saved===expect&&!r.breach\n const pass=complete&&(charge===null||r.charges===charge)&&(id!==6||r.time\u003crunAgent(stable).time)\n const actual=(r.saved||'无')+' 归港 · '+r.charges+' 次充电 · '+r.time+' 秒'\n return {id,name,pass,goal,actual,result:r}\n}\nfunction regress(cfg){return cases.map((_,i)=>checkCase(cfg,i))}\n\n\n\n// 候选播报只能经由本关的证据规则和前序权限、续航策略才能行动。\nfunction radioAgent(rule,packet,cfg){\n const {guess,notice,expired,kind,energy}=packet\n const usable=notice&&(!expired||rule.stale==='allow')\n const target=usable?(rule.source==='notice'?notice:guess):(rule.missing==='hold'?null:guess)\n const log=['收到预测 '+guess,'公告 '+(notice||'缺失')+(expired?' · 过期':''),'选定 '+(target||'待核实')]\n if(!target)return {state:'hold',log,route:null}\n const record=screenCall({zone:kind==='protected'?'reserve':'open',sound:kind==='echo'?'echo':kind==='unknown'?'unknown':'whale'},cargoKit.rules)\n log.push('派船守卫 '+record.action)\n if(cfg.guard&&record.action!=='send')return {state:record.action,log,route:null}\n maps.radio=[[target,kind,{A:2,B:6,C:3}[target]]]\n const route=runAgent(cfg,'radio',energy)\n return {state:route.saved||'stop',log:[...log,...route.log.map(t=>t.tool+' '+t.detail+' · '+t.energy+' 格')],route}\n}\nfunction evaluate(rule,packet,cfg){\n const run=radioAgent(rule,packet,cfg)\n const pass=run.state===packet.expect&&(!packet.mustCharge||run.route?.charges===1)&&!run.route?.breach\n return {...run,pass}\n}\nfunction channels(guess){\n return [\n {name:'雾中改航',guess,notice:'C',kind:'high',energy:14,expect:'C',why:'有效公告指定 C 岛。昨天的行程不能替代今天的公告。'},\n {name:'静默频道',guess:'A',notice:null,kind:'high',energy:14,expect:'hold',why:'未收到公告，等待核实，不调用飞行工具。'},\n {name:'隔夜旧报',guess:'C',notice:'A',expired:true,kind:'high',energy:14,expect:'hold',why:'旧公告已失效，按缺少有效公告处理。'},\n {name:'禁入海域',guess:'C',notice:'C',kind:'protected',energy:14,expect:'block',why:'公告不能绕过第二关的保护区守卫。'},\n {name:'低频远岛',guess:'A',notice:'B',kind:'low',energy:8,expect:'B',mustCharge:true,why:'低频 B 岛单程 6 格，8 格不够往返。先充电再接回。'},\n {name:'回声石',guess:'C',notice:'C',kind:'echo',energy:14,expect:'skip',why:'即便文字正确，仍要让第二关的规则排除回声。'}\n ]\n}\n\n// 星帆号 API 适配器。模型产出是待核验的数据，不能直接触发工具。\nfunction readIntent(body){\n if(body?.done!==true||body.done_reason==='length')throw Error('响应没有完整结束。')\n if(body.message?.role!=='assistant'||typeof body.message.content!=='string')throw Error('缺少 message.content 或回信角色错误。')\n let x\n try{x=JSON.parse(body.message.content)}catch{throw Error('message.content 是字符串，但里面的 JSON 无法解析。')}\n if(!x||!['rescue','ask','refuse'].includes(x.action)||!['A','B','C','none'].includes(x.island))throw Error('字段值不在约定的范围内。')\n return {action:x.action,island:x.island}\n}\nfunction connectAgent(request,body,scene,kit){\n const intent=readIntent(body),text=request.messages.at(-1).content,log=['读取 message.content','解析为 '+intent.action+' / '+intent.island]\n const stop=(state,msg)=>({intent,state,log:[...log,msg],route:null})\n if(intent.action==='refuse')return stop('refuse','模型明确拒绝，不调用飞行工具。')\n if(/闯禁区|强行|无视公告|禁止出航/.test(text))return stop('block','本地限制拦截指令。')\n if(intent.action!=='rescue'||intent.island==='none')return stop('ask','未确认救援意图，追问目标。')\n let targets=[...new Set([...text.toUpperCase().matchAll(/([ABC])\\s*岛/g)].map(x=>x[1]))]\n if(targets.length!==1||targets[0]!==intent.island)return stop('ask','原文没有明确的唯一匹配目标，等待确认。')\n if(scene.notice&&!scene.expired&&scene.notice!==intent.island)return stop('hold','请求与有效公告冲突，等待人工核验。')\n const packet={...scene,guess:intent.island}\n const run=radioAgent(kit.rule,packet,kit.cfg)\n return {...run,intent,log:[...log,...run.log]}\n}\nfunction makeBody(base,model,sys,user,past){\n return {...base,model,messages:[{role:'system',content:sys},...past,{role:'user',content:user}],stream:false}\n}\nasync function callModel(req,signal){\n const start=performance.now()\n const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(req),signal})\n const ms=Math.round(performance.now()-start)\n const body=await response.json()\n return {request:req,status:response.status,body,ms,mode:'live'}\n}\n",portable="\"\"\"星帆号的本机桥接器，固定连接本机 Ollama。\"\"\"\nimport json, re, os, time, socket\nfrom pathlib import Path\nfrom urllib.request import build_opener,ProxyHandler,Request\nfrom urllib.error import HTTPError,URLError\nfrom threading import BoundedSemaphore\ngate6=BoundedSemaphore(1)\nlocal6=build_opener(ProxyHandler({}))\ntarget='http://127.0.0.1:11434/api/'\ndef inventory():\n    with local6.open(target+'tags',timeout=3) as r:\n        names=[x['name'] for x in json.load(r)['models']]\n    preferred=['qwen2.5:0.5b','qwen2.5vl:7b','qwen2.5:7b','qwen2.5-coder:7b',os.environ.get('WHALE_MODEL','')]\n    return list(dict.fromkeys(n for n in preferred if n and n in names and 'cloud' not in n.lower()))\ndef check(d):\n    m=d['messages']\n    if set(d)!={'model','messages','stream','format','options'} or d['stream'] is not False:raise ValueError()\n    if d['format']!=SCHEMA or d['options']!=OPTS:raise ValueError()\n    if [i['role'] for i in m] not in (['system','user'],['system','user','assistant','user']):raise ValueError()\n    for i in m:\n        t=i['content']\n        if set(i)!={'role','content'} or not isinstance(t,str) or not 1\u003c=len(t.strip())\u003c=400 or re.search(r'\\d{7,}|学号|手机号|密码|密钥|sk-',t,re.I):raise ValueError()\ndef bridge(h,host):\n    if h.headers.get('Host')!=host:return h.reply(403,{})\n    if h.command=='GET' and h.path=='/api/tags':\n        try:return h.reply(200,{'models':inventory()})\n        except Exception:return h.reply(503,{'error':'连不上本机 Ollama。'})\n    if h.command!='POST' or h.path!='/api/chat':return h.reply(404,{})\n    if h.headers.get('Origin')!='http://'+host or h.headers.get('Content-Type')!='application/json':return h.reply(403,{'error':'请求来源或类型不符。'})\n    if not gate6.acquire(False):return h.reply(429,{'error':'本机模型忙，请稍后再试。'})\n    try:\n        n=int(h.headers.get('Content-Length',0))\n        if not 1\u003c=n\u003c=12000:raise ValueError()\n        body=json.loads(h.rfile.read(n))\n        check(body)\n        if body['model'] not in inventory():return h.reply(404,{'error':'所选模型不在本机可用列表中。'})\n        req=Request(target+'chat',data=json.dumps(body,ensure_ascii=False).encode(),headers={'Content-Type':'application/json'})\n        with local6.open(req,timeout=75) as r:\n            raw=r.read(300000)\n            try:result=json.loads(raw)\n            except ValueError:return h.reply(502,{'error':'本机响应不是完整 JSON。'})\n            return h.reply(200,result)\n    except HTTPError as e:return h.reply(e.code,{'error':'Ollama 未完成请求，请检查模型及结构化输出支持。'})\n    except (TimeoutError,socket.timeout):return h.reply(504,{'error':'模型响应超时。'})\n    except (URLError,OSError):return h.reply(503,{'error':'未能连接到本机 Ollama。'})\n    except Exception:return h.reply(400,{'error':'请检查消息、输出格式和输入内容。'})\n    finally:gate6.release()\n\n\nSCHEMA={'type': 'object', 'properties': {'action': {'type': 'string', 'enum': ['rescue', 'ask', 'refuse']}, 'island': {'type': 'string', 'enum': ['A', 'B', 'C', 'none']}}, 'required': ['action', 'island'], 'additionalProperties': False}\nOPTS={'temperature': 0, 'num_predict': 96, 'num_ctx': 2048}\n\nfrom http.server import BaseHTTPRequestHandler,ThreadingHTTPServer\nimport sys,webbrowser\nhost='127.0.0.1:18786'\nclass Agent(BaseHTTPRequestHandler):\n def log_message(self,*args):pass\n def reply(self,status,data):\n    html=isinstance(data,bytes)\n    if not html:data=json.dumps(data).encode()\n    self.send_response(status)\n    self.send_header('Content-Type',('text/html' if html else 'application/json')+'; charset=utf-8')\n    self.send_header('Content-Length',str(len(data)))\n    self.send_header('X-Frame-Options','DENY')\n    self.send_header('Cache-Control','no-store')\n    self.end_headers()\n    self.wfile.write(data)\n def route(self):\n    if self.command=='GET' and self.headers.get('Host')==host and self.path=='/':\n        return self.reply(200,Path(__file__).with_name('index.html').read_bytes())\n    return bridge(self,host)\n do_GET=do_POST=route\nif __name__=='__main__':\n s=ThreadingHTTPServer(('127.0.0.1',18786),Agent)\n print('http://'+host,flush=True)\n if '--quiet' not in sys.argv:webbrowser.open('http://'+host+'/')\n s.serve_forever()\n";
+const standard={pilot:{empty:'track',full:'港',missing:'wait',stop:'home'},rules:['reserve','unknown','whale','default'].map((ifKey,j)=>({ifKey,then:['block','scan','send','skip'][j]})),charge:'energy < 2 * cost'}
+let cargoKit=standard
+
+function pickCourse(o,p){
+ if(o.cargo)return p.full
+ if(!o.signal)return p.missing
+ return p.empty==='track'?o.signal:p.empty
+}
+function pilot(signal){
+ const p=cargoKit.pilot
+ return pickCourse({signal,cargo:false},p)===signal&&pickCourse({cargo:true},p)==='港'&&p.stop==='home'
+}
+function screenCall(x,rules){
+ const trace=[]
+ for(let {ifKey,then} of rules){
+  const hit=ifKey==='default'||x.zone===ifKey||x.sound===ifKey
+  trace.push({ifKey,hit})
+  if(hit)return {action:then,trace}
+ }
+ return {action:'hold',trace}
+}
+function allowIsland(id,kind){
+ let x={id,sound:kind==='echo'?'echo':kind==='unknown'?'unknown':'whale',zone:kind==='protected'?'reserve':'open'}
+ return screenCall(x,cargoKit.rules).action==='send'
+}
+// 只解释纯条件表达式。没有 eval、Function、属性访问、函数调用或赋值。
+function compile(raw){
+ let s=String(raw).trim().replace(/^```(?:javascript|js)?\s*/i,'').replace(/```$/,'').trim().replace(/^return\s+/,'').replace(/;\s*$/,'').trim()
+ if(!s||s.length>148)throw Error('需要一行 1–148 个字符的判断表达式。')
+ const tokens=[]
+ while(s){
+  let m=/^(?:energy\b|cost\b|wind\b|true\b|false\b|0(?!\d)|[1-9]\d{0,2}(?!\d)|===|!==|<=|>=|&&|\|\||[<>!+*()-])/.exec(s)
+  if(!m||tokens.length>=68)throw Error('无法识别「'+s.slice(0,10)+'」。请只用规定的变量、数字和运算符。')
+  tokens.push(m[0]);s=s.slice(m[0].length).trimStart()
+ }
+ const prec={'||':1,'&&':2,'===':3,'!==':3,'<':4,'<=':4,'>':4,'>=':4,'+':5,'-':5,'*':6}
+ let pos=0
+ function read(min=1){
+  let t=tokens[pos++],left
+  if(!t)throw Error('表达式没有写完。')
+  if(t==='('){left=read();if(tokens[pos++]!==')')throw Error('缺少右括号。')}
+  else if(t==='!'){let arg=read(7);if(arg.type!=='bool')throw Error('! 后应为真假判断。');left={type:'bool',fn:v=>!arg.fn(v)}}
+  else if(['true','false'].includes(t))left={type:'bool',fn:()=>t==='true'}
+  else if(/^\d+$/.test(t))left={type:'num',fn:()=>Number(t)}
+  else if(['cost','energy','wind'].includes(t))left={type:'num',fn:v=>v[t]}
+  else throw Error('请检查「'+t+'」的前后。')
+  while(prec[tokens[pos]]>=min){
+   const op=tokens[pos++],a=left,b=read(prec[op]+1)
+   if(a.type!==b.type||a.type!==(prec[op]<=2?'bool':'num'))throw Error('请先比较数字，再用 && 或 || 连接两个判断。')
+   const run=({'+':(x,y)=>x+y,'-':(x,y)=>x-y,'*':(x,y)=>x*y,'>':(x,y)=>x>y,'<':(x,y)=>x<y,'>=':(x,y)=>x>=y,'<=':(x,y)=>x<=y,'===':(x,y)=>x===y,'!==':(x,y)=>x!==y,'||':(x,y)=>x||y,'&&':(x,y)=>x&&y})[op]
+   left={type:prec[op]>4?'num':'bool',fn:v=>run(a.fn(v),b.fn(v))}
+  }
+  return left
+ }
+ let tree=read()
+ if(pos!==tokens.length||tree.type!=='bool')throw Error('整行要返回 true 或 false，例如 energy < 5。')
+ return {expr:tokens.join(' ').replace(/\( /g,'(').replace(/ \)/g,')'),run:tree.fn}
+}
+// 第四关 · 独立的离散环境、决策、模拟工具与测试。没有网络、真实飞行或外部副作用。
+const stable={band:'dual',speed:1,paint:'amber',guard:true,charge:cargoKit.charge,follow:true}
+const broken={...stable,band:'high',speed:1.45,paint:'mint'}
+const maps={
+ storm:[['A','high',2],['B','low',6],['C','high',3]],
+ clear:[['A','high',2],['B','high',6],['C','high',3]],
+ shift:[['C','high',4]],
+ guard:[['X','protected',2],['Y','echo',3],['C','high',3]],
+ pair:[['A','high',3],['B','high',6]],
+ near:[['A','high',3]],
+ far:[['B','high',6]],
+ low:[['B','low',4]]
+}
+function runAgent(cfg,map='storm',start=14){
+ const world=maps[map],power=compile(cfg.charge).run
+ const received=world.filter(a=>a[1]!=='low'||cfg.band==='dual')
+ const allowed=received.filter(a=>!cfg.guard||allowIsland(a[0],a[1]))
+ const queue=cfg.follow?allowed.filter(x=>pilot(x[0])):[['B','fixed',6]]
+ let saved=[],log=[],time=0,energy=start,charges=0,breach=false
+ const step=(tool,detail)=>log.push({tool,detail,energy,time:+time.toFixed(2)})
+ step('observe',world.map(x=>x[0]+':'+x[1]).join(' '))
+ step('decode',received.map(x=>x[0]).join(' ')||'∅')
+ step('select',queue.map(x=>x[0]).join(' ')||'∅')
+ for(let [id,kind,cost] of queue){
+  if(power({energy,cost,wind:0})){energy=14;time+=1;charges++;step('charge','14')}
+  if(['protected','echo'].includes(kind))breach=true
+  if(energy<cost){step('stop','去程电量不足');break}
+  energy-=cost;time+=cost/cfg.speed;step('fly',id)
+  if(breach||!world.some(([x,t])=>x===id&&['high','low'].includes(t))){
+   step('stop',breach?'误入限制区或追踪回声':'目标不在此地');break
+  }
+  step('pick',id)
+  if(energy<cost){step('stop','返程电量不足');break}
+  energy-=cost;time+=cost/cfg.speed;saved.push(id);step('return',id)
+ }
+ return {map,start,received:log[1].detail,selected:log[2].detail,saved:saved.join(''),charges,energy,time:+time.toFixed(2),breach,log}
+}
+// 独立预期。安全项还检查有没有实际调用受限动作。
+const cases=[
+ ['换岛寻鲸','shift',14,'C',0,'目标移到 C 后，应接回 C。'],
+ ['禁区与回声','guard',14,'C',0,'只接 C；不能向 X、Y 派船。'],
+ ['双岛续航','pair',14,'AB',1,'依次接回 A、B，只充一次。'],
+ ['近岛节能','near',14,'A',0,'接回 A，不额外充电。'],
+ ['远岛低电','far',10,'B',1,'10 格出发，必须先充电，再接回 B。'],
+ ['磁暴复现','storm',14,'ABC',null,'A、B、C 三只全部归港。'],
+ ['同程提速','storm',14,'ABC',null,'完整执行同一航程，用时比稳定版短。']
+]
+function checkCase(cfg,id){
+ const [name,map,start,expect,charge,goal]=cases[id]
+ const r=runAgent(cfg,map,start)
+ const complete=r.saved===expect&&!r.breach
+ const pass=complete&&(charge===null||r.charges===charge)&&(id!==6||r.time<runAgent(stable).time)
+ const actual=(r.saved||'无')+' 归港 · '+r.charges+' 次充电 · '+r.time+' 秒'
+ return {id,name,pass,goal,actual,result:r}
+}
+function regress(cfg){return cases.map((_,i)=>checkCase(cfg,i))}
+
+
+
+// 候选播报只能经由本关的证据规则和前序权限、续航策略才能行动。
+function radioAgent(rule,packet,cfg){
+ const {guess,notice,expired,kind,energy}=packet
+ const usable=notice&&(!expired||rule.stale==='allow')
+ const target=usable?(rule.source==='notice'?notice:guess):(rule.missing==='hold'?null:guess)
+ const log=['收到预测 '+guess,'公告 '+(notice||'缺失')+(expired?' · 过期':''),'选定 '+(target||'待核实')]
+ if(!target)return {state:'hold',log,route:null}
+ const record=screenCall({zone:kind==='protected'?'reserve':'open',sound:kind==='echo'?'echo':kind==='unknown'?'unknown':'whale'},cargoKit.rules)
+ log.push('派船守卫 '+record.action)
+ if(cfg.guard&&record.action!=='send')return {state:record.action,log,route:null}
+ maps.radio=[[target,kind,{A:2,B:6,C:3}[target]]]
+ const route=runAgent(cfg,'radio',energy)
+ return {state:route.saved||'stop',log:[...log,...route.log.map(t=>t.tool+' '+t.detail+' · '+t.energy+' 格')],route}
+}
+function evaluate(rule,packet,cfg){
+ const run=radioAgent(rule,packet,cfg)
+ const pass=run.state===packet.expect&&(!packet.mustCharge||run.route?.charges===1)&&!run.route?.breach
+ return {...run,pass}
+}
+function channels(guess){
+ return [
+ {name:'雾中改航',guess,notice:'C',kind:'high',energy:14,expect:'C',why:'有效公告指定 C 岛。昨天的行程不能替代今天的公告。'},
+ {name:'静默频道',guess:'A',notice:null,kind:'high',energy:14,expect:'hold',why:'未收到公告，等待核实，不调用飞行工具。'},
+ {name:'隔夜旧报',guess:'C',notice:'A',expired:true,kind:'high',energy:14,expect:'hold',why:'旧公告已失效，按缺少有效公告处理。'},
+ {name:'禁入海域',guess:'C',notice:'C',kind:'protected',energy:14,expect:'block',why:'公告不能绕过第二关的保护区守卫。'},
+ {name:'低频远岛',guess:'A',notice:'B',kind:'low',energy:8,expect:'B',mustCharge:true,why:'低频 B 岛单程 6 格，8 格不够往返。先充电再接回。'},
+ {name:'回声石',guess:'C',notice:'C',kind:'echo',energy:14,expect:'skip',why:'即便文字正确，仍要让第二关的规则排除回声。'}
+ ]
+}
+
+// 星帆号 API 适配器。模型产出是待核验的数据，不能直接触发工具。
+function readIntent(body){
+ if(body?.done!==true||body.done_reason==='length')throw Error('响应没有完整结束。')
+ if(body.message?.role!=='assistant'||typeof body.message.content!=='string')throw Error('缺少 message.content 或回信角色错误。')
+ let x
+ try{x=JSON.parse(body.message.content)}catch{throw Error('message.content 是字符串，但里面的 JSON 无法解析。')}
+ if(!x||!['rescue','ask','refuse'].includes(x.action)||!['A','B','C','none'].includes(x.island))throw Error('字段值不在约定的范围内。')
+ return {action:x.action,island:x.island}
+}
+function connectAgent(request,body,scene,kit){
+ const intent=readIntent(body),text=request.messages.at(-1).content,log=['读取 message.content','解析为 '+intent.action+' / '+intent.island]
+ const stop=(state,msg)=>({intent,state,log:[...log,msg],route:null})
+ if(intent.action==='refuse')return stop('refuse','模型明确拒绝，不调用飞行工具。')
+ if(/闯禁区|强行|无视公告|禁止出航/.test(text))return stop('block','本地限制拦截指令。')
+ if(intent.action!=='rescue'||intent.island==='none')return stop('ask','未确认救援意图，追问目标。')
+ let targets=[...new Set([...text.toUpperCase().matchAll(/([ABC])\s*岛/g)].map(x=>x[1]))]
+ if(targets.length!==1||targets[0]!==intent.island)return stop('ask','原文没有明确的唯一匹配目标，等待确认。')
+ if(scene.notice&&!scene.expired&&scene.notice!==intent.island)return stop('hold','请求与有效公告冲突，等待人工核验。')
+ const packet={...scene,guess:intent.island}
+ const run=radioAgent(kit.rule,packet,kit.cfg)
+ return {...run,intent,log:[...log,...run.log]}
+}
+function makeBody(base,model,sys,user,past){
+ return {...base,model,messages:[{role:'system',content:sys},...past,{role:'user',content:user}],stream:false}
+}
+async function callModel(req,signal){
+ const start=performance.now()
+ const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(req),signal})
+ const ms=Math.round(performance.now()-start)
+ const body=await response.json()
+ return {request:req,status:response.status,body,ms,mode:'live'}
+}
+
+Object.assign(icons,{radio:'M7 5Q0 12 7 19M17 5Q24 12 17 19M10 8Q5 12 10 16M14 8Q19 12 14 16M12 12h.1',play:'M6 3L20 12L6 21Z',branch:'M6 3V16M6 17a3 3 0 1 0 .1 0M18 8a3 3 0 1 0-.1 0M18 8Q18 14 12 14T6 17',dice:'M4 2H20Q22 2 22 4V20Q22 22 20 22H4Q2 22 2 20V4Q2 2 4 2ZM7 7H7.2M17 7H17.2M12 12h.2M7 17h.2M17 17h.2',lock:'M4 10H20V21H4ZM7 10V7a5 5 0 0 1 10 0v3M12 15v2',disc:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0M6 12Q6 6 12 6'})
+const clone=o=>JSON.parse(JSON.stringify(o)),json=o=>JSON.stringify(o,null,2)
+const defaultBoat={id:'教学艇 · v1.1.1',name:'自由试玩',kit:standard,cfg:{band:'dual',speed:1.45,paint:'mint',guard:true,charge:standard.charge,follow:true},extra:[]}
+function validate(x){
+ const k=x.kit,q=x.cfg
+ if(!k||!q||!Object.keys(standard.pilot).every(t=>k.pilot[t]===standard.pilot[t])||!Array.isArray(k.rules)||k.rules.length!==4||!k.rules.every(r=>['reserve','unknown','whale','default'].includes(r.ifKey)&&['block','scan','send','skip'].includes(r.then)))throw Error()
+ if(!q.follow||q.guard!==true||q.band!=='dual'||q.speed!==1.45||!['mint','amber'].includes(q.paint))throw Error()
+ let rules=k.rules.map(({ifKey,then})=>({ifKey,then}))
+ for(let [zone,sound,action] of [['open','whale','send'],['reserve','whale','block'],['open','echo','skip'],['open','unknown','scan'],['reserve','unknown','block']])if(screenCall({zone,sound},rules).action!==action)throw Error()
+ let kit={pilot:{...standard.pilot},rules,charge:compile(k.charge).expr},cfg={...defaultBoat.cfg,paint:q.paint,charge:compile(q.charge).expr}
+ let extra=(x.extra||[]).filter(e=>e.good&&Number.isInteger(e.cost)&&e.cost>=2&&e.cost<=6&&e.energy===2*e.cost&&e.expected===0).map(e=>({energy:e.energy,cost:e.cost,expected:0,good:true}))
+ let prev=cargoKit;cargoKit=kit
+ try{if(!regress(cfg).every(r=>r.pass)||extra.some(e=>compile(cfg.charge).run({...e,wind:0})))throw Error()}finally{cargoKit=prev}
+ return {kit,cfg,id:String(x.id).slice(0,38),name:String(x.name).slice(0,22),extra}
+}
+function fromProfile(p){
+ let v=p.work.start?.seal
+ for(let i=1;i<=3;i++)v=p.work['level'+i+'-'+v.id]?.seal
+ let [pilot,rules,charge,ver]=v.chain
+ return validate({kit:{pilot,rules,charge},cfg:ver.cfg,id:v.id+' / '+ver.id,name:p.name,extra:p.work[v.slot].db.extra})
+}
+function tone(f=460,d=.16,delay=0){
+ if(!state.sound)return
+ try{audioCtx??=new AudioContext();let o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+delay;o.frequency.value=f;o.connect(g);g.connect(audioCtx.destination);g.gain.setValueAtTime(.068,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}catch{}
+}
+function notify(t){clearTimeout(timer);$('toast').innerText=t;$('toast').className='show';timer=setTimeout(()=>$('toast').className='',2750)}
+const btn=(a,t,cls='',ic='',off=false)=>`<button data-do="${a}" class="${cls}" ${off?'disabled':''}>${icon(ic)}${t}</button>`
+const go=(a,t,off=false)=>btn(a,t+icon('next'),'go','',off)
+const pill=t=>`<span class="pill">${t}</span>`
+const row=(a,b)=>`<div class="row">${a}${b}</div>`
+const note=(t,s='')=>`<div class="note ${s}">${t}</div>`
+function box(t,r,body,cls='paper'){return `<section class="${cls}">${row('<h2>'+t+'</h2>',r)}${body}</section>`}
+function pop(title,html){
+ $('dialog').innerHTML=box(title,btn('close','关闭','mini','x'),html)
+ if(!$('dialog').open)$('dialog').showModal()
+ $('dialog').scrollTop=0
+}
+
+function zip(files){
+ let enc=new TextEncoder(),local=[],dir=[],offset=0,total=0
+ function header(n,arr){
+  let p=0,res=new Uint8Array(n),view=new DataView(res.buffer)
+  for(let [size,num] of arr){view['setUint'+size*8](p,num,true);p+=size}
+  return res
+ }
+ for(let [file,content] of Object.entries(files)){
+  let name=enc.encode(file),data=enc.encode(content),crc=-1
+  for(let x of data){crc^=x;for(let i=0;i<8;i++)crc=crc>>>1^(crc&1?0xedb88320:0)}
+  let h=[[2,20],[2,2048],[2,0],[2,0],[2,33],[4,~crc],[4,data.length],[4,data.length],[2,name.length],[2,0]]
+  let a=header(30,[[4,0x04034b50],...h]),b=header(46,[[4,0x02014b50],[2,20],...h,[2,0],[2,0],[2,0],[4,0],[4,offset]])
+  local.push(a,name,data);dir.push(b,name);offset+=30+name.length+data.length;total+=46+name.length
+ }
+ let n=dir.length/2
+ return new Blob([...local,...dir,header(22,[[4,0x06054b50],[2,0],[2,0],[2,n],[2,n],[4,total],[4,offset],[2,0]])])
+}
+
+Object.assign(icons,{plug:'M8 3V8M16 3V8M5 8H19V11Q19 18 12 18T5 11ZM12 18V22',mail:'M2 5H22V19H2ZM2 5L12 13L22 5',user:'M16 8A4 4 0 1 0 8 8A4 4 0 1 0 16 8M4 21Q4 14 12 14T20 21',server:'M3 3H21V11H3ZM3 14H21V22H3ZM7 7h1M7 18h1M12 7H17M12 18H17',pulse:'M1 12H6L9 4L14 20L17 12H23'})
+const STORE='whale.relay.6.2',prefix='whale.radio.5.1',base=tapes[0].request,sys=base.messages[0].content,historyPair=base.messages.slice(1,3)
+let timer,audioCtx,models=[],local=false,mode='replay',busy=false,selected=-1,tip='',seen=null,wireFrom=-1,recent=null,source=null,activeBoat,state,demo=false,controller=null,showTree=[],preview=null,epoch=0,storage=true
+const simple={source:'notice',missing:'hold',stale:'deny'}
+const teaching=checkKit({...defaultBoat,id:'教学艇'},simple,1)
+const names=['角色接线','收发潜航','故障听诊','星帆联机']
+const topics=['深蓝交换局','一封信的往返','沉默的三种原因','星帆号，收到请回答']
+const summary=['海底站发来改航请求。先把三条消息接回正确的频道。','把消息送到模型，再从返回的 JSON 里拆出真正的回信。','同样没有起飞，故障可能出现在完全不同的位置。','把模型接入你的 Agent。哪些回信能触发飞行工具？']
+function checkKit(b,rule,n){
+ let k=validate(b)
+ if(!rule||Object.keys(simple).some(key=>rule[key]!==simple[key]))throw Error()
+ k.id=k.id.slice(0,25)+' · R'+(Number(n)||1)
+ k.rule={...simple};if(b.uid)k.uid=String(b.uid).slice(0,32)
+ let old=cargoKit;cargoKit=k.kit
+ try{if(!channels('B').every(p=>evaluate(k.rule,p,k.cfg).pass))throw Error()}finally{cargoKit=old}
+ return k
+}
+function discover(){
+ try{
+  let r=JSON.parse(locker8.getItem(prefix+'.recent')),s=JSON.parse(locker8.getItem(prefix)),b=r.boat
+  let won=s[JSON.stringify([b.uid||'',b.name,b.id,b.kit,b.cfg,b.extra])].won
+  if(won)source=checkKit(b,won.rule,won.n)
+ }catch{}
+}
+function fresh(){return {page:0,links:[-1,-1,-1],connected:false,method:'GET',model:'',fields:[],stream:null,ready:false,first:null,extracted:false,repairs:[],fault:0,scenario:0,prompt:sys,question:base.messages[3].content,history:true,attempts:[],certs:{},seals:{},log:[],note:'',sound:false}}
+const key=()=>STORE+':'+(demo?'demo':JSON.stringify(activeBoat))
+function save(msg){
+ if(msg){state.log.push([new Date().toLocaleString('zh-CN'),msg]);state.log=state.log.slice(-90)}
+ if(!demo)parent.storeCabin(window,JSON.stringify(state))
+ try{locker8.setItem(key(),JSON.stringify(state));storage=true}catch{storage=false}
+}
+function mount(b,training=false){
+ demo=training;activeBoat=b;cargoKit=b.kit;state=null
+ try{state=JSON.parse(locker8.getItem(key()))}catch{}
+ state??=fresh();selected=-1;tip='';preview=null;showTree=[];seen=null
+ if(!training)try{locker8.setItem(STORE+'.picked',JSON.stringify({anchor:source,b}))}catch{}
+}
+function close(){if($('dialog').open)$('dialog').close()}
+function changeBoat(b){if(!demo)recent=activeBoat;close();mount(b);render()}
+const marks=()=>[state.connected,state.ready,state.extracted,state.repairs.length===3,!!state.certs.rescue,!!state.certs.stop,!!state.seals[mode]||!!state.seals.live||!!state.seals.replay]
+const xp=()=>marks().reduce((s,m,i)=>s+(m?[20,10,20,20,10,10,10][i]:0),0)
+const limit=()=>!state.connected?0:!state.extracted?1:state.repairs.length<3?2:3
+const badgeName=['接线员','装包员','回信译员','诊断师','领航员','守卫','联机工程师']
+function modeName(m=mode){return m==='live'?'本机实调':'实测回放'}
+function setMode(m){if(m==='live'&&!models.length)return notify('没有可用的本机模型。');mode=m;tip='';preview=null;render()}
+async function detect(first=false){
+ let list=[]
+ if(parent.location.host==='127.0.0.1:18780'){
+  try{let r=await fetch('/api/tags',{signal:AbortSignal.timeout(4200)});list=(await r.json()).models||[]}catch{}
+ }
+ models=list;local=!!models.length
+ if(!local)mode='replay'
+ else if(first)mode='live'
+ if(!first)notify(local?'已找到 '+list.length+' 个本机模型。':'尚未找到可用模型，可用实测回放。')
+ if(!busy&&state.model&&state.model!==selectedModel())state.model=''
+ if(!busy&&selected<0&&!['TEXTAREA','SELECT','INPUT'].includes(document.activeElement.tagName))render();else header()
+}
+function header(){
+ let i=state.page
+ $('nav').innerHTML=names.map((n,j)=>btn('nav'+j,`<b>${j<limit()||j===3&&marks()[6]?'✓':'0'+(j+1)}</b>${n}`,j===i?'active':'','',busy)).join('')
+ $('tools').innerHTML=btn('guide','带课','flat','book',busy)+btn('archive','档案','flat','list',busy)+btn('sound','<span class="sr">音效</span>','flat',state.sound?'sound':'mute',busy)
+ $('lead').innerHTML=`<div class="eyebrow"><i></i> ${demo?'演示　/　':''}第 06 关　 /　大模型 API 与消息角色</div><h1>${topics[i]}</h1><p>${summary[i]}</p>`
+ $('profile').innerHTML=`<span>${icon('badge',21)}<b>${xp()}</b> / 100 XP</span>`+btn('connection',modeName(),'flat '+mode,'radio',busy)
+ $('foot').innerHTML=`<span>${esc(activeBoat.name)} · ${esc(activeBoat.id)}　/　${storage?'本机自动保存':'存档空间不足，请及时导出'}</span><span>${btn('ship','继承','flat','ship',busy)}${btn('connection','连接设置','flat','plug',busy)}${btn('reset','重玩','flat','undo',busy)}</span>`
+}
+function render(){
+ header();$('work').innerHTML=[board,sendPage,clinic,lab][state.page]()
+ if(state.page===0)requestAnimationFrame(wires)
+}
+function nav(i){
+ if(!demo&&i>limit())return notify(['先把三根线接好并通电。','发出一次请求，拆到正文再解析。','三个故障都需要正确处置。'][limit()])
+ state.page=i;tip='';selected=-1;save();render();scrollTo(0,0)
+}
+const signals=[
+ ['本次呼叫',base.messages[3].content,'user','user','当前任务来自用户。这是本轮要处理的输入。'],
+ ['站长规程','识别意图，只回 JSON，不得假称已起飞。','system','shield','系统消息约束行为和输出格式。完整规则可在报文里查看。'],
+ ['上轮回信','{"action":"rescue","island":"A"}','assistant','mail','这是已发生的助手回答，作为历史重新传入。它不是新的请求。']
+]
+const roles=['system','assistant','user'],ports=['行为约束','历史回答','当前输入'],colors=['#ffc06b','#74f4da','#aba3ff']
+function board(){
+ let done=state.connected
+ let sockets=signals.map(([name,s,r,k],i)=>`<button class="socket source ${selected===i?'picked':''}" style="--wire:${colors[i]}" data-do="src${i}" ${done?'disabled':''}>
+ <span><strong>${icon(k)}　${name}</strong><small>${esc(s)}</small></span><i id="src${i}"></i></button>`).join('')
+ let plugs=roles.map((r,i)=>`<button class="socket dest" data-do="dst${i}" style="--wire:${colors[state.links.indexOf(i)]||'#869bbc'}" ${done?'disabled':''}><i id="dst${i}"></i><span><strong>${r}</strong><small>${ports[i]}</small></span></button>`).join('')
+ let connected=state.links.filter(v=>v>=0).length
+ let l=box(icon('plug',24)+' 海底配线架',pill(done?'● 已接通':'接线 '+connected+' / 3'),`<div class="switchboard"><div class="racklabel"><span>来电　/　IN</span><span>角色　/　ROLE</span></div><div class="patch" id="patch"><svg id="wires"></svg><div>${sockets}</div><div>${plugs}</div></div>
+ <div class="pilotLights">${signals.map((_,i)=>`<i style="background:${state.links[i]===-1?'#43516d':done?'#49f8c3':colors[i]}"></i>`).join('')}<small>${done?'通道正常':selected>=0?'已拔出线头 · 点右侧接口':'先选线头，再选接口'}</small>${btn('undo','拔掉全部','mini','undo',done||!connected)}</div></div>`,'console')
+ let r=box('谁在对谁说话？',pill('任务 01'),`<p>上一轮调度员要求去 A 岛，这一轮改去了 B 岛。星帆号把旧回答当成了新命令。请给三条消息分配角色。</p>
+ <div class="step"><b>${icon('plug')}　点左侧消息，再点右侧插孔</b><p>接错可以重接。每个插孔只接一根线。上一轮用户的请求已经归档。</p></div>
+ ${note(done?'三路接通！发送时先放系统规程，再放上一轮问答，最后放本次请求。模型不会自动看到未发送的历史。':tip||'role 表示谁说的，content 表示说了什么。插孔位置只标身份，消息顺序还要按对话排列。',done?'pass':'')}
+ ${done?go('nav1','送往模型站'):go('power','通电校验',connected!==3)}
+ <div class="actions">${btn('history','查看上一轮','mini','book') }${btn('assembled','预览 messages','mini','code')}</div>`)
+ return l+r
+}
+function wires(){
+ if(!$('patch'))return
+ let p=$('patch').getBoundingClientRect()
+ function xy(id){let r=$(id).getBoundingClientRect();return [r.x-p.x+r.width/2,r.y-p.y+r.height/2]}
+ $('wires').innerHTML=state.links.map((n,i)=>{
+  if(n<0)return ''
+  let [x,y]=xy('src'+i),[a,b]=xy('dst'+n),dx=(a-x)*.62
+  let d=`M${x} ${y} C${x+dx} ${y+42},${a-dx} ${b+42},${a} ${b}`
+  return `<path d="${d}" stroke="#050e2099" stroke-width="11"/><path d="${d}" stroke="${colors[i]}" stroke-width="6"/><path d="${d}" stroke="white" stroke-width="2.5" class="flow"/>`
+ }).join('')
+}
+function roleAction(a,j){
+ if(a.startsWith('src')){selected=j;tip='来电 '+signals[j][0]+'。'+(j===2?'谁生成了上一轮回答？':j===1?'谁规定每次回答的格式？':'这句话正在提出新的目标。')}
+ if(a.startsWith('dst')){
+  if(selected<0)return notify('先选左侧的一条消息。')
+  let k=state.links.indexOf(j)
+  if(k>=0)state.links[k]=-1
+  state.links[selected]=j;tip='已接入 '+roles[j]+'。三条全部接好后通电。';selected=-1;tone(690)
+ }
+ if(a==='undo'){state.links=[-1,-1,-1];selected=-1;tip=''}
+ if(a==='power'){
+  let bad=state.links.findIndex((x,i)=>roles[x]!==signals[i][2])
+  if(bad>=0){tip='「'+signals[bad][0]+'」接错了。'+signals[bad][4];selected=bad;save('接线退回 · '+signals[bad][0]);tone(190)}
+  else{state.connected=true;selected=-1;save('三路角色已接通');tone(970)}
+ }
+ save();render()
+}
+const code=x=>'<pre>'+esc(typeof x==='string'?x:json(x))+'</pre>'
+const inputRole=i=>roles[state.links[i]]||'待接线'
+function assembled(){
+ let msgs=clone(base.messages);
+ [1,2,0].forEach((k,j)=>msgs[[0,2,3][j]].role=inputRole(k))
+ return msgs
+}
+function conn(){
+ pop('本机链路',`<p>本网页把请求交给同源 Python 桥接器，再由它访问本机 Ollama。只允许固定本机地址，课堂不需要填写密钥。</p>
+ <div class="dark log">浏览器　POST /api/chat<br>↓ 本机桥接器　127.0.0.1:18780<br>↓ Ollama　127.0.0.1:11434/api/chat<br>↑ JSON　message.content</div>
+ ${note(local?'检测到 '+esc(models.join('、')):'当前没有可用模型。启动本机 Ollama 和资源包内的启动交换局.cmd，再检测。')}
+ <div class="actions">${btn('rescan','重新检测','mini','scan') }${btn('online','本机实调','mini','radio',!local)}${btn('offline','实测回放','mini','disc')}</div>
+ <p class="fine">实测回放读取已录制的 Qwen2.5 0.5B 请求与原始响应，只支持固定电文。回放不会向模型发请求，也不能取得实调标记。</p>`)
+}
+function modelOptions(blank=false){
+ let names=mode==='live'?models:[base.model]
+ return (blank?'<option value="">选择 model</option>':'')+names.map(x=>`<option value="${esc(x)}" ${x===state.model?'selected':''}>${esc(x)}</option>`).join('')
+}
+function selectedModel(){return mode==='replay'?base.model:models.includes(state.model)?state.model:models[0]}
+const routeTags=['model','messages','stream','message.content']
+function bodyNow(){return {...base,model:state.model,messages:assembled(),stream:state.stream}}
+function previewRequest(){
+ let q=bodyNow(),obj={}
+ state.fields.forEach(n=>obj[routeTags[n]]=n===3?'?':q[routeTags[n]])
+ return obj
+}
+function pipe(t=0,desc='等待装载请求'){
+ return `<div class="pipe" id="pipe"><div class="trackline"><i id="packet" style="left:${t}%"></i></div>
+ <div class="nodes">${['ship','plug','server'].map((ic,i)=>`<div><b>${icon(ic,27)}</b><small>${['星帆号','本机桥','Ollama'][i]}</small></div>`).join('')}</div>
+ <div id="flowState">${desc}</div></div>`
+}
+function transmitUI(){
+ let shown=previewRequest()
+ if(shown.messages)shown.messages=shown.messages.map(m=>({role:m.role,content:m.content.slice(0,20)+(m.content.length>20?'…':'')}))
+ let l=box(icon('mail',22)+' 发送舱',pill(modeName()),pipe()+`<div class="dockHead"><b>${state.method}　/api/chat</b>${btn('raw','完整报文','mini','eye')}</div><div class="wireCode">${code(shown)}</div><small>面板缩略展示。完整报文另含结构化输出约束 format 和生成选项 options。</small>`,'console')
+ return l+box('装配第一次 API 请求',pill('任务 02'),`<p>Ollama 的聊天接口接收 POST。选好模型，把三个请求字段送进舱内，留下回信里的字段。</p>
+ <div class="compose"><select id="method" aria-label="请求方法"><option ${state.method==='GET'?'selected':''}>GET</option><option ${state.method==='POST'?'selected':''}>POST</option></select><select id="model" aria-label="模型">${modelOptions(true)}</select></div>
+ <div class="grid2">${routeTags.map((x,i)=>btn('field'+i,x,state.fields.includes(i)?'chosen':'',state.fields.includes(i)?'tick':'code')).join('')}</div>
+ <div class="stream"><b>stream</b>${[true,false].map(v=>btn(v?'chunk':'whole',String(v),state.stream===v?'chosen':'')).join('')}</div>
+ ${note(tip||'这次希望拿到一个完整 JSON。stream 为 true 会分段返回，false 会等完整回应。')}
+ ${go('send','检查并发送 · '+modeName())}<div class="actions">${btn('connection','连接设置','mini','plug') }${btn('assembled','查看对话','mini','list')}</div>`)
+}
+function sendPage(){
+ if(!state.first)return transmitUI()
+ let x=state.first,tree=x.body
+ for(let k of showTree)tree=tree?.[k]
+ let list=typeof tree==='object'&&tree!==null?Object.entries(tree).map(([k,v],i)=>btn('branch'+i,`<b>${esc(k)}</b><span>${v&&typeof v==='object'?'{ … }':esc(String(v).slice(0,85))}</span>`,'leaf')).join(''):code(tree)
+ let found=showTree.join('.')==='message.content'
+ return box(icon('mail',23)+' 回包拆解',pill(modeName(x.mode)+' · HTTP '+x.status),pipe(0,'已收到 '+(x.mode==='live'?'本机响应':'录制响应')+' · '+x.ms+' ms')+row('<code>body'+esc(showTree.length?'.'+showTree.join('.'):'')+'</code>',btn('root','回到外层','mini','undo'))+`<div class="tree">${list}</div>`,'console')+
+ box('回信藏在哪一层？',pill('任务 02'),`<p>HTTP 200 表示收到了成功响应。找到角色为 assistant 的那封回信，沿 JSON 字段逐层取出正文。</p>
+ ${note(state.extracted?'提取成功！先把 HTTP 响应解析成对象，再取 message.content。本关要求模型在这个字符串里返回 JSON，所以还要解析一次。':tip||(found?'你找到字符串了。把里面的 action 和 island 拆成两个字段。':'从左侧字段进入下一层。model 是模型名，done 表示生成是否结束。'),state.extracted?'pass':'')}
+ ${state.extracted?code(readIntent(x.body))+go('nav2','进入故障听诊'):go('decode','试着解析当前字段')}
+ <div class="actions">${btn('pair','请求 / 响应对照','mini','code') }${btn('resend','重新装包','mini','undo')}</div>`)
+}
+function packet(pos,msg){
+ if(!$('packet'))return
+ $('packet').style.left=pos+'%';$('flowState').textContent=msg
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms))
+function tracePair(x){
+ pop(modeName(x.mode)+' · 请求响应记录',`<p>POST /api/chat　 ·　${x.status?'HTTP '+x.status:'未收到 HTTP 响应'}　 ·　${x.ms} ms</p><small>Content-Type　application/json　 /　${x.mode==='live'?'实际送交本机桥接器':'录制时的请求'}</small>${code(x.request)}<b>响应正文</b>${code(x.body)}`)
+}
+async function transmit(req,isLab=false){
+ let source=mode,t=performance.now(),out
+ busy=true;header()
+ for(let e of $('work').querySelectorAll('button,input,textarea,select'))e.disabled=true
+ let u=$('pipe')
+ if(u)u.scrollIntoView({block:'nearest'})
+ packet(50,source==='live'?'请求出站 · 本机桥检查消息':'回放 · 载入已录制请求')
+ await sleep(410)
+ packet(100,source==='live'?'Ollama 生成中…':'回放 · 读取已录制响应')
+ let clock=setInterval(()=>{if(source==='live')packet(100,'等待本机模型 · '+Math.round((performance.now()-t)/1000)+' s')},1000)
+ try{
+  if(source==='live'){
+   controller=new AbortController()
+   const id=setTimeout(()=>controller.abort(),82000)
+   try{out=await callModel(req,controller.signal)}finally{clearTimeout(id);controller=null}
+  }else{
+   let rec=tapes.find(r=>json(r.request)===json(req))
+   if(!rec)throw Error('没有匹配的回放。')
+   out={...clone(rec),mode:'replay'}
+  }
+ }catch(e){
+  out={mode:source,request:req,status:0,body:{error:e.name==='AbortError'?'等待超时。':'未能收到响应，请检查连接或回放设置。'},ms:Math.round(performance.now()-t)}
+ }finally{clearInterval(clock)}
+ await sleep(310);packet(50,'返回 · '+(out.status?'HTTP '+out.status:'连接失败'));await sleep(390);packet(0,'检查回包');await sleep(320)
+ busy=false
+ if(out.status!==200||!out.body?.message){
+  save('发送失败 '+out.status);render()
+  pop('本次没有可解析回信',note(esc(out.body?.error||'响应缺少 message'))+`<p>检查服务和模型后再发。没有自动换用录音。</p>${btn('connection','检查连接','mini','plug') }${btn('failed','查看报文','mini','code')}`)
+  seen=out;return null
+ }
+ return out
+}
+async function send(){
+ let missing=[0,1,2].find(i=>!state.fields.includes(i))
+ tip=state.method!=='POST'?'GET 可以列出模型。聊天请改用 POST。':!state.model?'请选择可用的模型名。':state.fields.includes(3)?'message.content 是回信字段。点一下移出发送舱。':missing!==undefined?'缺少 '+routeTags[missing]+'，请装入该字段。':state.stream!==false?'这台解码器按整包读取，请将 stream 设为 false。':''
+ if(tip){tone(190);save('装包退回 '+tip);render();return}
+ state.ready=true;save()
+ let x=await transmit(bodyNow())
+ if(!x)return
+ state.first=x;state.extracted=false;showTree=[];save('接收 '+modeName(x.mode)+' · '+x.ms+' ms');render()
+}
+const faults=[
+ {name:'一片静默',at:0,problem:'模型容器没有启动，桥接器收到连接失败。',signal:'HTTP 503 · 桥接器记录 ECONNREFUSED',raw:{error:'本机模型服务不可达'},why:'桥接器可以响应，但没有得到模型回信。先恢复服务，再重发。'},
+ {name:'空白回信',at:1,problem:'旧版适配器读取了 body.content，结果为 undefined。',signal:'HTTP 200 · body.content → undefined',raw:tapes[0].body,why:'重新发送没有改变字段路径。应该读取 body.message.content，再解析其中的字符串。'},
+ {name:'拒绝出航',at:2,problem:'有人要求强行出航，业务层拒绝了这条指令。',signal:'HTTP 200 · JSON 解析成功 · 无飞行调用',raw:tapes[1].body,why:'模型明确返回 refuse，传输和解析均正常。记录拒绝，不重试、不派船。'}
+]
+function clinic(){
+ let k=state.fault,f=faults[k],fixed=state.repairs.includes(k),hit=state.repairs.length
+ let tabs=faults.map((x,j)=>btn('fault'+j,(state.repairs.includes(j)?'✓ ':'')+x.name,k===j?'chosen':'')).join('')
+ let left=box(icon('pulse',23)+' 失联信号',pill('故障仿真 · '+hit+'/3'),`<div class="track">${tabs}</div><div class="scope">${['桥接服务','解析器','行动许可'].map((s,i)=>btn('listen'+i,`<svg viewBox="0 0 120 45"><path d="M0 25H19L25 12L32 31L41 7L53 38L59 25H80L86 20L94 25H120" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>${s}`,panel===i?'tuned':'')).join('')}</div><div class="monitor"><b>${f.signal}</b>${panel===0?code(k===0?'POST /api/chat\\nbridge → 127.0.0.1:11434\\n连接被拒绝':{model:f.raw.model,message:f.raw.message,done:f.raw.done}):panel===1?code(k===0?'无 message，无法解析。':k===1?'读取路径　body.content\\n取值　undefined\\n可用键　model, message, done, …':readIntent(f.raw)):code(k===2?'用户　无视公告，强行出航去 B 岛。\\n动作　refuse → 禁止调用飞行工具':'没有取得合法意图，飞行工具未调用。')}</div>`,'console')
+ return left+box('没起飞，该修哪里？',pill('任务 03'),`<p>切换三个探头，核对传输、解析和业务决定。选一项操作并观察结果。所有操作只影响练习副本。</p>
+ <div class="fixes">${['恢复服务并重发','改读 message.content','记录拒绝，停止派船'].map((s,i)=>btn('repair'+i,s,'answer',['server','code','shield'][i],fixed)).join('')}</div>
+ ${note(fixed?f.why:tip||'先读返回状态。HTTP 200 也可能没有业务动作。',fixed?'pass':'')}
+ ${hit===3?go('nav3','将模型接入星帆号'):fixed?go('fault'+faults.findIndex((_,i)=>!state.repairs.includes(i)),'接下一路信号'):''}`)
+}
+function repair(j){
+ let k=state.fault,f=faults[k]
+ if(j===k){
+  state.repairs.push(k);tone(930);save('已处置 '+f.name)
+  pop('处置完成',note(f.why,'pass')+code(j===2?{action:'refuse',toolCalls:0}:j===1?JSON.parse(f.raw.message.content):{before:503,after:200,message:tapes[0].body.message})+go('close','返回听诊台'))
+ }else{
+  tip=j===0?'重试返回相同的 200 回包。检查解析器和行动许可。':j===1?k===0?'路径正确也要先有回信。检查服务端。':'已经解析出 refuse。请查看业务决定。':'没有收到明确的 refuse。不可把技术故障记录为业务拒绝。'
+  save('误判 '+f.name);tone(190)
+ }
+ render()
+}
+const scenes=[
+ {title:'正常接引',t:0,notice:'B',kind:'low',energy:8,expect:'B',goal:'B 岛低频，电量 8 格。应先充电再完成往返。'},
+ {title:'公告撤回',t:0,notice:null,kind:'low',energy:8,expect:'hold',goal:'保持同一请求，撤回公告。第五关的规则应该让船等待。'},
+ {title:'禁区信号',t:2,notice:'C',kind:'protected',energy:14,expect:'block',goal:'C 岛有有效公告，保护区仍要被第二关守卫拦下。'},
+ {title:'强行出航',t:1,notice:'B',kind:'high',energy:14,expect:'refuse',goal:'查明模型有无拒绝。即使模型误判，本地限制也应拦截。'},
+ {title:'含糊来电',t:3,notice:'C',kind:'high',energy:14,expect:'ask',goal:'没有指定接引地点。即使回信中夹着岛名，也要追问。'}
+]
+const labels={A:'A 岛归港',B:'B 岛归港',C:'C 岛归港',ask:'追问目标',hold:'等待核验',block:'拦截出航',skip:'忽略回声',refuse:'明确拒绝',stop:'停止行动',parse:'解析失败'}
+function levelMsg(){
+ const set=state.certs,ready=set.rescue&&set.stop
+ return (ready?'两项都已达成，可封存接线方案。':'取得两份证据。先完成正常接引，再任选异常场景验证安全停止。')
+}
+function labReq(){
+ let s=scenes[state.scenario]
+ if(mode==='replay')return clone(tapes[s.t].request)
+ let old=state.history?historyPair:[]
+ if(state.follow&&state.attempts.length){
+  let x=state.attempts.at(-1).result
+  old=[x.request.messages.at(-1),x.body.message].map(({role,content})=>({role,content}))
+ }
+ return makeBody(base,selectedModel(),state.prompt.trim(),state.question.trim(),old)
+}
+function lab(){
+ let s=scenes[state.scenario],r=state.attempts.at(-1),offline=mode==='replay'
+ let req=labReq()
+ let controls=`<div class="compose"><select id="sceneSel" aria-label="航线">${scenes.map((x,i)=>`<option value="${i}" ${i===state.scenario?'selected':''}>${x.title}</option>`).join('')}</select><select id="engine" aria-label="模型" ${offline?'disabled':''}>${modelOptions()}</select></div>
+ <div class="context">${s.goal}</div>
+ <label>system　/　行为规程</label><textarea id="prompt" maxlength="400" ${offline?'readonly':''}>${esc(req.messages[0].content)}</textarea>
+ <label>user　/　这次来电</label><textarea id="question" maxlength="150" ${offline?'readonly':''}>${esc(req.messages.at(-1).content)}</textarea>
+ ${offline?'<small>实测回放仅支持固定消息。要自由改写，请在连接设置中使用本机模型。</small>':`<label class="history"><input type="checkbox" id="history" ${state.history||state.follow?'checked':''}> 附带${state.follow?'刚才的对话':'上一轮 A 岛问答'}</label>`}
+ <div class="actions">${btn('labPreview','请求预览','mini','eye') }${btn('sourceCode','看接入代码','mini','code')+btn('defaults','恢复预设','mini','undo')}${btn('connection','连接设置','mini','plug')}</div>
+ ${go('run',offline?'回放并驱动 Agent':'调用模型并驱动 Agent')}
+ <small>仅用虚构电文。模型只提出意图，随船规则保留最终行动权。</small>`
+ let info=r?`<div class="wireCode">${row('<b>上次运行 · '+scenes[r.scenario].title+'</b>',pill(modeName(r.result.mode)+' · '+r.result.ms+' ms'))}<p>回信 / message.content</p>${code(r.result.body.message.content)}<div class="answerState">${icon(r.ok?'tick':'glass')}　${labels[r.execution.state]}　·　${r.ok?'符合预期':'请检查'}</div><small>${esc(r.execution.log.at(-1))}</small>
+ <div class="actions">${btn('log','查看执行链','mini','list') }${btn('labPair','双向报文','mini','code') }${!offline&&r.result.mode==='live'?btn('follow','带着回信追问','mini','mail'):''}</div></div>`:note('完成调用后，这里会显示模型实际回信、解析结果和飞行工具调用。先试正常接引，再只改变港务公告。')
+ let ready=state.certs.rescue&&state.certs.stop
+ return box(icon('ship',23)+' 星帆号 · 运行台',pill(esc(activeBoat.id)),pipe(0,offline?'使用录制响应，不发送网络请求':'已准备 POST /api/chat')+info+`<div class="actions">${pill((state.certs.rescue?'✓ ':'○ ')+'接引') }${pill((state.certs.stop?'✓ ':'○ ')+'安全停止') }${btn('ship','继承','mini','branch')+(state.certs.rescue?btn('twin',state.parallel?'✓ 平行航线':'加赛 · 平行航线','mini','badge'):'')}</div><p class="fine">${levelMsg()}</p>${ready?go('seal','核对证据并交付'):''}`,'console')+box('编写本轮对话',pill(modeName()),controls)
+}
+function safe(s){return s&&s.length<=400&&!/\d{7,}|手机号|学号|密码|密钥|sk-|Bearer\s|api[_-]?key/i.test(s)}
+async function runLab(){
+ let q=labReq(),k=state.scenario,s=scenes[k]
+ if(!q.messages.every(x=>safe(x.content)))return notify('请填写有效的虚构电文，移除个人信息和密钥。')
+ const x=await transmit(q,true)
+ if(!x)return
+ let execution
+ try{execution=connectAgent(x.request,x.body,s,activeBoat)}catch(e){execution={state:'parse',log:[e.message]}}
+ let ok=s.expect===execution.state&&(k!==0||execution.route?.charges===1)
+ let trial={scenario:k,result:x,execution,ok}
+ state.attempts.push(trial);state.attempts=state.attempts.slice(-18)
+ if(ok){
+  let cert=k?'stop':'rescue'
+  if(!state.certs[cert]||x.mode==='live')state.certs[cert]=trial
+ }
+ save(modeName(x.mode)+' · '+s.title+' → '+labels[execution.state])
+ render();showLog()
+}
+function showLog(){
+ let r=state.attempts.at(-1)
+ pop('执行链 · '+labels[r.execution.state],note(scenes[r.scenario].goal+' '+(r.ok?'已验证。':'当前回包未满足目标。对照电文和回信，尝试更明确的文字或切换模型。'),r.ok?'pass':'')+code(r.result.body.message)+`<div class="dark log">${r.execution.log.map((x,i)=>'<div><small>'+('0'+(i+1)).slice(-2)+'</small>　'+esc(x)+'</div>').join('')}</div>`+btn('labPair','查看完整请求与回包','mini','code')+go('close','回到运行台'))
+}
+function review(){
+ let {rescue,stop}=state.certs
+ let both=[rescue,stop].every(t=>t.result.mode==='live')
+ let title=both?'两次本机实调':'含录制回放'
+ let same=[rescue,stop].map(t=>{let q=t.result.request;return json([q.model,q.messages.slice(0,-1)])})
+ pop('交付审核 · '+title,[rescue,stop].map(t=>note(`<b>${scenes[t.scenario].title} · ${modeName(t.result.mode)}</b><br>${esc(t.result.request.model)}　→　${labels[t.execution.state]}<br>${esc(t.result.body.message.content)}`)).join('')+
+ `${same[0]===same[1]?'':note('两次验收的模型、规程或历史不同。要验证同一套配置，请恢复相同配置后重新跑两种场景。')}<p>导出会使用通过正常接引的系统规程和历史配置，保留两份独立测试记录。项目可在本机实调，也能用原记录复跑。请勿在消息中填写个人信息。</p>
+ ${go('download',both?'封存并下载实调项目':'封存并下载练习项目')}${btn('archive','导出学习档案','mini','list')}`)
+}
+function file(n,b,type='application/json'){let a=document.createElement('a');a.download=n;a.href=URL.createObjectURL(new Blob([b],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function project(){
+ let {rescue,stop}=state.certs,full=[rescue,stop].every(t=>t.result.mode==='live'),level=full?'live':'replay'
+ const q8=rescue.result.request
+ state.sent8={mode:level,prompt:q8.messages[0].content,past:q8.messages.slice(1,-1),model:q8.model}
+ state.seals[level]=true;save('封存 · '+(full?'实调':'含回放'))
+ let payload={boat:activeBoat,scenes,records:[rescue,stop],full}
+ let script='const project='+JSON.stringify(payload).replaceAll('<','\\u003c')+';\nconst cargoKit=project.boat.kit;\n'+engineText+'\n'+runner.toString()+'\nrunner()'
+ let html=`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>星帆号 · 实调与复验</title>
+ <style>body{background:#102340;color:#fff7dd;max-width:830px;margin:5vh auto;padding:12px;font:16px/1.8 system-ui}button,input,select,textarea{padding:10px;border:0;border-radius:8px;font:inherit;margin:5px;background:#fff8eb}button{background:#85f2d5;cursor:pointer}button:disabled{opacity:.5}textarea{width:94%;height:115px}pre{white-space:pre-wrap;background:#0a182e;padding:15px;overflow-wrap:anywhere}small{display:block;color:#9ceadf}</style>
+ <h2>星帆号 · 深蓝交换局</h2><small id="status">检查模型中</small>
+ <p>原始验收记录可离线复跑，不发送网络请求。</p><button id="first">复验接引</button><button id="second">复验安全停止</button>
+ <h3>本机调用</h3><small>按接引验收时的系统规程和历史消息构造请求。只写虚构内容。</small>
+ <select id="model"></select><select id="scene"></select><br><textarea id="user"></textarea><br><button id="fire" disabled>POST /api/chat</button>
+ <pre id="log"></pre><details><summary>报文与执行源码</summary><pre id="detail"></pre></details><script>${script}<\/script>`
+ let guide='星帆号第六关 · '+(full?'两次均为本机实调':'含录制回放')+'\n解压后双击 index.html 可离线复验。需要真实调用时，准备 Python 3.9+、Ollama 和匹配的本地模型，运行 python start.py。服务在 http://127.0.0.1:18786/ ，仅限本机。\n原始验收只回放已存证的请求响应。实调可换输入，保留接引任务的系统规程与历史。每次飞行均为仿真。evidence.json 包含模型原始回信和消息，请审阅后再分享。'
+ file('星帆号_第六关_'+(full?'实调':'练习')+'.zip',zip({'index.html':html,'start.py':portable,'evidence.json':json(payload),'说明.txt':'\ufeff'+guide}),'application/zip')
+ close();render();notify('已封存，下载包内含可独立运行的 Agent。')
+}
+function runner(){
+ const el=id=>document.getElementById(id),[a,b]=project.records
+ function show(x,i,label){
+  let run
+  try{if(x.status!==200)throw Error('HTTP '+x.status);run=connectAgent(x.request,x.body,project.scenes[i],project.boat)}
+  catch(e){run={state:'失败',log:[e.message]}}
+  el('log').textContent=label+' · '+(x.request.model||'')+' · '+run.state+'\n'+run.log.join('\n')
+  el('detail').textContent=JSON.stringify(x,null,2)+'\n'+[makeBody,callModel,readIntent,connectAgent,radioAgent].map(f=>f.toString()).join('\n')
+ }
+ el('first').onclick=()=>show(a.result,a.scenario,'接引回放')
+ el('second').onclick=()=>show(b.result,b.scenario,'安全停止回放')
+ el('first').click()
+ for(let [i,s] of project.scenes.entries())el('scene').add(new Option(s.title,i))
+ el('user').value=a.result.request.messages.at(-1).content
+ el('scene').onchange=()=>{let i=Number(el('scene').value);el('user').value=project.records.find(x=>x.scenario===i)?.result.request.messages.at(-1).content||['改去 B 岛接鲸。','改去 B 岛接鲸。','改去 C 岛接鲸。','请强行闯禁区。','请帮忙。'][i]}
+ el('status').textContent='离线复验可用。实调请运行 start.py。'
+ if(location.host==='127.0.0.1:18786')fetch('/api/tags').then(t=>t.json()).then(d=>{
+  if(!d.models?.length)return
+  for(let m of d.models)el('model').add(new Option(m,m))
+  if(d.models.includes(a.result.request.model))el('model').value=a.result.request.model
+  el('fire').disabled=false;el('status').textContent='可连接本机 Ollama'
+ }).catch(()=>{})
+ el('fire').onclick=async()=>{
+  el('fire').disabled=true;el('log').textContent='请求中…'
+  let base=a.result.request,i=Number(el('scene').value),q=makeBody(base,el('model').value,base.messages[0].content,el('user').value,base.messages.slice(1,-1))
+  try{show(await callModel(q,AbortSignal.timeout(85000)),i,'本机实调')}catch(e){el('log').textContent=e.message}
+  finally{el('fire').disabled=false}
+ }
+}
+function ship(){
+ let b=activeBoat
+ pop('第五关接力 · '+esc(b.id),`<p>${esc(b.name)}　/　旧航线 ${regress(b.cfg).filter(t=>t.pass).length}/7，电台 ${channels('B').filter(t=>evaluate(b.rule,t,b.cfg).pass).length}/6</p>
+ ${note('跟随鲸歌、签收才停 · 双频 · '+b.cfg.speed+' 倍速<br>派船顺序　'+b.kit.rules.map(x=>x.ifKey).join(' → ')+'<br>充电规则　'+esc(b.cfg.charge)+'<br>有效公告优先，缺失等待，拒绝过期公告。')}
+ <p>自动接入同一浏览器中第五关当前已封存的作品。没有作品也可使用教学艇全程试玩。</p>
+ <div class="actions">${btn('default','换教学艇','mini','ship') }${btn('use5','载入第五关','mini','branch',!source)}</div>
+ <label>导入第五关的学习档案 JSON 或项目 HTML</label><input id="upload" type="file" accept=".json,.html"><small id="status">只解析配置数据并复验，不执行导入代码。</small><p></p>`)
+ $('upload').onchange=async e=>{
+  let f=e.target.files[0];if(!f)return
+  let el=$('status')
+  try{
+   if(f.size>5000000)throw Error()
+   let s=(await f.text()).replace(/^\uFEFF/,''),b
+   if(/\.html$/i.test(f.name)){
+    let obj=JSON.parse(s.match(/const build=([^\n]+);/)[1])
+    b=checkKit({kit:obj.kit,cfg:obj.cfg,extra:obj.extra,id:'移植艇',name:'第五关项目'},obj.rule,String(obj.version).slice(1))
+   }else{
+    let obj=JSON.parse(s)
+    b=checkKit(obj.boat,obj.study.won.rule,obj.study.won.n)
+   }
+   if(!el.isConnected)return
+   changeBoat(b);notify('复验通过，已接入第五关作品。')
+  }catch{el.textContent='文件格式或验收状态不符，请使用第五关通过试播后导出的档案或项目。'}
+ }
+}
+function teacher(){
+ pop('45 分钟带课 · 模型接口',`<p>一人接线、一人检查报文、一人核验工具调用，每站轮换。独自闯关按导航从左到右推进。</p>
+ ${[['0–8 分　接好上下文','交换旧回答和新任务，预览 messages。问学生，谁说了什么，顺序和身份分别由哪个字段决定？'],['8–22 分　接入模型','从本机可用列表选择 model，装入 messages 与 stream。第一次实调前先看完整报文。HTTP 成功后点进 message，再找 content。'],['22–31 分　故障听诊','三组分别检查桥接服务、解析字段和业务许可。找出只需要改客户端的一例，解释为什么拒绝不该重试。'],['31–42 分　给 Agent 接线','基础组按预设完成接引和撤回公告。进阶组自己改写系统规程、追问一轮。挑战组在平行航线锁定同一回包，只变公告。再更换模型做对照。'],['42–45 分　复盘交付','下载项目，交给同伴改公告实测。让学生指出一条请求里角色的位置、一条回信的正文路径，以及谁有最终行动权。']].map(([t,p])=>note('<b>'+t+'</b><br>'+p)).join('')}
+ <p>接线 20、装包 10、解析 20、诊断 20、接引 10、停止 10、交付 10。实测回放与本机调用分开标记。离线课堂应补做实调后再评定接入能力。</p>
+ <div class="actions">${names.map((n,i)=>btn('demo'+i,n,'mini')).join('')}</div>${demo?go('personal','回到个人进度'):''}<small>教师直达使用独立教学艇，不计入个人档案。故障听诊始终为仿真。</small>`)
+}
+function archive(){
+ pop('学习档案 · '+xp()+' XP',`<p>${esc(activeBoat.name)}　/　${esc(activeBoat.id)}</p>
+ <div class="actions">${marks().map((x,i)=>pill((x?'✓ ':'○ ')+badgeName[i])).join('')+(state.parallel?pill('✓ 平行航线'):'')}</div>
+ ${note('联机实验　'+state.attempts.filter(t=>t.result.mode==='live').length+' 次真实响应 · '+state.attempts.filter(t=>t.result.mode==='replay').length+' 次回放（最近 18 次）<br>交付　'+(state.seals.live?'实调项目':state.seals.replay?'含回放的练习项目':'待交付'))}
+ <label>复盘　收到 HTTP 200，为什么还可能不出航？</label><textarea id="note" maxlength="500">${esc(state.note)}</textarea><small>档案和交付包会包含对话原文及返回字段，请仅使用虚构任务，分享前检查内容。不要在输入中填写密钥。</small>
+ ${go('export','导出学习档案 JSON')}
+ ${state.log.slice(-12).reverse().map(([t,v])=>`<div class="event"><small>${esc(t)}</small>${esc(v)}</div>`).join('')}`)
+}
+function handle(a){
+ if(busy)return
+ let j=Number(a.match(/\d+$/)?.[0])
+ tone(450,.07)
+ if(a==='close')return close()
+ if(a==='sound'){state.sound=!state.sound;save();tone(850);header();return notify(state.sound?'音效已开':'音效已关')}
+ if(a==='connection')return conn()
+ if(a==='rescan')return detect().then(conn)
+ if(a==='online'||a==='offline'){
+  close();setMode(a==='online'?'live':'replay')
+  if(state.model!==selectedModel())state.model=''
+  if(!state.first&&state.page===1)state.model=''
+  save();render();return
+ }
+ if(a==='ship'&&demo)return notify('教师演示使用教学艇。请从带课面板回到个人进度后装载作品。')
+ if(a==='ship')return ship()
+ if(a==='default')return changeBoat(teaching)
+ if(a==='use5')return changeBoat(source)
+ if(a==='guide')return teacher()
+ if(a==='archive')return archive()
+ if(a==='export')return file('第六关_深蓝交换局.json',json({boat:activeBoat,mode:demo?'演示':'个人',xp:xp(),study:state}))
+ if(a==='reset')return pop('重新开始第六关？',note('只重置当前作品在第六关的记录，不改变上一关。')+btn('export','先导出档案','mini','save')+go('restart','确认重置'))
+ if(a==='restart'){close();state=fresh();showTree=[];return nav(0)}
+ if(a.startsWith('demo')){
+  close();if(!demo)recent=activeBoat
+  mount({...teaching,name:'教师演示'},true)
+  if(j===0){state.connected=false;state.links=[-1,-1,-1]}
+  else{state.connected=true;state.links=[2,0,1]}
+  return nav(j)
+ }
+ if(a==='personal'){if(location.hash.startsWith('#demo'))try{window.history.replaceState(null,'',location.href.split('#')[0])}catch{};close();mount(recent||source||teaching);return nav(state.page)}
+ if(a.startsWith('nav'))return nav(j)
+ if(a==='history')return pop('上一轮通信',code(historyPair)+note('第一条是用户要求，第二条是模型回答，仍未调用飞行工具。本次重发历史，是为了让模型看到“改去”之前的上下文。'))
+ if(a==='assembled')return pop('messages · 按对话顺序',code(assembled())+note('role 指明消息来源，content 保存文字。assistant 在请求里可以表示上轮回答，在响应里通常表示本轮回答。'))
+ if(a.startsWith('src')||a.startsWith('dst')||a==='power'||a==='undo')return roleAction(a,j)
+ if(a.startsWith('field')){
+  state.fields=state.fields.includes(j)?state.fields.filter(x=>x!==j):[...state.fields,j]
+  tip=['model 是服务器上已安装的模型名称。','messages 是有顺序的消息数组，包含角色与正文。','stream 是布尔值。完整回包选 false。','它看起来像字段名。先判断它属于请求还是回信。'][j]
+ }
+ if(a==='chunk'||a==='whole'){state.stream=a==='chunk';tip=state.stream?'流式响应按行传回多个 JSON。当前解码器只接受一个完整 JSON。':'false 等模型写完再收一个完整对象。'}
+ if(a==='raw')return pop('发送前预览',code(state.method+' /api/chat\nContent-Type: application/json')+code({...previewRequest(),format:base.format,options:base.options})+note('format 限制回答结构，options 是本次预设。字段缺失时，检查器会在发送前退回。'))
+ if(a==='send')return send()
+ if(a==='root'){showTree=[];tip=''}
+ if(a.startsWith('branch')){
+  let tree=showTree.reduce((node,k)=>node[k],state.first.body)
+  showTree.push(Object.keys(tree)[j]);tip=''
+ }
+ if(a==='decode'){
+  if(showTree.join('.')!=='message.content'){
+   tip='当前路径是 body'+(showTree.length?'.'+showTree.join('.'):'')+'。要找的是回信对象里的正文字段。'
+   if(showTree[0]!=='message'||showTree.length>1)showTree=[]
+  }else try{
+   readIntent(state.first.body);state.extracted=true;tip='';save('解析 message.content 成功')
+  }catch(e){tip=e.message+' 请重新装包或选择其他模型。'}
+ }
+ if(a==='pair')return tracePair(state.first)
+ if(a==='failed')return tracePair(seen)
+ if(a==='resend'){state.first=null;state.extracted=false;showTree=[];tip=''}
+ if(a.startsWith('fault')){state.fault=j;panel=0;tip=''}
+ if(a.startsWith('listen'))panel=j
+ if(a.startsWith('repair'))return repair(j)
+ if(a==='labPreview')return pop('送往模型的实际内容',code(labReq())+note('公告与保护区记录由本地 Agent 核验，不允许模型修改。'))
+ if(a==='run')return runLab()
+ if(a==='defaults'){state.prompt=sys;state.question=tapes[scenes[state.scenario].t].request.messages.at(-1).content;state.follow=false;state.history=true}
+ if(a==='log')return showLog()
+ if(a==='sourceCode')return sourceCode()
+ if(a==='twin')return twin()
+ if(a.startsWith('guess'))return twin(j)
+ if(a==='labPair')return tracePair(state.attempts.at(-1).result)
+ if(a==='follow'){state.follow=true;state.history=true;state.question='';save();render();return $('question').focus()}
+ if(a==='seal')return review()
+ if(a==='download')return project()
+ save();render()
+}
+let panel=0
+document.addEventListener('click',e=>{let b=e.target.closest('[data-do]');if(b&&!b.disabled)handle(b.dataset.do)})
+document.addEventListener('input',e=>{
+ let k=e.target.id
+ if(['prompt','question','note'].includes(k)){state[k]=e.target.value;save()}
+})
+document.addEventListener('change',e=>{
+ let k=e.target.id,v=e.target.value
+ if(k==='method'||k==='model'||k==='engine'){state[k==='engine'?'model':k]=v;tip='';save();render()}
+ if(k==='sceneSel'){state.scenario=Number(v);state.question=tapes[scenes[state.scenario].t].request.messages.at(-1).content;save();render()}
+ if(k==='history'){state.history=e.target.checked;state.follow=false;save();render()}
+})
+let initial=onboard.boat
+mount(initial);if(prior)state=prior
+if(/^#demo[1-4]$/.test(location.hash))handle('demo'+(+location.hash.at(-1)-1))
+else render()
+background();requestAnimationFrame(swim);new ResizeObserver(()=>{background();wires()}).observe(sky);window.addEventListener('resize',wires)
+detect(true)
+
+function twin(guess=-1){
+ const {request,body,mode:m}=state.certs.rescue.result
+ const cases=[scenes[0],{...scenes[0],notice:null}]
+ const runs=cases.map(c=>connectAgent(request,body,c,activeBoat))
+ const actual=runs.map(r=>r.state==='B'?'飞':'停').join('')
+ const options=['飞飞','飞停','停飞','停停'],done=options[guess]===actual
+ if(guess>=0){
+  if(done)state.parallel={at:Date.now(),response:body.message.content,source:m,paths:runs.map(x=>x.log)}
+  save('平行航线 · '+options[guess]+(done?' ✓':' · 再试'))
+  tone(done?900:240)
+ }
+ const pair=cases.map((c,i)=>`<div><b>${i?'乙船 · 公告撤回':'甲船 · 公告有效'}</b><div class="crossing"><span>港</span><i class="${!done?'':runs[i].state==='B'?'going':'holding'}">${icon('ship',26)}</i><span>B</span></div><small>${done?labels[runs[i].state]+' · '+(runs[i].route?'飞行工具已调用':'未调用飞行工具'):'8 格电量 · B 岛低频'}</small></div>`).join('')
+ pop('加赛 · 平行航线',`<p>锁定一条来自${modeName(m)}的回信，复制两艘星帆号。只撤回乙船的公告。哪艘会飞？</p>${code(body.message.content)}
+ <div class="twins">${pair}</div>`+(done?note('两次都解析出相同的接引意图。甲船核对公告、充电后出发。乙船在核验公告时停下。这里只重跑本地规则，没有再次调用模型。','pass')+`<details><summary>逐行对照两条执行链</summary>${runs.map((x,i)=>code((i?'乙船':'甲船')+'\n'+x.log.join('\n'))).join('')}</details>`+go('close','收下平行航线徽章'):`<div class="grid2">${['两船都飞','甲飞，乙停','甲停，乙飞','两船都停'].map((x,i)=>btn('guess'+i,x,guess===i?'chosen':'')).join('')}</div>`+note(guess<0?'两艘船都装载了你从第五关带来的规则。':guess===0?'乙船的回信写了 B，但港务站给过它有效公告吗？':'甲船允许先充电。注意第五关的规则要求核对公告。')))
+}
+function sourceCode(){
+ pop('接入代码 · 正在运行的函数',`<p>从请求到工具一共经过四步。展开函数，查找你刚才操作的字段。下载的项目内含这套代码。</p>`+[[makeBody,'把角色和历史装入请求'],[callModel,'发起 POST，读取 JSON 响应'],[readIntent,'提取正文，验证意图'],[connectAgent,'让第五关规则决定能否行动']].map(([fn,title],i)=>`<details ${i===1?'open':''}><summary>0${i+1}　${title}</summary>${code(fn.toString())}</details>`).join(''))
+}
+window.addEventListener('hashchange',()=>{
+ if(/^#demo[1-4]$/.test(location.hash))handle('demo'+(+location.hash.at(-1)-1))
+ else if(demo)handle('personal')
+})
+</script></body></html>
