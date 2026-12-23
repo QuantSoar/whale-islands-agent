@@ -8,3 +8,6 @@ __pycache__/
 *??*.json
 *???*.json
 *??*.json
+
+!src/manuals.json
+!src/relay-sample.json

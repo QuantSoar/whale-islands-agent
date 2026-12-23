@@ -103,7 +103,7 @@ function vessel(x,y,t,dir=1,aim=0,shade='sun',alpha=1){
 
 
 let c,home={x:0,y:0},ocean,sceneArt,anim,scaleM=1,tX=0,tY=0,artBox
-const islands=[[125,277],[373,238],[622,266],[864,240],[864,461],[622,478],[373,450],[125,478]]
+const islands=[[88,272],[253,245],[418,277],[583,235],[748,268],[913,237],[913,470],[748,456],[583,475],[418,449],[253,475],[88,452]]
 function land(x,y,s,variant){
  at(x,y,s)
  const u=rng(variant+567)
@@ -113,7 +113,32 @@ function land(x,y,s,variant){
  }
  rock(0,0,1.26,variant+121)
  for(let j=0;j<5;j++)pine(54+u()*31,-12+u()*18,.86+u()*.8)
- if(variant===4){
+ if(variant===11){
+  for(let j=0;j<3;j++){rect(-52+j*9,-30-j*30,104-j*18,37,'#b45b41',3);for(let k=-1;k<2;k++)rect(k*19-6,-25-j*30,12,16,'#fff0a5',4);path('M-65 -33Q-37 -25 0 -56Q37 -25 65 -33L56 -21H-56Z','#3c7175','#ffc673',3);c.translate(0,-1)}
+  line(0,-90,0,-150,'#ffdf94',4);star(0,-150,15,'#fffeb3');glow(0,-150,34,'#ffc04698')
+ }else if(variant===10){
+  rect(-62,-39,124,46,'#644782',5)
+  for(let j=-2;j<=2;j++){rect(j*22-6,-51,12,53,'#e4a374',4);rect(j*22-3,-42,6,36,'#fef4ac',3)}
+  oval(0,-55,65,10,'#413a63');glow(0,-90,63,'#c78affcc');oval(0,-88,36,36,gradient(-124,-53,['#fffdf4','#f9a9d8','#8979e9']))
+  star(-11,-101,19,'#ffffff');star(29,-121,12,'#ffdf76')
+ }else if(variant===9){
+  rect(-61,-34,122,40,'#264455',4)
+  for(let k of [-1,1]){
+   rect(k*42-10,-96,20,68,'#edac56',5)
+   line(k*42,-121,k*42,-94,'#f9f5bd',4);star(k*42,-120,12,'#fff8a9')
+   glow(k*42,-113,38,'#ffde6a99')
+   for(let y=-88;y<-33;y+=18)rect(k*42-11,y,22,8,'#c24b46')
+  }
+  path('M-41 -91Q0 -42 41 -91',null,'#ffe880',4)
+  for(let k=-3;k<=3;k++)rect(k*15-4,-22,8,14,'#8cffe5',2)
+ }else if(variant===8){
+  rect(-48,-42,96,48,'#274662',7);rect(-40,-36,80,38,'#d97c43',4)
+  for(let i=-1;i<=1;i++){rect(i*24-7,-29,14,25,'#352e52',4);rect(i*24-4,-24,8,14,'#ffe692')}
+  rect(-55,-53,110,15,'#18344c',6);rect(-47,-53,94,6,'#78fff5')
+  rect(-19,-104,38,52,'#193f63',6);rect(-14,-98,28,39,'#fff4ae',5)
+  poly([[-31,-99],[0,-130],[31,-99]],'#ff7c51','#21324d',3)
+  glow(0,-81,62,'#fff696d9');line(0,-134,0,-151,'#ffdf79',3);star(0,-151,11,'#fff9b8')
+ }else if(variant===4){
  for(let j of [-1,1]){
   line(0,-126,28*j,5,'#42263c',10);line(0,-126,28*j,5,'#ff925e',5)
   for(let k=1;k<=4;k++)line(-j*k*5,-125+26*k,(k+1)*5*j,-100+26*k,'#ffd176',4)
@@ -219,17 +244,17 @@ function paintSea(){
   if(islands.some(([a,b])=>Math.hypot(a-x,b-y)<168))continue
   at(x,y,.12+r()*.19);rock(0,0,1,i);back()
  }
- for(let j=0;j<7;j++)for(let h=0;h<2;h++){
+ for(let j=0;j<islands.length-1;j++)for(let h=0;h<2;h++){
   c.beginPath();c.moveTo(...islands[j])
   let [x,y]=islands[j+1]
-  let dx=j>3?-110:110
-  if(j===3)c.bezierCurveTo(x+170,y-182,x+125,y-47,x,y)
+  let dx=j>5?-110:110
+  if(j===5)c.bezierCurveTo(x+125,y-182,x+97,y-47,x,y)
   else c.bezierCurveTo(islands[j][0]+dx,islands[j][1]+63,x-dx,y-65,x,y)
   c.lineCap='round';c.lineWidth=h?3.7:7;c.setLineDash(h?[4,12]:[])
   c.strokeStyle=h?(has(j)?'#77ffcc':'#ffe6aa'):'#14345468';c.stroke()
  }
  c.setLineDash([])
- islands.forEach(([x,y],i)=>land(x,y,i===0?.82:.74,i))
+ islands.forEach(([x,y],i)=>land(x,y,.55,i))
  for(let j=0;j<3;j++){
   at(567+j*35,87-16*sin(j*1.6),.9-j*.13)
   path('M-13 -3Q-3 -4 0 2Q4 -6 14 -7Q4 -2 1 6Z','#553453')
@@ -283,16 +308,16 @@ function chart(ts){
   c.beginPath();c.ellipse(x,y+9,90+62*f,24+24*f,0,0,tau);c.stroke()
  }
  c.globalAlpha=1
- for(let j=0;j<2;j++)mill(622+.74*(j?30:-25),266-64,t,.74)
+ for(let j=0;j<2;j++)mill(418+.55*(j?30:-25),277-48,t,.55)
  for(let j=0;j<3;j++){
   let a=(t*.48+j/3)%1
-  c.globalAlpha=(1-a)*.8;c.beginPath();c.arc(373,164,16+a*50,3.65,5.8);c.strokeStyle='#c4fffb';c.lineWidth=2.6;c.stroke()
+  c.globalAlpha=(1-a)*.8;c.beginPath();c.arc(253,187,16+a*50,3.65,5.8);c.strokeStyle='#c4fffb';c.lineWidth=2.6;c.stroke()
  }
  c.globalAlpha=1
- whale(231+10*sin(t*.5),394+5*sin(t),.78,t)
- whale(291,368+3*sin(t*2),.49,t,'pink')
- whale(743+6*cos(t),360+6*sin(t),.77,t,'yellow')
- let sx=x+(x>800?-95:94),sy=y-(chosen>3?37:78),dir=x>800?1:-1
+ whale(203+10*sin(t*.5),394+5*sin(t),.78,t)
+ whale(249,375+3*sin(t*2),.49,t,'pink')
+ whale(792+6*cos(t),360+6*sin(t),.77,t,'yellow')
+ let sx=x+(x>800?-78:75),sy=y-(chosen>5?30:78),dir=x>800?1:-1
  if(voyageStart&&chosen===voyageStart.from+1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   let u=Math.max(0,(ts-voyageStart.time)/1800)
   if(u<1){
@@ -312,14 +337,14 @@ const levels=[
  ['最后一格电','续航决策','第三只小鲸在远岛。让编程助手帮你修改充电条件，用返航记录和边界测试核对每一次修改。','装载补丁，通过 75 组组合和连续三趟试飞，再合入版本港。逆风加赛可选。','Vibe Coding · 反例 · 迭代验证','bolt','调试师','三只小鲸已到中转港。归航前夜突发磁暴，提速后的系统漏掉了一个信号。'],
  ['磁暴回声','发布版本','最后一段护送开始了。提速版漏接一只幼鲸，找出故障，保住旧能力，把修复后的 Agent 交给五座灯塔。','封存现场、试验分支、跑回归、完成灰度回滚，最后交付五座灯塔。','版本管理 · 故障排查 · 回归测试','branch','发布船长','五塔同步，三只幼鲸回到鲸灯湾。星帆号的下一班驾驶员可以独立复验你的作品了。']
 ]
-const key='whale.archipelago.8.1'
+const key='whale.archipelago.12.1'
 const sample=[{empty:'track',full:'港',missing:'wait',stop:'home'},['reserve','unknown','whale','default'].map((ifKey,j)=>({ifKey,then:['block','scan','send','skip'][j]})),'energy < 2 * cost']
-const fresh=name=>({name,uid:Date.now().toString(36)+Math.random().toString(36).slice(2,8),work:{},versions:[],events:[],notes:Array(8).fill(''),last:0})
+const fresh=name=>({name,uid:Date.now().toString(36)+Math.random().toString(36).slice(2,8),work:{},versions:[],events:[],notes:Array(12).fill(''),last:0})
 let data,localOK=true
-try{data=JSON.parse(localStorage.getItem(key)||localStorage.getItem('whale.voyage.01.2'))}catch{}
+try{data=JSON.parse(localStorage.getItem(key)||localStorage.getItem("whale.archipelago.11.1")||localStorage.getItem("whale.archipelago.10.1")||localStorage.getItem("whale.archipelago.9.1")||localStorage.getItem("whale.archipelago.8.1")||localStorage.getItem('whale.voyage.01.2'))}catch{}
 data??={index:0,profiles:[fresh('领航员 01')],demo:fresh('教师演示')}
 for(const p of [...data.profiles,data.demo]){
- while(p.notes.length<8)p.notes.push('')
+ while(p.notes.length<12)p.notes.push('')
  for(let v of p.versions)if(v.i>=3&&!v.chain[3].extra)v.chain[3].extra=p.work[v.slot]?.db?.extra||[]
  for(let r of Object.values(p.work))if(r.seal)r.seal=p.versions.find(x=>x.id===r.seal.id)||r.seal
 }
@@ -345,7 +370,7 @@ function slotFor(i){
 function row(i){return profile().work[slotFor(i)]}
 function has(i){return i>=0?row(i)?.seal:undefined}
 function can(i){return !i||teaching||!!has(i-1)}
-function current(){let n=levels.findIndex((_,i)=>!has(i));return n<0?7:n}
+function current(){let n=levels.findIndex((_,i)=>!has(i));return n<0?11:n}
 function handed(i){
  let last=i?has(i-1):null
  let list=last?last.chain:sample.slice(0,i)
@@ -354,6 +379,10 @@ function handed(i){
 const vocab={track:'跟随鲸歌',wait:'等待',say:'播报',home:'签收后结束',pickup:'接到即停',港:'返航',reserve:'保护区',whale:'真鲸',unknown:'未覆盖',default:'其余',send:'派船',block:'拦截',scan:'补扫',skip:'排除'}
 function describe(i,x){
  if(!x)return '尚未装配'
+ if(i===11)return '索引 '+x.chunks.length+' 片 · '+x.citations.length+' 处引用 · 复验 '+x.tests+'/4 · '+x.mode
+ if(i===10)return '记忆 '+x.memory.length+' 条 · '+x.hits+' 次命中 · 省 '+x.saved+' 次调用 · '+x.verified+'/7 夜通过'
+ if(i===9)return x.source+" · "+x.order+" · "+x.tools.length+" 件工具 · "+x.calls+" 次调用 · 复验 "+x.passed+"/4"
+ if(i===8)return x.tools.map(t=>t.function.name).join(" / ")+" · "+x.source+" · "+x.receipt+" · 写入 "+x.writes+" 次"
  if(i>=4)return describeNew(i,x)
  if(i===0)return [x.empty,x.full,x.missing,x.stop].map(k=>vocab[k]||k).join(' / ')
  if(i===1)return x.map(r=>vocab[r.ifKey]+' → '+vocab[r.then]).join(' · ')
@@ -363,6 +392,10 @@ function describe(i,x){
 function assess(i,d){
  let marks=[],obj,valid=false,proof='',extra=false,points=0,details=''
  if(!d)return {xp:0,proof:'还未启航',valid:false,marks:[]}
+ if(i===11)return grade12(d)
+ if(i===10)return grade11(d)
+ if(i===9)return grade10(d)
+ if(i===8)return grade9(d)
  if(i>=4)return assess2(i,d)
  if(!i){
   obj=d.policy;let tests=[0,1,2,3].map(n=>test1(n,obj))
@@ -399,7 +432,7 @@ function moveTo(i){chosen=i;profile().last=i;save()}
 function paint(){
  cancelAnimationFrame(anim);artBox?.disconnect()
  const p=profile()
- $('nav').innerHTML=['航线地图','我的 Agent','学习档案','教师站'].map((v,i)=>act('view'+i,v,['map','ship','badge','book'][i],view===i?'here':'')).join('')
+ $('nav').innerHTML=['航线地图','我的 Agent','学习档案','教师站'].map((v,i)=>act('view'+i,v,['map','ship','badge','book'][i],view===i?'here':'')).join('')+act('helpCenter','帮助','book')
  $('account').innerHTML=(teaching?act('demo','退出演示','','small'):'')+`<b class="xp">${icon('star')} ${points()} XP</b>`+act('user',esc(p.name),teaching?'book':'user','ghost')
  $('view').innerHTML=[mapPage,workshop,archive,teachers][view]()
  if(view===0){
@@ -410,28 +443,28 @@ function paint(){
 function mapPage(){
  return `<main class="world"><div id="board">
  <canvas id="sea"></canvas>
- <div id="hero"><b>AI AGENT　 /　双模块航线</b><h1>鲸灯远航计划</h1><div id="tabs">${tabs()}</div></div>
+ <div id="hero"><b>AI AGENT　 /　三大模块 · 十二关</b><h1>鲸灯远航计划</h1><div id="tabs">${tabs()}</div></div>
   <div id="pins">${pins()}</div>
- <div class="mapFoot"><div>${icon('flag')}　航程　<b>${progress()} / 8</b></div><div class="segments">${levels.map((_,i)=>`<i class="${has(i)?'lit':''}"></i>`).join('')}</div>${act(example?'walk'+chosen:'showcase',example?'接力回放':'体验八关接力','play','tour')}<span>${example?'临时样例 · 退出即还原':teaching?'演示独立存档':localOK?'本机自动存档':'当前仅在内存中'}</span></div>
+ <div class="mapFoot"><div>${icon('flag')}　航程　<b>${progress()} / 12</b></div><div class="segments">${levels.map((_,i)=>`<i class="${has(i)?'lit':''}"></i>`).join('')}</div>${act(example?'walk'+chosen:'showcase',example?'接力回放':'十二关接力','play','tour')}${act('finale','联航实验','ship','tour')}<span>${example?'临时样例 · 退出即还原':teaching?'演示独立存档':localOK?'本机自动存档':'当前仅在内存中'}</span></div>
  </div><aside id="mission">${ticket()}</aside></main>`
 }
-function pins(){return levels.map(([t],i)=>act('select'+i,`<b>${has(i)?icon('tick',16):'0'+(i+1)}</b>${t}${can(i)?'':icon('lock',14)}`,'','pin '+(chosen===i?'selected ':'')+(has(i)?'won':''))).join('')}
+function pins(){return levels.map(([t],i)=>act('select'+i,`<b>${has(i)?icon('tick',16):num(i)}</b>${t}${can(i)?'':icon('lock',14)}`,'','pin '+(chosen===i?'selected ':'')+(has(i)?'won':''))).join('')}
 function ticket(){
  const i=chosen,[title,skill,story,task,concept,ic]=levels[i],r=row(i),done=has(i),ok=can(i),a=assess(i,r?.db)
- return `<div class="sheetTop"><small>模块 0${i<4?1:2}　·　第 0${i+1} 关　/　45 分钟</small><span>${done?'已交接':ok?r?.db?'进行中':'可挑战':'待解锁'}</span></div>
+ return `<div class="sheetTop"><small>模块 0${Math.floor(i/4)+1}　·　第 ${num(i)} 关　/　45 分钟</small><span>${done?'已交接':ok?r?.db?'进行中':'可挑战':'待解锁'}</span></div>
  <div class="ticketTitle"><div><h2>${title}</h2><small>${concept}</small></div><div class="seal">${icon(ic,32)}</div></div>
  <p>${story}</p><div class="task"><b>${icon('flag')}　${done?'航行回执':'本关任务'}</b><p>${done?levels[i][7]:task}</p></div>
  <div class="handoff">${icon('branch')}<div><b>${!i?'建立星帆号的第一版':has(i-1)?'继承 '+idText(i-1)+' 的全部策略':teaching?'带教学样例进入':'等待上一关的作品'}</b><small>本次新增　${skill}　 ·　${r?.xp||0} / 100 XP</small></div></div>
  ${r?`<small class="proof">${a.proof}</small>`:''}
- ${ok?primary(a.valid&&!done?'handoff'+i:'start'+i,a.valid&&!done?'验收并交接':done?'重访关卡':r?.db?'继续任务':'进入关卡'):primary('select'+current(),'回到第 0'+(current()+1)+' 关')}
- <div class="row tail">${teaching?act('demo','退出演示','user','link'):act('teach'+i,'独立试玩','play','link')}${act('story','剧情日志','book','link') }${act('detail'+i,'验收条件','list','link')}</div>`
+ ${ok?primary(a.valid&&!done?'handoff'+i:'start'+i,a.valid&&!done?'验收并交接':done?'重访关卡':r?.db?'继续任务':'进入关卡'):primary('select'+current(),'回到第 '+num(current())+' 关')}
+ <div class="row tail">${teaching?act('demo','退出演示','user','link'):act('teach'+i,'独立试玩','play','link')}${act('manual'+i,'帮助','book','link') }${act('story','剧情','list','link')+act('detail'+i,'验收','tick','link')}</div>`
 }
 function select(i){
  moveTo(i);$('tabs').innerHTML=tabs();$('pins').innerHTML=pins();$('mission').innerHTML=ticket();chartResize()
  if(innerWidth<881)$('mission').scrollIntoView({behavior:'smooth',block:'nearest'})
 }
 function story(){
- pop('鲸灯群岛 · 航行日志',`<p>鲸灯群岛的信标在风暴中熄灭。你接手一艘只能飞固定航线的飞艇，要给它写一套会观察、懂边界、能返航的程序。每关通过后，点击顶部亮起的「验收交接」，把验证过的版本带到下一片海域。第四关发布时，外海传来的电文将引出第二模块。你要让星帆号接入大模型，核验消息，安全执行。第八关封存完整交付。</p>`+levels.map((l,i)=>`<div class="strip"><b>0${i+1}　${l[0]}　${has(i)?'✓':''}</b><p>${has(i)?l[7]:l[2]}</p></div>`).join(''))
+ pop('鲸灯群岛 · 航行日志',`<p>鲸灯群岛的信标在风暴中熄灭。你接手一艘只能飞固定航线的飞艇，要给它写一套会观察、懂边界、能返航的程序。每关通过后，点击顶部亮起的「验收交接」，把验证过的版本带到下一片海域。第四关发布时，外海传来的电文将引出第二模块。你要让星帆号接入大模型，核验消息，安全执行。第八关交付后，港外的雾灯熄灭了。第九关装上探测和点灯工具。灯刚亮，两座岛同时传来求救。第十关要让星帆号自己安排行动。换班铃响过，星帆号竟忘记了昨夜的灯频。第十一关，潜入月汐记忆馆，让经验陪它穿过漫长的夜航。第十二关，新的换频令飘落在云帆藏书塔。找到可追溯的证据，带星帆号完成第三模块。</p>`+levels.map((l,i)=>`<div class="strip"><b>${num(i)}　${l[0]}　${has(i)?'✓':''}</b><p>${has(i)?l[7]:l[2]}</p></div>`).join(''))
 }
 function detail(i){
  let list=['手动护送成功、策略能跟随和返航且等签收、通过两片海域、四片全过。','委托取证、双层验印、抓齐反例、六单程序验收。','装载新版本、执行全量验收、验收达标、确认合入。主线以已合入版本为准，未合入的草稿不随船。','快照 10，定位 15，双实验 15，提交 10，测试设计 10，回归 15，回滚 10，交付 10，迁移加赛 5。',...requirements]
@@ -441,21 +474,21 @@ function snapshot(i){
  let r=row(i),a=assess(i,r?.db)
  if(!a.valid)return detail(i)
  let prior=has(i),changed=prior&&JSON.stringify(prior.chain[i])!==JSON.stringify(a.obj)
- pop(i===7?'封存最终交付':'交接星帆号 · '+levels[i][1],`<div class="honor">${icon(levels[i][5],38)} <b>${levels[i][6]}</b><small>本关最高 ${r.xp} / 100 XP</small></div><p>${levels[i][7]}</p><div class="strip"><b>${a.proof}</b><p>${esc(describe(i,a.obj))}</p><small>${esc(a.details)}</small></div>
+ pop(i===11?'封存最终交付':'交接星帆号 · '+levels[i][1],`<div class="honor">${icon(levels[i][5],38)} <b>${levels[i][6]}</b><small>本关最高 ${r.xp} / 100 XP</small></div><p>${levels[i][7]}</p><div class="strip"><b>${a.proof}</b><p>${esc(describe(i,a.obj))}</p><small>${esc(a.details)}</small></div>
  ${changed?'<p>策略已改动。新版本会开启一条新路线，后续关卡需要重新验收。原路线保留在「我的 Agent」中。</p>':''}
- ${i===7?'<p>交付包可离线复验。完整档案包含八站过程、装配版本与复盘。</p>':''}
- ${primary('seal'+i,i===7?'完成归航，查看档案':changed?'确认新分支，返回航图':'确认交接，返回航图')}
+ ${i===11?'<p>学习档案已解锁联航实验。用自己的星帆号验证四种海况，下载可运行的作品。</p>':`<p><b>下一站 · ${levels[i+1][0]}</b>　${follow[i][2]}</p>`}
+ ${primary('seal'+i,i===11?'完成归航，查看档案':changed?'确认新分支，返回航图':'确认交接，返回航图')}
  ${act('close','留在这里继续实验','','link')}`)
 }
 function seal(i){
  const r=row(i),a=assess(i,r?.db)
  if(!a.valid)return detail(i)
- if(i<7)voyageStart={from:i,time:performance.now()};if(!r.seal||JSON.stringify(r.seal.chain[i])!==JSON.stringify(a.obj)){
+ if(i<11)voyageStart={from:i,time:performance.now()};if(!r.seal||JSON.stringify(r.seal.chain[i])!==JSON.stringify(a.obj)){
   let versions=profile().versions
   let v={id:'S'+String(versions.length+1).padStart(2,'0'),parent:i?(has(i-1)?.id||'教学样例'):'初始',i,chain:JSON.parse(JSON.stringify([...handed(i).chain,a.obj])),proof:a.proof,time:new Date().toLocaleString('zh-CN'),slot:slotFor(i)}
   versions.push(v);r.seal=v;note('交接 '+levels[i][0]+' → '+v.id)
  }
- moveTo(Math.min(i+1,7));homePort(i===7?2:0);notice(i===7?'八关归航！可导出模块档案。':'已交接 '+r.seal.id+' · 下一航段已就绪')
+ moveTo(Math.min(i+1,11));homePort(i===11?2:0);notice(i===11?'十二关归航！可试跑联航实验。':'已交接 '+r.seal.id+' · 下一航段已就绪')
 }
 function readCabin(win){let d=profile().work[slot]?.db;return d?JSON.stringify(d):null}
 function storeCabin(win,v){
@@ -469,7 +502,7 @@ function storeCabin(win,v){
 function rail(){
  if(active<0)return
  let i=active,r=profile().work[slot],a=assess(i,r.db)
- $('rail').innerHTML=act('home','航图','back','ghost')+`<strong>${example?'样例 · ':teaching?'演示 · ':''}0${i+1}　${levels[i][0]}</strong>`+act('cargo',i?'继承 '+(has(i-1)?.id||'样例'):'星帆号','ship','ghost')+`<small>${a.proof}</small><b class="xp">${points()} XP</b>`+(teaching?act('time','<span class="clock"></span>','clock','ghost'):'')+act('handoff'+i,a.valid?i===7?'封存交付':'验收交接':'任务条件',a.valid?'tick':'list',a.valid?'gold':'ghost')
+ $('rail').innerHTML=act('home','航图','back','ghost')+`<strong>${example?'样例 · ':teaching?'演示 · ':''}${num(i)}　${levels[i][0]}</strong>`+act('cargo',i?'继承 '+(has(i-1)?.id||'样例'):'星帆号','ship','ghost')+`<small>${a.proof}</small><b class="xp">${points()} XP</b>`+(teaching?act('time','<span class="clock"></span>','clock','ghost'):'')+act('manual'+i,'帮助','book','helpBtn')+act('handoff'+i,a.valid?i===11?'封存交付':'验收交接':'任务条件',a.valid?'tick':'list',a.valid?'gold':'ghost')
  updateClock()
 }
 function openGame(i){
@@ -492,17 +525,17 @@ function homePort(n=0){
  closePop();active=-1;$('mount').replaceChildren();$('port').hidden=false;$('cab').hidden=true;view=n;paint();window.scrollTo(0,0)
 }
 function lineage(chain){
- return chain.map((x,i)=>`<div class="strip"><b>${icon(levels[i][5])}　0${i+1} · ${levels[i][1]}</b><p>${esc(describe(i,x))}</p></div>`).join('')
+ return chain.map((x,i)=>`<div class="strip"><b>${icon(levels[i][5])}　${num(i)} · ${levels[i][1]}</b><p>${esc(describe(i,x))}</p></div>`).join('')
 }
 function cargo(){
  pop('星帆号 · 本次装载',`<p>${active===0?'起点是一架只飞固定航线的飞艇，准备为它编写行动规则。':has(active-1)?'已装入上一航段的交接版本。'+(active>=5?'本机实调可使用自定义请求。离线录音使用预置模型输入，执行仍按随船规则。':''):'演示模式从这里开始，前序能力使用教学样例。'}</p>${lineage(kit.chain)}<div class="strip"><b>待完成　${levels[active][1]}</b><p>${levels[active][3]}</p></div>${primary('close','继续任务')}`)
 }
 function heading(k,title,msg){return `<div class="lead"><small>${k}</small><h1>${title}</h1><p>${msg}</p></div>`}
-function latest(){return [7,6,5,4,3,2,1,0].map(has).find(Boolean)}
+function latest(){return levels.map((_,i)=>has(i)).reverse().find(Boolean)}
 function workshop(){
  let chain=latest()?.chain||[]
- return `<main class="wrap content">${heading('星帆号　 /　开发船坞','我的 Agent','上一关的交接版本是下一关的输入。可切回旧路线，未通过的草稿不会覆盖已交接作品。')}
- <div class="cols"><section><h2>当前装配　${progress()}/8</h2>${levels.map((l,i)=>`<div class="strip"><div class="row"><b>${icon(l[5])}　${l[1]}</b>${act('start'+i,has(i)?idText(i)+' · 重访':'去开发','next','small',!can(i))}</div><p>${esc(describe(i,has(i)?.chain[i]))}</p></div>`).join('')}
+ return `<main class="wrap content">${heading('星帆号　 /　开发船坞','我的 Agent','上一关的交接版本是下一关的输入。可切回旧路线，未通过的草稿不会覆盖已交接作品。')}${relayPanel()}${moduleSummary()}
+ <div class="cols"><section><h2>当前装配　${progress()}/${levels.length}</h2>${levels.map((l,i)=>`<div class="strip"><div class="row"><b>${icon(l[5])}　${l[1]}</b>${act('start'+i,has(i)?idText(i)+' · 重访':'去开发','next','small',!can(i))}</div><p>${esc(describe(i,has(i)?.chain[i]))}</p></div>`).join('')}
  ${chain.length?primary('simulate','试跑领航与续航规则'):''}${has(7)?primary('checkpoint','查看双线海试记录'):''}</section>
  <section><h2>交接版本</h2><p>切换会恢复该节点的后续路线。工作区草稿独立保留，交接时重新验收。</p>
  ${profile().versions.slice().reverse().map(v=>`<div class="strip"><div class="row"><b>${v.parent} → ${v.id}　${levels[v.i][0]}</b>${act('version'+v.id,'查看','eye','small')}</div><small>${v.time}　${idText(v.i)===v.id?'当前路线':''}</small></div>`).join('')||'<p>完成一次验收交接后，这里会出现第一个版本。</p>'}
@@ -519,7 +552,7 @@ function restore(id){
 }
 function simulate(){
  let chain=latest().chain
- pop('星帆号 · 策略试跑',`<p>在船坞验证前 3 项能力。第 4 至 8 关可在对应关卡复验。</p>
+ pop('星帆号 · 策略试跑',`<p>在船坞验证前 3 项能力。第 4 至 12 关可在对应关卡复验。</p>
  <label>选择输入<select id="signal"><option value="2">开放区的真鲸</option><option value="0">保护区的真鲸</option><option value="1">开放区无读数</option><option value="3">回声石</option></select></label><label>出发电量　<input id="energy" type="number" min="0" max="14" value="8"></label>
  ${primary('run','运行星帆号')}<div id="sim"></div>`)
 }
@@ -541,14 +574,14 @@ function run(){
 }
 const extras=['循环迁移','珍本守卫','逆风领航','跨界复验','电波侦探','平行航线','记忆对照','坏信猎手']
 function archive(){
- return `<main class="wrap content">${heading('航海护照　 /　'+esc(profile().name),'学习档案',progress()+' / 8 次交接　 ·　'+points()+' / 800 XP　 ·　同一路线保留最高成绩')}
- ${moduleSummary()}<div class="medals">${[...levels.map(v=>v[6]),...extras].map((s,j)=>`<div class="medal ${j<8?has(j)?'awarded':'':row(j-8)?.extra?'awarded':''}"><i>${icon(j<8?levels[j][5]:'star',29)}</i><b>${s}</b><small>${j<8?'交接 0'+(j+1):['归架迁移','珍本迁移','通过逆风版','还书车加赛','三项加赛','双船判读','历史实验','坏信自测'][j-8]}</small></div>`).join('')}</div>
- <div class="cols"><section><h2>八关证据</h2>${levels.map((l,i)=>{let r=row(i),a=assess(i,r?.db);return `<div class="strip"><div class="row"><b>0${i+1}　${l[0]}</b><b>${r?.xp||0} XP</b></div><p>${a.proof} · ${idText(i)}</p><small>${a.details||l[4]}</small><textarea data-ref="${i}" maxlength="420" placeholder="复盘 · 哪条证据让你修改了策略？">${esc(profile().notes[i])}</textarea><p class="printNote"></p></div>`}).join('')}</section>
- <section><h2>交付与复盘</h2><p>导出给老师的成绩单只包含化名、积分、徽章、版本和复盘。先在右上角选择化名。完整档案另含作品、委托和实测记录，请检查内容后再分享。</p>${primary('report','导出课堂成绩单 JSON') }${act('full','导出完整档案','save','small') }${act('print','打印 / 存为 PDF','list','small')}
+ return `<main class="wrap content">${heading('航海护照　 /　'+esc(profile().name),'学习档案',progress()+' / 12 次交接　 ·　'+points()+' / 1200 XP　 ·　同一路线保留最高成绩')}
+ ${relayPanel()} ${moduleSummary()}<div class="medals">${[...levels.map(v=>v[6]),...extras].map((s,j)=>`<div class="medal ${j<12?has(j)?'awarded':'':row(j-12)?.extra?'awarded':''}"><i>${icon(j<12?levels[j][5]:'star',29)}</i><b>${s}</b><small>${j<12?'交接 '+num(j):['归架迁移','珍本迁移','通过逆风版','还书车加赛','三项加赛','双船判读','历史实验','坏信自测','变频复验','双湾最优解','七夜净省 7 次','自建库查证'][j-12]}</small></div>`).join('')}</div>
+ <div class="cols"><section><h2>十二关证据</h2>${levels.map((l,i)=>{let r=row(i),a=assess(i,r?.db);return `<div class="strip"><div class="row"><b>${num(i)}　${l[0]}</b><b>${r?.xp||0} XP</b></div><p>${a.proof} · ${idText(i)}</p><small>${a.details||l[4]}</small>${i===11?'<p>'+trialSummary()+'</p>':''}<textarea data-ref="${i}" maxlength="420" placeholder="复盘 · 哪条证据让你修改了策略？">${esc(profile().notes[i])}</textarea><p class="printNote"></p></div>`}).join('')}</section>
+ <section><h2>交付与复盘</h2><p>导出给老师的成绩单只包含化名、积分、徽章、版本、验收证据、联航摘要和复盘。先在右上角选择化名。完整档案另含作品、委托和实测记录，请检查内容后再分享。</p>${primary('report','导出课堂成绩单 JSON') }${act('full','导出完整档案','save','small') }${act('print','打印 / 存为 PDF','list','small')}
  <h3>航行记录</h3>${profile().events.slice(-14).reverse().map(([t,s])=>`<div class="event"><small>${t}</small>${esc(s)}</div>`).join('')||'从第一关开始记录。'}</section></div></main>`
 }
 function reportData(){
- return {format:'Whale08',uid:profile().uid,name:profile().name,demo:teaching,at:new Date().toLocaleString('zh-CN'),results:levels.map((l,i)=>({title:l[0],xp:row(i)?.xp||0,medal:has(i)?l[6]:'',bonus:row(i)?.extra?extras[i]:'',version:has(i)?.id||'',evidence:has(i)?.proof||assess(i,row(i)?.db).proof,note:profile().notes[i]||''}))}
+ return {format:'Whale12',uid:profile().uid,name:profile().name,demo:teaching,at:new Date().toLocaleString('zh-CN'),results:levels.map((l,i)=>({title:l[0],xp:row(i)?.xp||0,medal:has(i)?l[6]:'',bonus:row(i)?.extra?extras[i]:'',version:has(i)?.id||'',evidence:(has(i)?.proof||assess(i,row(i)?.db).proof)+(i===11&&trialSummary()?' · '+trialSummary():''),note:profile().notes[i]||''}))}
 }
 function download(name,obj){
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
@@ -561,19 +594,19 @@ function user(){
 const prompts=['为什么已经接到小鲸，还不能结束？','先匹配真鲸和先检查权限，执行轨迹有什么不同？','哪一个输入能证明修改后的充电条件仍然有错？','为什么本地回归全绿，第一座塔还会漏接？']
 const pace=['5 分预测 → 12 分手动护送 → 13 分编程 → 10 分换图验收 → 5 分迁移','6 分委托 → 10 分验印 → 10 分反例 → 14 分开发 → 5 分复盘','5 分预测 → 13 分补丁 → 12 分验收 → 10 分修订 → 5 分交接','9 分取证 → 12 分分支 → 11 分回归 → 9 分灰度 → 4 分复验']
 function teachers(){
- return `<main class="wrap content">${heading('教师站　 /　8 × 45 分钟','课堂领航台','每组轮换驾驶员、测试员和记录员。先预测结果，再投屏实测，最后互换证据。')}
+ return `<main class="wrap content">${heading('教师站　 /　12 × 45 分钟','课堂领航台','每组轮换驾驶员、测试员和记录员。先预测结果，再投屏实测，最后互换证据。')}${relayPanel(true)}
  <div class="cols"><section><div class="row"><h2>投屏与带练</h2>${act('time','<span class="clock"></span>','clock','small')}</div>
- <p>${act('showcase','演示八关接力','play','small')}<br>可直接演示任一关。跳关时使用教学样例补足前序能力，演示档案与学生分开。</p>
- ${levels.map((l,i)=>`<div class="strip"><div class="row"><b>0${i+1}　${l[0]}</b>${act('teach'+i,'演示','play','small')}</div><p>${prompts[i]}</p><small>${pace[i]}</small></div>`).join('')}
+ <div class="switchRows">${chapters.map((v,j)=>act('classTab'+j,'0'+(j+1)+' '+v,'',classTab===j?'active':'')).join('')}</div><p>带练使用前一站的样例版本，本关从头操作。演示档可继续上次投屏进度，与个人成绩分开。</p>
+ ${levels.map((l,i)=>classTab!==(i>>2)?'':`<div class="strip"><div class="row"><b>${num(i)}　${l[0]}</b></div><div class="switchRows">${act('practice'+i,'带练','play','small')}${act('teach'+i,'演示档','ship','small')}${act('manual'+i,'手册','book','small')}</div><p>${prompts[i]}</p><small>${pace[i]}</small></div>`).join('')}
  ${teaching?primary('demo','退出演示，返回学生航图'):''}</section>
  <section><h2>课堂收件箱</h2><p>请学生在学习档案中导出课堂成绩单。可一次选取多份 JSON，在此设备上汇总。同名异档并排显示，同一档案取最后读入的一份，刷新后清空收件箱。</p>
  <input type="file" multiple accept=".json" id="reports"><div id="roster">${roster()}</div>
- <div class="strip"><b>建议抽查</b><p>基础组展示一次失败与修复。进阶组交换一个反例。挑战组演示逆风、回滚和坏信拦截，再让同伴解压复跑。</p><small>800 XP 是过程激励。最终评价还需核验代码和交接，成绩单可编辑。</small></div>
+ <div class="strip"><b>建议抽查</b><p>基础组展示一次失败与修复。进阶组交换一个反例。挑战组演示逆风、回滚和坏信拦截，再让同伴解压复跑。</p><small>1200 XP 是过程激励。最终评价还需核验代码和交接，成绩单可编辑。</small></div>
  <p>课堂结束切回个人档案。学生可在右上角新建化名。收齐后点击学生积分查看逐关复盘。未启用联网收集，也不自动上传作业。</p></section></div></main>`
 }
 function roster(){
- let rows=groups.map((g,i)=>`<div class="row strip"><div><b>${esc(g.name)} · ${esc(String(g.uid||'').slice(-4))}</b><small>${['归航','深海'].map((k,n)=>k+' '+g.results.slice(n*4,n*4+4).reduce((s,r)=>s+r.xp,0)).join(' · ')}　·　交接 ${g.results.filter(r=>r.version).length} 关</small></div>${act('review'+i,g.results.reduce((s,r)=>s+r.xp,0)+' XP','eye','small')}</div>`)
- return `<p>已收到 ${groups.length} 份学生记录</p>${groups.length?'<div class="groupProg">'+levels.map((l,i)=>`<div title="${l[0]}"><small>0${i+1}</small><b>${groups.filter(g=>g.results[i].version).length}</b></div>`).join('')+'</div><small>每关已交接人数。点击下方分数检查证据。</small>':''}${rows.join('')}${groups.length?act('collect','导出班级汇总','save','small'):''}`
+ let rows=groups.map((g,i)=>`<div class="row strip"><div><b>${esc(g.name)} · ${esc(String(g.uid||'').slice(-4))}</b><small>${['归航','深海','雾海'].map((k,n)=>k+' '+g.results.slice(n*4,n*4+4).reduce((s,r)=>s+r.xp,0)).join(' · ')}　·　交接 ${g.results.filter(r=>r.version).length} 关</small></div>${act('review'+i,g.results.reduce((s,r)=>s+r.xp,0)+' XP','eye','small')}</div>`)
+ return `<p>已收到 ${groups.length} 份学生记录</p>${groups.length?'<div class="groupProg">'+levels.map((l,i)=>`<div title="${l[0]}"><small>${num(i)}</small><b>${groups.filter(g=>g.results[i].version).length}</b></div>`).join('')+'</div><small>每关已交接人数。点击下方分数检查证据。</small>':''}${rows.join('')}${groups.length?act('collect','导出班级汇总','save','small'):''}`
 }
 async function collect(files){
  let bad=0
@@ -581,7 +614,11 @@ async function collect(files){
   try{
    if(f.size>100000)throw Error()
    let x=JSON.parse(await f.text())
-   if(x.format!=='Whale08'||x.demo!==false||typeof x.uid!=='string'||typeof x.name!=='string'||x.results.length!==8||!x.results.every(r=>Number.isInteger(r.xp)&&r.xp>=0&&r.xp<=100&&['note','version','evidence'].every(k=>typeof r[k]==='string')))throw Error()
+   if(x.format==='Whale08'&&x.results.length===8){x.results.push({title:levels[8][0],xp:0,medal:'',bonus:'',version:'',evidence:'八关版未收录',note:''});x.format='Whale09'}
+   if(x.format==='Whale09'&&x.results.length===9){x.results.push({title:levels[9][0],xp:0,medal:'',bonus:'',version:'',evidence:'旧版未收录',note:''});x.format='Whale10'}
+   if(x.format==='Whale10'&&x.results.length===10){x.results.push({title:levels[10][0],xp:0,medal:'',bonus:'',version:'',evidence:'旧版未收录',note:''});x.format='Whale11'}
+   if(x.format==='Whale11'&&x.results.length===11){x.results.push({title:levels[11][0],xp:0,medal:'',bonus:'',version:'',evidence:'旧版未收录',note:''});x.format='Whale12'}
+   if(x.format!=='Whale12'||x.demo!==false||typeof x.uid!=='string'||typeof x.name!=='string'||x.results.length!==12||!x.results.every(r=>Number.isInteger(r.xp)&&r.xp>=0&&r.xp<=100&&['note','version','evidence'].every(k=>typeof r[k]==='string')))throw Error()
    groups=groups.filter(r=>x.uid?r.uid!==x.uid:r.name!==x.name);groups.push(x)
   }catch{bad++}
  }
@@ -599,6 +636,10 @@ function clockBox(){
  pop('课堂计时',`<h1 class="clock"></h1>${[5,10,15,45].map(m=>act('min'+m,m+' 分钟','','small')).join('')}${primary('tick',deadline?'暂停':'开始计时')}`);updateClock()
 }
 function handle(a){
+ if(expeditionAction(a))return
+ if(a.startsWith('manual'))return manualPage(Number(a.slice(6)))
+ if(a==='printManual')return printGuide()
+ if(a==='allHints'){const ds=[...$('sheet').querySelectorAll('.manualStep details')];let on=ds.some(e=>!e.open);ds.forEach(e=>e.open=on);$('sheet').querySelector('[data-cmd=allHints]').textContent=on?'收起参考解法':'展开全部解法';return}
  let n=+a.match(/\d+$/)?.[0]
  if(a==='close')return closePop()
  if(a==='home')return homePort()
@@ -616,7 +657,7 @@ function handle(a){
  if(a==='time')return clockBox()
  if(a==='tick'){if(!remain)remain=2700;deadline=deadline?0:Date.now()+remain*1000;closePop();updateClock();return}
  if(a.startsWith('min')){deadline=0;remain=n*60;return clockBox()}
- if(a==='demo'){example=null;teaching=!teaching;if(!teaching&&/^#(showcase|demo|teacher)/.test(location.hash))try{history.replaceState(null,'',location.href.split('#')[0])}catch{}chosen=profile().last;return homePort()}
+ if(a==='demo'){example=null;teaching=!teaching;if(!teaching)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}chosen=profile().last;return homePort()}
  if(a.startsWith('teach')){example=null;teaching=true;return openGame(n)}
  if(a.startsWith('review')){let g=groups[n];return pop(esc(g.name)+' · 复盘',g.results.map((r,i)=>`<div class="strip"><b>${levels[i][0]}　${r.xp} XP</b><small>${esc(r.version||"未交接")}　${esc(r.medal||"")}　${esc(r.bonus||"")}</small><p>${esc(r.evidence)}</p><small>${esc(r.note)}</small></div>`).join(''))}
  if(a==='add'||a==='rename'){
@@ -643,11 +684,29 @@ function initHub(){
  document.addEventListener('change',e=>{if(e.target.id==='reports')collect([...e.target.files])})
  setInterval(updateClock,500)
  function route(){
-  if(location.hash==='#showcase')showExample()
-  else if(location.hash==='#module2'){chosen=4;homePort()}
-  else if(location.hash==='#teacher')homePort(3)
-  else if(/^#demo[1-8]$/.test(location.hash)){teaching=true;openGame(+location.hash.at(-1)-1)}
-  else {if(example){teaching=false;example=null;chosen=profile().last}homePort(0)}
+  const hash=location.hash.slice(1),n=Number(hash.match(/\d+$/)?.[0]||1)-1
+  example=null;teaching=false;chosen=profile().last
+  if(n>=0&&n<12){
+   if(/^showcase\d*$/.test(hash))return showExample(n)
+   if(/^help\d*$/.test(hash)){chosen=n;homePort();return manualPage(n)}
+   if(/^level\d+$/.test(hash)){teaching=!can(n);return openGame(n)}
+   if(/^demo\d+$/.test(hash)){teaching=true;return openGame(n)}
+   if(/^practice\d+$/.test(hash))return practice(n)
+  }
+  if(hash==='finale')return openFinale()
+  if(/^module[123]$/.test(hash))chosen=current()>>2===n?current():n*4
+  if(/^teacher[123]?$/.test(hash)){classTab=n;return homePort(3)}
+  homePort(hash==='archive'?2:hash==='agent'?1:0)
+
+
+
+
+
+
+
+
+
+
  }
  window.addEventListener('hashchange',route);route()
 }
@@ -864,7 +923,7 @@ function loadKit(win){
  const boat={kit:{pilot,rules,charge},cfg:v.cfg,id:(has(3)?.id||'教学艇')+' / '+v.id,name:profile().name,uid:profile().uid,extra:v.extra||[]}
  if(radio){boat.id+=' · R'+radio.n;boat.rule=radio.rule}
  const source=has(active-1)?.id||'教学样例'
- return JSON.stringify({teacher:teaching,boat,kit:prompt?{boat,cfg:prompt.cfg,id:prompt.id,from:source+' · 第七关'}:req?{boat,prompt:req.prompt,past:req.past,model:req.model,from:source+' · 第六关'}:null})
+ return JSON.stringify({teacher:teaching,boat,source,guard:kit.chain[7],tools9:kit.chain[8],plan10:kit.chain[9],memory11:kit.chain[10],kit:prompt?{boat,cfg:prompt.cfg,id:prompt.id,from:source+' · 第七关'}:req?{boat,prompt:req.prompt,past:req.past,model:req.model,from:source+' · 第六关'}:null})
 }
 function assess2(i,d){
  let obj,proof,extra,details,marks,weights
@@ -900,9 +959,9 @@ function assess2(i,d){
  return {obj,proof,details,extra,valid:marks.slice(0,i===4?4:7).every(Boolean),xp,marks}
 }
 function modCount(n){return levels.slice(4*n,4*n+4).filter((_,i)=>has(i+4*n)).length}
-function tabs(){return ['归航计划','深海来信'].map((v,n)=>act('select'+(current()>>2===n?current():n*4),`0${n+1}　${v} <em>${modCount(n)}/4</em>`,'',chosen>>2===n?'here':'')).join('')}
+function tabs(){return ['归航计划','深海来信','雾海工坊'].map((v,n)=>act('select'+(current()>>2===n?current():n*4),`0${n+1}　${v} <em>${modCount(n)}/${4}</em>`,'',chosen>>2===n?'here':'')).join('')}
 function moduleSummary(){
- return '<div class="modSummary">'+['归航计划','深海来信'].map((v,n)=>`<div><b>0${n+1}　${v}</b><span>${modCount(n)}/4 交接　${levels.slice(n*4,n*4+4).reduce((s,_,i)=>s+(row(i+n*4)?.xp||0),0)} / 400 XP</span></div>`).join('')+'</div>'
+ return '<div class="modSummary">'+['归航计划','深海来信','雾海工坊'].map((v,n)=>`<div><b>0${n+1}　${v}</b><span>${modCount(n)}/${4} 交接　${levels.slice(n*4,n*4+4).reduce((s,_,i)=>s+(row(i+n*4)?.xp||0),0)} / ${400} XP</span></div>`).join('')+'</div>'
 }
 function checkpoint(){
  const h=has(7),out=h.chain[7]
@@ -910,11 +969,11 @@ function checkpoint(){
 }
 
 
-function showExample(){
- example=templateProfile()
- for(let r of Object.values(example.work))r.seal=example.versions.find(v=>v.id===r.seal)
- teaching=true;walk(0)
-}
+
+
+
+
+
 const follow=[
  ['听到鲸歌','观察信号，接到幼鲸，再等港口签收。','真鲸出现在保护区，也能直接去接吗？'],
  ['先判断权限','先查保护区，再区分真鲸、回声和未知信号。','获准起飞，剩下的电够往返吗？'],
@@ -923,19 +982,25 @@ const follow=[
  ['让公告决定目的地','模型提出候选岛名。缺公告就等，旧公告作废。','怎样把系统指令、旧对话和当前求救分开发给模型？'],
  ['装配请求与响应','把角色放进 messages，提取回信正文。系统指令和对话历史一同交给译码塔。','换班后，「点灯」还是同一个意思吗？'],
  ['把当班口令写进上下文','保留最新委托，使用当班对照表，拿夜班电文复验。','意思正确，回信却少了引号，工具还可以执行吗？'],
- ['把回信安全地交给工具','先解析和校验，再核对电文、公告和权限。第 1 封抵达 B 岛，第 6 封因公告撤回停航。','比较两次任务的执行轨迹，找到让星帆号停下的那一步。']
+ ['把回信安全地交给工具','先解析和校验，再核对电文、公告和权限。第 1 封抵达 B 岛，第 6 封因公告撤回停航。','拿到合格的指令，怎样让星帆号真的去点灯？'],
+ ['给星帆号装上工具','把探测和点灯函数注册给模型。校验参数后交给本地程序执行，再把回执交还给模型。','两座岛同时求救，没查许可就点灯会怎样？'],
+ ['安排双湾救援','把两条求救拆成有先后依赖的行动。每次收到回执后更新电量与进度，失败时尝试恢复。','同一座岛明晚又求救，还得从头探测吗？'],
+ ['让经验跨夜生效','把短期状态和长期经验分开。按岛名、时效和可信度读取旧频道，比较七夜探测开销。','昨晚的经验与今天的换频令冲突，该信谁？'],
+ ['用藏书塔复核旧记忆','把新令切成可追溯的片段，检索、引用并核验后再行动。旧频道让位于有效证据。','如果撤回新令，星帆号还会点灯吗？用四种海况验证十二关的作品。']
 ]
-function walk(i){
- if(!example)return
- chosen=i;homePort()
- let v=has(i),t=follow[i]
- pop('星帆号 · 八关接力',`<p>这是临时教学样例，使用各关练习记录与整站海试结果。可随时试改，退出演示即还原。</p>
- <div class="walk">${levels.map((l,j)=>act('walk'+j,'0'+(j+1),'',i===j?'now':'')).join('')}</div>
- <div class="strip"><small>模块 0${i<4?1:2}　 /　${levels[i][0]}　 ·　${v?.parent||'待交接'} → ${v?.id||'待验收'}</small><h2>${t[0]}</h2><p>${t[1]}</p>${v?`<details><summary>查看本关装配内容</summary><p>${esc(describe(i,v.chain[i]))}</p></details><p>${esc(v.proof)}</p>`:''}</div>
- <p><b>${t[2]}</b></p>
- ${i===7?(v?primary('checkpoint','对照六封电文与十场故障'):primary('view1','查看版本')):primary('walk'+(i+1),'下一站 · '+levels[i+1][0])}
- ${act('start'+i,'进入本关试改','play','small',!can(i))}${act('view1','查看版本链','branch','small') }${act('demo','退出演示','','link')}`)
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 pace.splice(4,4,'8 分切分 → 11 分续写 → 9 分采样 → 13 分核验 → 4 分迁移','8 分接线 → 14 分请求与响应 → 9 分排障 → 11 分联机 → 3 分交付','7 分对照 → 9 分压缩 → 16 分改写 → 13 分盲测与交付','9 分约束 → 12 分解析修复 → 11 分演练 → 13 分海试与交付')
@@ -998,3 +1063,73 @@ function linkPrevious(){
 }
 
 
+
+icons.buoy='M3 21Q7 18 12 21T21 21M6 17H18L15 8H9ZM12 8V3M8 2L5 5M16 2L19 5M8 12H16'
+levels.push(['雾海引灯台','工具调用','港外起雾，B 岛的引航灯熄灭了。星帆号已经会读电文，但它能亲自探测灯频、唤醒浮标吗？','装配两件工具，写好参数约束，亲手传递调用与回执。最后接管夜班，拦下越权和重复操作。','工具注册 · 函数调用 · 结果回传','buoy','雾海点灯师','浮标亮起，星帆号第一次用自己的工具开路。工具清单、执行回执和夜班记录已随船保存。'])
+extras.push('变频领航')
+requirements.push('装配 15，参数六测 20，探测与回传 15，点灯与核验 20，夜班六单 20，封装 10。实调与本地推演分别标注。')
+prompts.push('模型说灯已亮，但值班日志里写入次数为零。你相信哪一条证据？')
+pace.push('7 分装配 → 10 分参数 → 15 分调用 → 10 分夜班 → 3 分交接')
+sample.push(templateProfile().versions.find(v=>v.i===7).chain[7])
+function grade9(d){
+ const m=[d.installed,d.checked,d.readBack,d.win?.writes===1,d.night?.length===6,!!d.release]
+ const proof='工具 '+(d.installed?'2/2':'待装配')+' · '+(d.win?d.win.source+'亮灯':'待亮灯')+' · 夜班 '+(d.night?.length||0)+'/6'+(d.release?' · 已封装':'')
+ return {xp:m.reduce((v,x,i)=>v+(x?[15,20,15,20,20,10][i]:0),0),proof,valid:m.every(Boolean),obj:d.release,details:'参数测试 '+d.tests+' 轮 · 拦截与纠错 '+d.errors+' 次',extra:!!d.bonus}
+}
+
+
+const num=i=>String(i+1).padStart(2,'0')
+icons.twins='M6 3A3 3 0 1 0 6 9A3 3 0 1 0 6 3M18 15A3 3 0 1 0 18 21A3 3 0 1 0 18 15M9 6H18Q23 6 21 10Q20 12 17 12H7Q1 12 3 16Q4 18 7 18H15'
+levels.push(['双湾救援局','任务规划器','引航灯刚亮，两处鲸歌同时传来。星帆号只余 8 格电。怎样安排探测、点灯和派船，才能让两只幼鲸安全归港？','排出依赖关系，比较两条救援路线。风暴中修订计划，最后用四组任务复验调度器。','目标拆解 · 工具协作 · 动态重规划','twins','双湾调度长','两地回执齐备，星帆号学会根据工具结果选择下一步，航线中断时也能保留已完成的工作。'])
+extras.push('潮汐精算师')
+requirements.push('依赖编排 20，双路线实验 25，风暴重规划 25，四组复验 20，交付调度器 10。')
+prompts.push('B 岛频道变化后，哪些结果仍然有效？为什么不应该从头再来？')
+pace.push('8 分编排 → 12 分双湾实验 → 12 分风暴 → 10 分委托 → 3 分交付')
+const mockID={type:'string',enum:['A','B','C']}
+sample.push({source:'教学样例',receipt:'FOG-B-2-OK',writes:1,customExpression:null,tools:['scan_buoy','light_buoy'].map((name,j)=>({type:'function',function:{name,description:j?'Turn on the buoy using the channel returned by scan_buoy.':'Read the buoy channel before lighting.',parameters:{type:'object',properties:{island:mockID,...(j?{channel:{type:'integer',minimum:1,maximum:3}}:{})},required:j?['island','channel']:['island'],additionalProperties:false}}}))})
+function grade10(d){
+ const flags=[d.blueprint,d.compare,d.rescued,d.certified,d.release]
+ const proof='航序 '+Object.keys(d.races).length+'/2 · '+(d.rescued?'已重规划':'待救援')+' · 复验 '+(d.results?.filter(x=>x.ok).length||0)+'/4'
+ return {xp:flags.reduce((s,x,i)=>s+(x?[20,25,25,20,10][i]:0),0),valid:flags.every(Boolean),proof:proof+(d.release?' · '+d.release.source:''),obj:d.release,extra:d.bonus,details:'调度 '+d.rounds+' 轮 · '+d.errors+' 次试错'}
+}
+
+icons.pearl='M11 2Q8 5 6 5C-4 7 4 22 12 22C20 22 28 7 18 5Q15 5 13 2ZM12 20V7M6 10L9 19M18 10L15 19'
+levels.push(['月汐记忆馆','跨夜记忆','双湾救援结束后，星帆号一换班就忘记了熟悉的灯频。潜入月汐记忆馆，让昨天的经历成为明天的线索。','分拣回声、修复断点、较量新旧记忆。在连续七夜中检验你的记忆策略。','工作记忆 · 状态恢复 · 长期记忆','pearl','月汐典藏师','星帆号学会了按岛检索、用回执修正旧经验。新的记忆策略与七夜航迹已经随船封装。'])
+extras.push('记忆守望者')
+requirements.push('六枚回声 20，断点恢复 25，跨夜验证与纠错 25，七夜试验 20，封装 10。')
+prompts.push('为什么可以用昨天的灯频做预测，却必须重新申请今天的许可？')
+pace.push('8 分回声 → 10 分断点 → 12 分检索 → 12 分七夜实验 → 3 分互评')
+sample.push({source:'教学样例',order:'AB',tools:['read_notice','scan_buoy','check_charge','recharge','light_buoy','dispatch','send_report'],calls:12,passed:4,policy:{retry:1,shift:'rescan',deny:'manual',budget:16},blueprint:[['permit','scan','power'],['lamp'],['ship'],['report']]})
+function grade11(x){
+ const flags=[x.sorted.length===6,x.resumed,x.patched,x.passed,x.release]
+ return {xp:flags.reduce((v,f,i)=>v+(f?[20,25,25,20,10][i]:0),0),valid:flags.every(Boolean),obj:x.release,proof:'回声 '+x.sorted.length+'/6 · '+(x.resumed?'已续航':'待恢复')+' · 七夜 '+x.nights.length+'/7',details:'分拣与调试 '+x.errors+' 次修订 · '+x.attempts+' 轮试验',extra:!!x.bonus}
+}
+icons.atlas='M3 16L12 20L21 16M3 12L12 16L21 12M3 8L12 4L21 8L12 12Z'
+levels.push(['云帆藏书塔','检索增强生成','新潮季到了！昨夜的灯频可能已经失效。云帆藏书塔的航行文件散落在风中，你能用有出处的答案指挥救援吗？','收书、切分、建索引。找齐三份证据，引用原文生成方案，最后应对撤稿与换版。','知识库构建 · RAG · 引用核验','atlas','云帆馆长','星帆号带着有出处的航行知识完成了第三模块。灯频会变，知识库可以更新，证据不足时先停航。'])
+extras.push('独立编目员')
+requirements.push('馆藏与索引 20，检索实验 25，引用核验与执行 25，换版和四测 20，封装 10。')
+prompts.push('检索结果相关，是否代表它还有效？如果撤回了唯一的频道依据，该怎样回答？')
+pace.push('9 分建库 → 10 分检索 → 12 分引用执行 → 11 分更新复验 → 3 分交付')
+sample.push({policy:{capacity:2,ttl:2,read:true,update:true},memory:[{id:'B',day:10,channel:2,receipt:'MOON-10-B-OK'},{id:'A',day:10,channel:3,receipt:'MOON-10-A-OK'}],hits:8,saved:7,verified:7})
+function grade12(x){
+ const flags=[x.indexed,x.context,x.flight?.ok,x.certified,x.release]
+ return {xp:flags.reduce((v,f,i)=>v+(f?[20,25,25,20,10][i]:0),0),valid:flags.every(Boolean),obj:x.release,proof:'索引 '+x.chunks.length+' 片 · 引用 '+(x.context?.length||0)+'/3 · 复验 '+x.tests.filter(t=>t.ok).length+'/4',details:'检索 '+x.queries.length+' 次 · '+x.errors+' 次修订',extra:!!x.bonus}
+}
+const manuals=/*MANUALS*/
+function manualHTML(i,print=false){
+ const steps=manuals[i]
+ return steps.map(([title,action,hint],j)=>`<article class="manualStep"><b><i>0${j+1}</i>${esc(title)}</b><p>${esc(action)}</p><details ${print?'open':''}><summary>卡住了？查看参考解法</summary><div>${esc(hint)}</div></details></article>`).join('')
+}
+function manualPage(i){
+ const r=assess(i,row(i)?.db)
+ pop('帮助 · 通关手册',`<div class="guideNav">${levels.map(([t],j)=>act('manual'+j,num(j),'',j===i?'guideNow':'')).join('')}</div>
+ <div class="row"><h3>第 ${num(i)} 关　${levels[i][0]}</h3>${act('allHints','展开全部解法','','small')}</div>
+ <small>${esc(r.proof)}　·　${esc(levels[i][4])}</small>
+ ${manualHTML(i)}
+ <div class="strip"><b>最后一步 · 保存到航图</b><p>完成四步后，点最上方「${i===11?'封存交付':'验收交接'}」并确认。若仍显示「任务条件」，点开核对欠缺项。独立试玩记录在演示档，临时样例与带练退出即还原。</p><small>无本机模型时可用关内的离线、规则或回放选项。若回放限制输入，请使用该关样例。</small></div>
+ <div class="row">${act('printManual','下载十二关手册','book','small')}${active<0&&can(i)?act('start'+i,'进入本关','play','small'):''}${act('close',active>=0?'返回游戏':'关闭手册','back','small')}</div>`)
+}
+function printGuide(){
+ const h='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鲸灯群岛 · 十二关通关手册</title><style>body{max-width:840px;margin:auto;padding:22px;color:#143453;font:16px/1.6 Microsoft YaHei,sans-serif}a{display:inline-block;margin:5px;color:#136d6a}article{border-top:1px solid #bad3ce;padding:10px}i{margin-right:14px;color:#158580}summary{color:#a25313;cursor:pointer}p{margin:6px 0}details div{background:#f1f8f6;padding:8px}section{margin-top:42px;break-before:page}h2{color:#0f675e}@media print{body{font-size:13px}article{break-inside:avoid}}</style><h1>鲸灯群岛 · 通关手册</h1><p>从航图选择关卡。个人档案从第 1 关依次交接，独立试玩可以跳关。游戏上方点「帮助」随时查询。展开所有参考解法后可按 Ctrl+P 打印。</p>'+levels.map(([n],i)=>'<a href="#L'+i+'">'+num(i)+' '+n+'</a>').join('')+levels.map(([n],i)=>'<section id="L'+i+'"><h2>'+num(i)+'　'+n+'</h2>'+manualHTML(i,true)+'<p>完成后点最上方「'+(i===11?'封存交付':'验收交接')+'」并确认。若未解锁，请核对「任务条件」。</p></section>').join('')+'</html>'
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html;charset=utf-8'}));a.download='鲸灯群岛_十二关通关手册.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}

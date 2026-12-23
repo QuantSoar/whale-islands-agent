@@ -1,0 +1,153 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星帆号 · 十二关联航实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 25% 15%,#174b62,#0b1c33 68%);min-height:100vh;color:#edfdf6;font:15px/1.65 "Microsoft YaHei",sans-serif}
+main{max-width:1340px;padding:22px 3% 45px;margin:auto}button{font:inherit;font-weight:700;color:inherit;cursor:pointer;background:#15324e;border:1px solid #43647e;padding:8px 14px;border-radius:11px}button:hover{filter:brightness(1.13)}button:focus-visible{outline:3px solid #eba749}button:disabled{opacity:.5;cursor:default}.row,nav{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+h1,h2,p,h3{margin:0}h1{color:#fff3da;font-size:clamp(27px,3vw,40px)}h2{font-size:21px;line-height:1.4;margin:8px 0}small{font-size:13px;display:block;color:#b4d2da}.gold{color:#ffcf72;font-size:14px;font-weight:bold;letter-spacing:1px}
+nav{margin:16px 0}nav button{flex:1;padding:10px 5px;white-space:nowrap}nav b{font:700 13px monospace;margin-right:10px;color:#80e8d8}nav .active{border-color:#82ffe6;background:#155765;color:#fff9dd}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(355px,1fr);gap:18px;align-items:start}.frame,.assembly{background:#102941;border:1px solid #426a81;border-radius:19px;overflow:hidden}.frame canvas{display:block;width:100%;aspect-ratio:2}.assembly,.foot{padding:14px 18px}.assembly{margin-top:14px}.assembly h3{font-size:16px;color:#99f1dc}.card{padding:19px 21px;border-radius:19px;background:#fff6e6;box-shadow:0 5px #c9ae83;color:#14334b}.card small{color:#51697b}.card p{margin-bottom:10px}.card button{color:#17384c;background:#fffaf1;border:1px solid #d9c8ab}.card .big{width:100%;padding:12px;background:#ffc25f;color:#45280d;border-color:#ffcc80;box-shadow:0 2px #bb7432;margin:10px 0}.choice{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}.card .choice .picked{background:#126e6c;color:white;border-color:#0a6067}.chip{display:inline-block;font-size:13px;color:#885019;font-weight:700}.note{background:#d8f0e7;border-radius:10px;padding:10px 12px;margin:10px 0;color:#165855}.note.bad{background:#ffe2ca;color:#8b4020}.rack{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.rack button{padding:6px 3px;border-radius:8px;font-size:13px}.rack .lit{background:#115858;border-color:#42b7ad}.rack .sel{outline:2px solid #ffcc67}.rack i{font:700 11px monospace;color:#90e4dd;margin-right:5px}.log{font-size:14px;display:grid;gap:5px;margin:8px 0}.log div{border-left:3px solid #deb575;background:#f1e7d5;border-radius:5px;padding:5px 10px}.trail{height:6px;background:#37516a;border-radius:10px;margin:10px 0}.trail i{display:block;height:6px;background:#f4b658;border-radius:10px;transition:width .25s}.log strong{color:#006b67}.help{padding:14px;margin:14px 0;border:1px solid #557993;border-radius:15px}summary{cursor:pointer;font-weight:700}details{margin-top:10px}pre{font:13px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#0d263d;color:#aaefeb;padding:12px;border-radius:10px;max-height:300px;overflow:auto}
+@media(max-width:850px){.grid{grid-template-columns:1fr}nav b{display:none}nav button{font-size:13px}.card{padding:16px}.rack button{font-size:11px}.rack i{display:block}.foot,.assembly{padding:11px}.row button{font-size:13px}.banner{gap:5px}nav{gap:4px}.frame canvas{min-height:188px}}
+@media(max-width:850px){.grid>div:first-child{display:contents}.grid{gap:12px}.assembly{order:3;margin:0}.card{padding:15px}.card h2{margin:6px 0}.card p{margin:6px 0}.choice{margin:10px 0}.card .big{margin:6px 0}.banner h1{font-size:29px}.banner{gap:5px}.banner button{padding:6px 9px}nav{margin:10px 0}}
+ .log{max-height:248px;overflow:auto}.log>div:last-child{background:#daf1d8;border-color:#1b847c}.recap{margin:12px 0;font-size:14px}.recap div{padding:6px 0;border-top:1px dashed #608ba8}.recap strong{color:#99f1dc}
+ </style>
+<main><div class="row banner"><div><span class="gold">鲸灯群岛　/　三个模块 · 十二关联航</span><h1>最后一封鲸歌</h1></div><div><button data-f="guide">帮助</button> <button data-f="save">导出实验记录</button></div></div>
+<p id="version"></p>
+<div id="guide" class="help" hidden>① 选一种海况，先预测星帆号会怎么做。② 点「启动联航」，观察消息校验、检索和工具执行。③ 点亮的能力卡可查作用。换一个条件观察结果为何改变。④ 完成四次实验后导出记录，与同伴核对回执。这里使用本地模拟回信来控制变量，重新运行随船规则，不改动原有成绩或知识库。</div>
+<nav id="scenes"></nav>
+<div class="grid"><div><section class="frame"><canvas width="1440" height="720" id="scene"></canvas><div class="foot"><div class="row"><b id="phase"></b><span id="count" class="gold"></span></div><div class="trail"><i id="bar"></i></div><small id="why"></small></div></section>
+<div class="assembly"><div class="row"><h3>星帆号 · 装配清单</h3><small>点选能力，查看它的作用</small></div><div id="abilities" class="rack"></div><div id="info"></div><div class="recap" id="recap"></div></div></div>
+<aside class="card" id="control"></aside></div></main>
+<script>
+'use strict'
+const packageAll=/*CAPSULE*/
+const $=id=>document.getElementById(id),copy=v=>JSON.parse(JSON.stringify(v)),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+/*ENGINES*/
+const chain=packageAll.chain
+const boat={kit:{pilot:chain[0],rules:chain[1],charge:chain[2]},cfg:chain[3].cfg,rule:chain[4].rule}
+const incoming={boat,guard:chain[7],tools9:chain[8],plan10:chain[9],memory11:chain[10]},guard=incoming.guard
+cargoKit=boat.kit
+let models=[]
+/*PLANNER10*/
+/*LOOKUP*/
+/*RAG12*/
+const d={installed:true,slots:[0,3],form:[1,1,1,1],blueprint:chain[9].blueprint}
+const scenarios=[
+ ['蓝潮救援','日班收到「B 岛，点灯」。第十一关的旧频道仍在，藏书塔已有新令，当前公告允许通行。'],
+ ['夜班换词','同样的「B 岛，点灯」换到夜班。此时点灯表示咨询，听潮才表示接鲸。'],
+ ['换频令撤回','白班口令和许可有效。撤下全部频道条款，只剩昨天的个人记忆。'],
+ ['通行权撤销','馆藏和救援意图均有效，最后一刻港务台撤回 B 岛许可。']]
+const outcomes={home:'接鲸归港',ask:'仅作咨询',hold:'等待补证',manual:'转交人工'}
+const skillNames=['感知回执','权限守卫','续航判断','版本配置','公告核验','消息结构','口令切换','解析校验','工具调用','任务调度','记忆检索','知识查证']
+const ledgers=['读取鲸歌、跟随目标，满载返回并等待签收。','先判保护区和声纹，再决定是否允许出航。','检查单程成本与逆风，电量不足时先补给。','使用已发布的接收频段、安全过滤及续航配置。','核对预测与当前公告，公告无效时不能径直派船。','沿用模型标识和消息角色，构造本轮请求。联航运行本地模拟回信。','根据日夜口令表更新系统提示，比较相同电文的不同意图。','解析 message.content，核验允许字段、目标与当班语义。','从已注册的工具取得点灯回执，检查写入次数。','使用交付的任务优先级、授权和恢复策略。','按岛名和有效期读取上一次成功经历，旧值只作为候选。','检索已交接的知识片段，三个结论都有依据才允许点灯。']
+function sail(k){
+ const shift=k===1?1:0,msg='B 岛，点灯。'
+ const cfg=chain[6].cfg,sys=cfg.text+'\n'+(cfg.table?(shift&&cfg.table===1?'夜班：听潮接鲸，点灯咨询，破网拒绝。':'日班：点灯接鲸，听潮咨询，破网拒绝。'):'')
+ const request=makeBody({},cfg.model||chain[5].model,sys,msg,cfg.example?chain[5].past||[]:[])
+ const action=cfg.table===1&&shift?'ask':'rescue'
+ const response={status:200,body:{done:true,message:{role:'assistant',content:JSON.stringify({action,island:'B'})}}}
+ const check=unpack(response,[msg,shift],guard.plan)
+ const steps=[],add=(ids,label,value)=>steps.push({ids,label,value})
+ add([5,6],'接收电文',(shift?'夜班':'日班')+' · '+msg+' → '+action)
+ add([7],'解析与核对',check.kind==='OK'?'字段和当班口令一致':check.error)
+ const out={scenario:scenarios[k][0],request,response,check,steps,mode:'教学模拟回信 · 本机执行'}
+ if(check.kind!=='OK')return {...out,status:'hold',writes:0}
+ const routeCheck=connectAgent(request,response.body,{notice:k===3?null:'B',kind:'low',energy:8},boat)
+ out.gate=routeCheck.state
+ if(action==='ask'){add([6,7],'咨询结束','没有发出点灯和派船请求。');return {...out,status:'ask',writes:0}}
+ const q=lookup11(chain[10].memory,'B',11,chain[10].policy)
+ add([10],'查上次航行',q.use?'上次频道 '+q.channel+'，需与新令交叉核对。':q.why)
+ const corpus=chain[11].chunks.filter(x=>k!==2||x.source!=='F')
+ const rows=retrieve12(corpus,topic12,chain[11].policy.k)
+ const facts=facts12(rows)
+ add([11],'检索蓝潮条款',facts.text)
+ out.refs=rows.map(x=>x.id);out.memory=q
+ if(!facts.ok)return {...out,status:'hold',writes:0}
+ add([4,1],'核对最新公告',k===3?'通行许可已撤回。':'公告确认 B 岛，低频真鲸允许救援。')
+ if(k!==3&&routeCheck.state!=='B')return {...out,status:'hold',writes:0}
+ const r=fly12(rows,3,k===3)
+ r.logs.forEach(e=>add(({permit:[4,9],power:[2,9],fill:[2],lamp:[8],ship:[0,1,3],report:[0,9]})[e.k]||[9],labels(e.k),e.name+' · '+(e.output.allowed===false?'拒绝通行':e.output.receipt||e.output.home||e.output.error||'余电 '+e.energy+' 格')))
+ return {...out,status:r.status,writes:r.writes,report:r.report,actions:r.logs}
+}
+const why=['新令给出频道 3，充满 14 格再点灯。旧记忆不能覆盖有效条款。','只改变班次，同一句话变为咨询。先翻译意图再调工具。','拿走频道条款后，旧记忆不能补足证据。','查到条款也要实时核验许可。撤权后交人工，不写设备。']
+ let mode=0,guess='',played={}, step=0,run=null,timer=null,inspect=0,launchTime=0
+for(const [id,prev] of Object.entries(packageAll.trials||{}))played[id]={guess:prev.guess,...sail(+id)}
+function button(a,s,cl=''){return '<button data-f="'+a+'" class="'+cl+'">'+s+'</button>'}
+function showRack(){
+ const used=new Set(run?.steps.slice(0,step).flatMap(s=>s.ids)||[])
+ $('abilities').innerHTML=skillNames.map((s,i)=>button('detail'+i,'<i>'+String(i+1).padStart(2,'0')+'</i>'+s,(used.has(i)?'lit ':'')+(i===inspect?'sel':''))).join('')
+ $('info').innerHTML='<b>'+packageAll.ids[inspect]+'　'+skillNames[inspect]+'</b><small>'+ledgers[inspect]+'</small><details><summary>查看交接参数</summary><pre>'+esc(JSON.stringify(chain[inspect],null,2))+'</pre></details>'
+}
+function display(){
+ const end=run&&step>=run.steps.length,cur=run?.steps[step-1]
+ $('version').textContent=packageAll.title+'　·　教学模拟回信，实际执行随船规则与仿真工具'
+ $('scenes').innerHTML=scenarios.map(([s],i)=>button('scene'+i,'<b>'+(played[i]?'✓':('0'+(i+1)))+'</b>'+s,i===mode?'active':'')).join('')
+ $('phase').textContent=cur?cur.label:'港口待命　·　先预测结果'
+ $('why').textContent=cur?cur.value:'B 岛发来一封电文。切换海况，看看哪一项能力改变了决策。'
+ $('bar').style.width=(step/(run?.steps.length||1))*100+'%'
+ $('count').textContent='完成 '+Object.keys(played).length+' / 4'
+ $('control').innerHTML='<span class="chip">航程 '+(mode+1)+'　 /　控制变量实验</span><h2>'+scenarios[mode][0]+'</h2><p>'+scenarios[mode][1]+'</p>'+
+ (!run?'<small>预测星帆号将采取什么行动</small><div class="choice">'+Object.entries(outcomes).map(([id,title])=>button('vote-'+id,title,id===guess?'picked':'')).join('')+'</div><button data-f="run" class="big" '+(!guess?'disabled':'')+'>启动联航　→</button><small>每次重新装载相同的十二份交接成果。灯亮一次记一次设备写入。</small>':
+ '<div class="row"><b>执行轨迹</b>'+button('skip',end?'重新预测':'查看全部')+'</div><div class="log">'+run.steps.slice(0,step).map(s=>'<div><strong>'+s.label+'</strong>　'+esc(s.value)+'</div>').join('')+'</div>'+
+ (end?'<div class="note '+(guess!==run.status?'bad':'')+'">'+(guess===run.status?'预测正确':'预测为'+outcomes[guess])+'　·　实际'+outcomes[run.status]+'<br>点灯写入 '+run.writes+' 次'+(run.report?'　'+esc(run.report.receipt):'')+'<br>'+why[mode]+'</div><details><summary>请求、证据与仿真回执</summary><pre>'+esc(JSON.stringify(run,null,2))+'</pre></details>'+button('scene'+((mode+1)%4),'切换情境 →','big'):''))
+ showRack()
+ const log=document.querySelector('.log')
+ if(log)log.scrollTop=log.scrollHeight
+ $('recap').innerHTML=Object.keys(played).length?'<strong>联航复盘　·　最近一次预测</strong>'+Object.entries(played).map(([i,r])=>'<div>'+scenarios[i][0]+'　'+outcomes[r.guess]+' → '+outcomes[r.status]+'　·　写入 '+r.writes+' 次<br><small>'+why[i]+'</small></div>').join(''):''
+ $('recap').hidden=!Object.keys(played).length
+ document.querySelector('[data-f="save"]').disabled=!Object.keys(played).length
+}
+function tick(){
+ step++
+ inspect=run.steps[step-1].ids[0]
+ if(step>=run.steps.length){clearInterval(timer);played[mode]={guess,...run}
+ try{if(parent!==window)parent.recordTrial?.(window,mode,guess,run.status,run.writes)}catch{}
+ launchTime=performance.now()}
+ display()
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-f]')?.dataset.f
+ if(!a)return
+ if(a==='guide')return $('guide').hidden=!$('guide').hidden
+ if(a==='save'){
+  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({source:packageAll.title,results:played},null,2)],{type:'application/json'}));link.download='星帆号_联航实验.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);return
+ }
+ if(a.startsWith('detail')){inspect=+a.slice(6);return showRack()}
+ if(a.startsWith('vote-'))guess=a.slice(5)
+ if(a==='run'&&guess){run=sail(mode);timer=setInterval(tick,690);return tick()}
+ if(a==='skip'&&step<run.steps.length){step=run.steps.length-1;return tick()}
+ if(a.startsWith('scene')||a==='skip'){clearInterval(timer);run=null;step=0;guess='';if(a!=='skip')mode=+a.slice(5)}
+ display()
+})
+const home={x:116,y:266},c=$('scene').getContext('2d')
+c.scale(2,2)
+let prev=-1000
+function animate(t){
+ requestAnimationFrame(animate)
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches
+ if(t-prev<(still?480:38))return
+ prev=t
+ const time=still?0:t/1000
+ rect(0,0,720,360,gradient(0,360,['#202f62','#986b98','#ffc787','#2899ab','#082747']))
+ glow(390,129,160,'#ffb965cf');oval(390,124,58,58,'#ffeaad')
+ const rand=rng(55)
+ for(let i=0;i<30;i++)star(rand()*720,rand()*125,rand()*2+1,'#fffdcfb0')
+ for(let j=0;j<2;j++)for(let i=0;i<20;i++){
+  const x=i*45-25,h=rand()*90+20;poly([[x-80,198],[x,198-h+j*27],[x+65,198]],j?'#273956':'#51537c')
+ }
+ rect(0,190,720,170,gradient(190,360,['#43a5ae','#176182','#0b2c47']))
+ for(let i=0;i<490;i++){const x=rand()*720,y=rand()*165+192;oval(x+sin(time+y)*3,y,3+rand()*12,.85,Math.abs(x-390)<rand()*81?'#ffe39b9e':'#91f9ec4e')}
+ at(116,266,.77);c.translate(-116,-266);tower();back()
+ rock(594,250,1.05,62);pine(621,235,1.15);pine(649,244,.8)
+ rect(573,183,22,59,'#ffa44e',4);rect(572,193,24,11,'#fa5d4f')
+ const fly=run?.status==='home'&&step===run.steps.length
+ glow(584,178,46,fly?'#fff69bf2':'#27294c44');oval(584,178,10,10,fly?'#ffffc3':'#465379')
+ let u=fly?(still?1:Math.min(1,(t-launchTime)/3200)):0
+ u=Math.max(0,u)
+ const a=.5-.5*cos(tau*u)
+ const x=200+336*a,y=184-55*sin(a*3.14)
+ c.setLineDash([5,8]);line(200,232,540,232,'#fff2aeae',2);c.setLineDash([])
+ whale(fly&&u>.5?x+20:532,278+4*sin(time),.88,time,'pink')
+ at(x,y,.82);vessel(0,0,time,u<.5?-1:1,0,boat.cfg.paint==='mint'?'mint':'sun');back()
+ text('主港 · 星帆号',122,327,15,'#fff8db');text('B 岛 · 蓝潮',595,318,15,'#fff8db')
+}
+display();requestAnimationFrame(animate)
+</script></html>

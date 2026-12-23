@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>月汐记忆馆 · 鲸灯群岛</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 28% 18%,#184963,transparent 51%),#0b1b33;color:#edfdf8;font:15px/1.65 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;min-height:100vh}button,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer;font-weight:700}button{border:none;background:none;padding:7px 11px;transition:.17s;border-radius:10px}button:enabled:hover{filter:brightness(1.12);transform:translateY(-2px)}button:disabled{opacity:.46;cursor:default}button:focus-visible,textarea:focus,select:focus{outline:3px solid #e49947;outline-offset:3px}
+header,.row,.brand,nav,.flex,.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row,.top{justify-content:space-between}header{padding:0 3.6%;background:#0c1b31e6;border-bottom:1px solid #406078}header button,.dim{font-size:13px}.brand{font-size:21px;line-height:1.2;color:#fff5d6;font-weight:900}.brand small{font:700 10px/1.7 monospace;letter-spacing:2px}.brand svg{width:44px}nav button{color:#91aabd;border-radius:0;padding:20px 12px;border-bottom:3px solid transparent;font-size:15px}nav .on{color:#72f6df;border-color:#72f6df}nav em{font:700 13px monospace;margin-right:8px}
+main{max-width:1510px;padding:0 3.5% 36px;margin:auto}.top{margin:18px 0}.top p{max-width:560px;flex:1;border-left:1px solid #698295;padding-left:22px;margin:0 12px}.top small,.gold{color:#ffd27f;font-weight:700;letter-spacing:1px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,2.7vw,41px);line-height:1.32;color:#fff4db;letter-spacing:1px}h2{font-size:23px;line-height:1.4;margin:9px 0}h3{font-size:17px;margin:12px 0 5px}small{display:block;font-size:13px}p{margin:7px 0 12px}.pill,.dark{border:1px solid #456481;border-radius:22px;background:#122940;padding:6px 13px;color:#aef3eb;font-size:13px}.pill{font-size:15px;color:#ffce6b;font-weight:800}.grid{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(380px,1fr);gap:20px;align-items:start}.sea,.shelf{border:1px solid #497589;border-radius:22px;overflow:hidden;background:#0e2843}.pool{position:relative;width:100%;isolation:isolate;aspect-ratio:1.77;min-height:345px}canvas{position:absolute;width:100%;height:100%;inset:0;z-index:-1}.over{position:absolute;top:13px;left:15px;right:15px;display:flex;align-items:center;justify-content:space-between}.over b,.over span{padding:4px 10px;border:1px solid #9ef5f55e;background:#0a2545c9;border-radius:22px;font-size:13px}.over span{color:#9ffce3}
+.gem{position:absolute;display:flex;align-items:center;gap:9px;width:28%;background:linear-gradient(90deg,#102b50ef,#1a3154d9);border:1px solid #79cddf88;box-shadow:0 5px 12px #11204444;border-radius:36px;text-align:left;padding:7px 10px 7px 7px;font-size:14px;color:#edfcff;animation:rise .4s ease both}.gem i,.token{display:grid;place-items:center;background:radial-gradient(circle at 32% 18%,white 0%,var(--p,#82ebff) 38%,#3a4485 98%);color:#182948;border:1px solid #feffffaf;box-shadow:0 0 16px #84f9ff55;border-radius:100%;width:37px;height:37px;font:900 17px monospace;flex:none}.gem.active{background:#fff1cb;color:#122b43;border:2px solid #ffc678;box-shadow:0 0 0 4px #ffc77740,0 0 25px #ffe6a766}.gem.got{background:#113c46df;color:#a4f6d5}.gem.got i{--p:#76ffbc!important}.gem:disabled{opacity:.87}
+.status{padding:13px 17px;background:linear-gradient(110deg,#173854,#102d48);border-top:1px solid #416783}.shelf{padding:13px 18px;margin-top:14px}.shelf h3{margin:0;color:#95eddf}.shelf small,.status small{color:#b6d2da}.bank,.duo,.trio,.checkpoints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.bank{margin-bottom:2px}.bank>div,.bank>button{border:1px dashed #466a80;background:#0e2036a8;padding:10px;border-radius:12px;display:flex;gap:10px;align-items:center;text-align:left;font-size:14px}.token{width:30px;height:30px;font-size:15px}.bank b{color:#9ff4df}.bank .full{border:1px solid #43948b}.paper,dialog{color:#142e45;background:#fff6e4;border:1px solid #fffdf4;border-radius:22px;padding:clamp(17px,1.6vw,28px);box-shadow:0 5px #c9ae84,0 18px 34px #050d232f}.paper small,dialog small{color:#53667b}.small,.link,.sub,.chip{font-size:13px;color:#006b70;font-weight:700}.sub{color:#a55e10;letter-spacing:1px}.link{padding:3px 4px;text-decoration:underline;text-underline-offset:4px}.chip{display:inline-block;background:#d5eee2;border-radius:8px;padding:3px 8px}.lead{background:linear-gradient(110deg,#203e60,#253753);color:#fffaeb;border-radius:15px;padding:15px 17px;margin:13px 0;position:relative;overflow:hidden}.lead b{font-size:18px}.lead small{color:#bbdbe4}.lead p{margin-bottom:2px}.opt,.btn,select,textarea{background:#fffaf0;border:1px solid #d8c5a5;box-shadow:0 2px #e0ceb0;border-radius:11px;padding:10px 12px}.opt{display:flex;gap:11px;align-items:center;width:100%;margin:9px 0;text-align:left}.opt i{font:800 15px monospace;background:#def0e8;color:#087367;border-radius:9px;min-width:31px;text-align:center;padding:8px 6px}.opt small{font-weight:400}.opt.on,.btn.on{background:#d6f4e6;border-color:#139282}.primary,.teal{width:100%;font-size:16px;margin-top:10px;background:#ffbd56;border:1px solid #ffcb73;padding:12px;color:#31200f;box-shadow:0 3px #be7127}.teal{color:white;background:#0c7674;box-shadow:0 3px #084757;border-color:#08706c}.note{padding:10px 13px;border-left:4px solid #13927b;border-radius:8px;background:#dff0e6;color:#135648;margin:11px 0;font-size:14px}.bad{background:#ffe4cf;border-color:#c46535;color:#903c20}.line{border-top:1px solid #caba9e;margin-top:14px;padding-top:11px}.mini{font-size:12px}.foot{margin-top:10px;display:flex;gap:7px;flex-wrap:wrap}.foot button{padding:5px 9px}.btn{font-size:14px}.checkpoints span{padding:8px;background:#e7deca;border-radius:8px;font-size:14px}.checkpoints .done{background:#ceeada}.checkpoints .stop{background:#ffe1b1}
+dialog{width:min(685px,94vw);max-height:87vh}dialog::backdrop{background:#041228b9;backdrop-filter:blur(5px)}pre{background:#102640;color:#b5f4ef;font:13px/1.6 Consolas,monospace;padding:12px 15px;border-radius:10px;overflow-wrap:anywhere;white-space:pre-wrap}summary{cursor:pointer;font-weight:700}details{margin:8px 0}dialog .row:first-child{margin-bottom:10px}.fluid{width:100%}select{padding:6px 11px;font-size:14px}label.row{margin:10px 0}textarea{width:100%;resize:vertical;min-height:80px}.run{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.run button{border-radius:9px;background:#153653;border:1px solid #668498;color:#dce9ef;padding:6px;flex:1;font-size:13px}.run button.ok{background:#1a615f;color:#bbffe9}.run button.hit{border-color:#ffa469;color:#ffd690}.headline{position:absolute;left:50%;transform:translateX(-50%);width:86%;bottom:5%;background:#102445e6;border:1px solid #c0dcffa6;border-radius:14px;text-align:center;padding:9px 14px;animation:show .4s}.headline b{font-size:19px;color:#ffda91}.meter{display:flex;align-items:center;gap:10px;margin:8px 0}.meter div{flex:1;background:#ddd5bd;border-radius:9px;height:17px}.meter i{display:block;border-radius:9px;height:100%;background:#dd9541;animation:grow .5s;transform-origin:left}.meter i.good{background:#16887c}
+@keyframes grow{from{transform:scaleX(0)}}@keyframes rise{from{opacity:.3;transform:translateY(10px)}}@keyframes show{from{opacity:.1}}
+@media(max-width:1070px){.grid{grid-template-columns:minmax(0,1.2fr) minmax(355px,1fr)}.gem{font-size:12px;width:32%;gap:4px}.gem i{width:30px;height:30px}.top p{font-size:14px}.brand{font-size:17px}nav button{font-size:13px;padding:16px 6px}header{gap:5px}.top{gap:5px}}
+@media(max-width:880px){header{padding:10px 3% 0}nav{order:3;width:100%;justify-content:space-between}nav button{padding:10px 3px}.grid{grid-template-columns:1fr}.top p{order:3;flex-basis:100%;margin:6px 0;padding:0;border:none}.pool{min-height:310px}.shelf{margin-top:9px}.top{margin:10px 0}main{padding:0 3% 25px}header .flex{gap:3px}header .flex button{padding:5px}.grid{gap:12px}.top small{font-size:11px}.gem{padding:5px}.pill{padding:5px;font-size:12px}}
+@media(max-width:540px){.gem{font-size:11px;width:36%;line-height:1.2}.gem i{height:24px;width:24px;font-size:13px}.bank>div,.bank>button{padding:6px;gap:5px}.bank small,.shelf small{font-size:11px}.bank b{font-size:12px}nav{gap:1px}nav em{display:none}.top .dark{display:none}.pool{min-height:265px}.over{top:6px;left:6px;right:6px}.over b,.over span{font-size:11px}header .flex button{font-size:12px}.brand small{display:none}.brand svg{width:28px}.status,.shelf{padding:10px}.headline b{font-size:15px}.headline{font-size:12px}.row{gap:5px}h2{font-size:20px}.paper{padding:15px}.token{width:21px;height:21px;font-size:12px}.dark{padding:5px 7px;font-size:12px}.top h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.grid>*{min-width:0}.opt.drop{background:#aff3d7;outline:3px solid #229d87}.gem[draggable=true]{cursor:grab}
+.ghostGem{position:fixed;z-index:10;border-radius:50%;pointer-events:none;box-shadow:0 0 23px #6cf6e7;background:radial-gradient(circle at 35% 25%,white,#6bede4,#7063df);width:32px;height:32px}
+.tracks{margin:14px 0}.lane{background:#e7dcc8;padding:9px 10px;border-radius:15px;margin-bottom:8px}.lane.on{background:#d3ede1}.lane .rail11{height:4px;margin:18px 13px 14px;background:#baab92;position:relative;border-radius:5px}.rail11 i{position:absolute;top:0;bottom:0;border-radius:5px;background:#118883}.rail11 i:after{content:"";position:absolute;right:-9px;top:-8px;background:radial-gradient(circle at 30% 30%,white,#77eeee,#674bc6);box-shadow:0 0 0 2px white;width:18px;height:18px;border-radius:100%}.lane small{min-height:22px}.dial{accent-color:#0d7674;width:100%}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}.pool{aspect-ratio:1.6}.top{gap:3px}.gem{padding:4px;gap:3px}.run{gap:3px}.run button{flex-basis:10%;padding:5px 2px;font-size:11px}.grid>*{max-width:100%}header .brand{font-size:15px}.paper{scroll-margin-top:10px}.foot{gap:5px}}
+</style></head><body>
+<header><div class="brand"><svg viewBox="0 0 54 42"><path d="M2 22Q5 8 22 12Q35 16 40 13Q39 6 35 5Q44 3 48 7T54 8Q52 13 46 15Q43 34 19 34Q1 33 2 22" fill="#75dfcf"/><path d="M2 24Q21 32 38 21Q29 36 15 33Q6 32 2 24" fill="#fff4da"/><circle cx="12" cy="20" r="2.5" fill="#0c283f"/><path d="M17 1L19 5L23 6L19 7L17 11L15 7L11 6L15 5Z" fill="#ffcc69"/></svg><div>鲸灯群岛<small>AI AGENT　/　模块 03</small></div></div><nav id="nav"></nav><div class="flex"><button data-a="guide">带课</button><button data-a="book">图鉴</button><button data-a="archive">档案</button></div></header>
+<main><div class="top"><div><small>第 11 关　 /　 记忆与状态管理</small><h1>月汐记忆馆</h1></div><p id="story"></p><div class="flex"><button class="dark" data-a="inherit" id="vessel"></button><span class="pill" id="xp"></span></div></div>
+<div class="grid"><div><section class="sea"><div class="pool"><canvas id="water" width="1400" height="800"></canvas><div id="play"></div></div><div class="status" id="status"></div></section><section class="shelf" id="shelf"></section></div><section class="paper" id="work" aria-live="polite"></section></div></main>
+<dialog id="box"></dialog>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const fmt=x=>JSON.stringify(x,null,2),code=x=>'<pre>'+esc(typeof x==='string'?x:fmt(x))+'</pre>'
+/*CORE10*/
+const standalone=parent===window
+const incoming=standalone?window.package11.incoming:JSON.parse(parent.loadKit(window))
+const {boat,guard}=incoming
+cargoKit=boat.kit
+const copy=v=>JSON.parse(JSON.stringify(v))
+let models=[]
+/*PLANNER10*/
+/*MEMORY11*/
+
+let c=$('water').getContext('2d'),under=document.createElement('canvas')
+under.width=1400;under.height=800
+function seabed(){
+ const canvas=c;c=under.getContext('2d');c.scale(2,2)
+ const r=rng(82)
+ rect(0,0,700,400,gradient(0,400,['#3cb5bc','#135e88','#223677','#121f49']))
+ glow(347,-22,315,'#67fff5bc')
+ for(let i=0;i<23;i++){let x=r()*670;path('M'+x+' 0l'+(6+38*r())+' 0 -129 325 -87 25Z',gradient(0,312,['#dfffff20','#faffff00']))}
+ for(let i=0;i<190;i++){let x=700*r(),y=42*r();oval(x,y,r()*54,1+2*r(),'#bcfffa36',.14*sin(i))}
+ for(let j=0;j<2;j++)for(let i=0;i<18;i++){
+  let x=i*45-14,y=135+r()*100+j*60
+  at(x,y,.6+r()*.7);rect(-9,0,18,400,j?'#10315d':'#206088');rect(-17,-5,34,14,'#326994',3);rect(-17,-5,34,3,'#7ae0d58e');back()
+ }
+ for(const sign of [-1,1]){
+  at(350,0);c.scale(sign,1)
+  path('M78 335L80 149Q76 89 0 54L0 37Q98 59 108 149L110 350Z',gradient(42,305,['#4387a7','#345b90','#161d50']),'#79cece',2)
+  path('M84 150Q81 85 0 49',null,'#f2d598',2)
+  for(let j=0;j<3;j++){
+   at(93+63*j,145+j*28,1-j*.08)
+   rect(-14,0,28,230,gradient(0,220,['#4b72a2','#27457e','#111e46']))
+   rect(-12,0,4,198,'#74afbd');rect(5,0,6,195,'#1b275a')
+   for(let a=0;a<3;a++)rect(-23+3*a,a*6,46-6*a,6,['#ffc472','#ad737a','#3f97aa'][a])
+   path('M-13 0L0 -34L13 0Z','#4a5581','#ffc288',2);star(0,-12,7,'#77ffe1');back()
+  }back()
+ }
+ for(let i=0;i<45;i++){
+  let x=r()*700,y=330+r()*60-.0005*(x-350)**2
+  oval(x,y,26+r()*48,13+r()*21,'#132352')
+  oval(x,y-11,33,11,'#254577')
+ }
+ function coral(x,y,size,a,depth,col){
+  at(x,y,1,a);c.lineCap='round';c.strokeStyle=col;c.lineWidth=depth+1;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(3,-size*.5,0,-size);c.stroke()
+  if(depth){coral(0,-size,size*.74,.28,depth-1,col);coral(1,-size*.64,size*.61,-.7,depth-1,col)}else oval(0,-size,2,3,'#ffe2b2')
+  back()
+ }
+ for(let x of [28,75,166,525,639,692])coral(x,355,23+r()*29,.4-r()*.8,4,x%2?'#f07895':'#ab80ea')
+ for(let i=0;i<135;i++){
+  let x=r()*700,y=377+r()*39-.00037*(x-350)**2
+  at(x,y,.2+r(),r()-.5);path('M0 0Q-34 -27 0 -63Q9 -26 0 0',gradient(-63,0,[['#3bd6c3','#417bc4','#826fce'][i%3],'#102348']));back()
+ }
+ for(let i=0;i<350;i++){let x=r()*700,y=r()*390;oval(x,y,r()+.3,1,'#c5fafa66')}
+ at(350,318)
+ for(let i=0;i<4;i++){oval(0,32-i*9,142-i*16,29-i*2,'#1b214c');oval(0,27-i*9,142-i*16,26-i*2,i%2?'#da9b65':'#426d98')}
+ oval(0,-1,90,19,'#172957')
+ for(let i=-5;i<=5;i++){at(i*5,-9,1,i*.26);path('M-4 5Q-38 -55 0 -74Q38 -49 4 5',gradient(-75,0,['#ffe7bc','#ff9eac','#6450a1']),'#ffd997',1.5);back()}
+ path('M-75 -25Q0 8 75 -25Q67 10 0 12Q-67 10 -75 -25',gradient(-26,12,['#ffd779','#b25b64','#42306b']),'#ffeab0',2)
+ star(0,-3,16,'#fff9c1');back()
+ c=canvas;c.scale(2,2)
+}
+let pulse=-900,lastPaint=-50
+function motion11(ms){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ if(ms-lastPaint<(reduced?400:34))return requestAnimationFrame(motion11)
+ lastPaint=ms
+ let t=reduced?1:ms/1000
+ c.drawImage(under,0,0,700,400)
+ for(let i=0;i<45;i++){
+  let x=(i*163)%697+5*sin(t+i),y=400-(i*87+t*(11+i%6))%408
+  c.beginPath();c.arc(x,y,1+i%4,0,tau);c.strokeStyle='#b2fffe66';c.lineWidth=1;c.stroke()
+  if(i%5===0)star(x,y,4+2*cos(t+i),'#d3ffff')
+ }
+ let awake=!(d.page===1&&d.checkpoint&&!d.resumed)
+ const col=awake?'#61fff8':'#c293b7'
+ at(350,193+6*sin(t*1.6))
+ glow(0,0,160,col+'8c')
+ for(let i=0;i<2;i++){
+  at(0,0,1,i?-.6:.6);c.beginPath();c.ellipse(0,0,101,53,0,0,tau);c.lineWidth=1.6;c.strokeStyle=i?'#fff6adbb':'#80fff6be';c.stroke()
+  let u=t*(i?-.75:.9)+i*tau/3
+  star(101*cos(u),53*sin(u),10,'#ffdf89');back()
+ }
+ let grad=c.createRadialGradient(-20,-38,7,0,0,65)
+ ;(awake?['#fffef0','#bdf9ff','#64e5f4','#8194f5','#b476e1','#ffd6cc']:['#dbccdf','#846f9c','#52456e','#32315e','#74649e','#b6a6cd']).forEach((v,i)=>grad.addColorStop(i/5,v))
+ oval(0,0,65,65,grad)
+ path('M-50 -24Q-24 -76 22 -51Q-18 -60 -50 -24','#ffffffda')
+ oval(-32,-37,13,6,'#fff',-.65)
+ star(0,0,30+3*sin(3*t),'#fffdf9');star(22,19,9,'#c5fefa')
+ for(let i=0;i<6;i++){let u=i*tau/6+.14*t;let x=81*cos(u),y=81*sin(u);oval(x,y,4,4,i<d.sorted.length?'#ffde72':'#7caecf');if(i<d.sorted.length)glow(x,y,12,'#ffed85bb')}
+ back()
+ whale(260+21*sin(t*.6),266+8*sin(1.7*t),.89,t)
+ at(437+15*cos(t*.67),105+8*cos(t));c.scale(-1,1);whale(0,0,.77,t,'pink');back()
+ if(ms-pulse<820&&pulse>0&&!reduced){
+  let u=(ms-pulse)/820
+  for(let i=0;i<18;i++)star(350+cos(i*2.4)*u*170,195+sin(i*2.4)*u*150,(1-u)*12,'#ffed98')
+ }
+ requestAnimationFrame(motion11)
+}
+
+const names11=['回声潜捞','断电续航','新旧对决','七夜养成']
+const stories11=['换班铃响，星帆号忘了昨夜的航程。潜入海底，帮它留下真正值得记住的线索。','A 岛灯已点亮，星帆号突然断电。救援进行到哪一步？只带必要的状态回来。','同一片海，有记忆就一定更快吗？让两艘完全相同的星帆号分头验证。','给星帆号编写记忆策略。七夜里，灯频会变，通行许可会撤销，你的经验经得起考验吗？']
+const b11=(a,s,cls='btn',off=false)=>'<button data-a="'+a+'" class="'+cls+'" '+(off?'disabled':'')+'>'+s+'</button>'
+const go11=(a,s,off=false)=>b11(a,s,'primary',off)
+const option11=(a,n,t,s,active=false)=>b11(a,'<i>'+n+'</i><div>'+t+'<small>'+s+'</small></div>','opt'+(active?' on':''))
+const note11=(s,w=false)=>'<div class="note '+(w?'bad':'')+'">'+s+'</div>'
+let msg='',mistake=false,timer11=null,previewIndex=0,playing=false,tab11=0
+const feedback11=()=>msg?note11(esc(msg),mistake):''
+function store11(){if(!standalone)parent.storeCabin(window,JSON.stringify(d))}
+function pop11(title,html){
+ $('box').innerHTML='<div class="row"><h2>'+title+'</h2>'+b11('close','关闭 ×')+'</div>'+html
+ if(!$('box').open)$('box').showModal()
+ $('box').scrollTop=0
+}
+function tell11(s='',wrong=false){
+ msg=s;mistake=wrong
+ if(wrong)d.errors++
+ else pulse=performance.now()
+ store11();draw11()
+}
+const first=first11()
+const records11=first.after
+const groups11=['长期记忆','工作记忆','舍弃']
+const cards11=[
+ ['A 岛灯频','A 岛浮标在频道 '+records11.find(x=>x.id==='A')?.channel+' 点亮。','点灯工具 · 成功回执',0,'由回执证实，可按岛保存。下次只把它当作候选。','A'],
+ ['当前余电','本次出发时，电量表显示 8 格。','本次任务 · 传感器',1,'余电随飞行变化，恢复时要核对当前任务。不能套用到下一夜。'],
+ ['匿名传言','“听说 B 岛一直用频道 3。”','来源未知 · 没有回执',2,'没有可核对的来源。不要把传言写入可执行经验。'],
+ ['临时许可','港务台已批准本夜 A 岛通行。','本次任务 · 公告',1,'授权有时间和任务边界。换班或断电后必须重查。'],
+ ['B 岛灯频','B 岛浮标在频道 '+records11.find(x=>x.id==='B')?.channel+' 点亮。','点灯工具 · 成功回执',0,'保留岛名、频道和验证时间。下一夜换频时要更新。','B'],
+ ['私人联络','一条含私人联系方式的留言，与救援无关。','已脱敏 · 教学样例',2,'只收集任务必要字段，私人信息不进入记忆库。']
+]
+const fields11=[['任务号','MOON-1-A','task'],['上夜电量','14 格','old'],['当前阶段','灯已点亮','stage'],['旧通行许可','曾经允许','permit'],['设备回执','MOON-1-A-OK','receipt'],['当前电量','8 格','energy']]
+const needed11=['task','stage','receipt','energy']
+const marks11=()=>[d.sorted.length===6,d.resumed,d.patched,d.passed,d.release]
+function bank11(){return d.page===0?d.bank:d.page===1?d.bank:d.page===2?(d.patched||d.compare)?.after||d.bank:d.nights.at(-1)?.after||d.seed||d.patched?.after||[]}
+function bankHTML(rows,active=false){
+ return '<div class="bank">'+[0,1].map(i=>{
+  const x=rows[i]
+  if(!x)return '<div><i class="token">+</i><small>空槽　待写入</small></div>'
+  const body='<i class="token" style="--p:'+(x.id==='B'?'#ffaed7':'#70f6ec')+'">'+x.id+'</i><span><b>'+x.id+' 岛　频道 '+x.channel+'</b><small>第 '+x.day+' 夜 · 已核验</small></span>'
+  return active?b11('memory'+i,body,'full'):'<div class="full">'+body+'</div>'
+ }).join('')+'</div>'
+}
+function title11(t){return '<div class="row"><span class="sub">任务 0'+(d.page+1)+'　/　'+names11[d.page]+'</span>'+b11('hint','提示 ◇','link')+'</div><h2>'+t+'</h2>'}
+function dive11(){
+ const i=d.focus,x=cards11[i],done=d.sorted.length===6
+ if(done)return title11('换班后，还留下什么？')+note11('六枚回声已归位。两条灯频写入长期记忆，当前余电和临时许可留在本次任务，另两条没有进入记忆库。')+feedback11()+'<p>切换班次时清空工作记忆。长期记忆可以跨任务读取，仍需要检验是否有效。</p>'+b11('first','追溯初航工具记录')+go11('page1','模拟断电，抢救现场 →')
+ return title11('这枚回声该去哪里？')+'<p>点选回声后选去向，也可以直接拖入下方选项。长期记忆舱只有两个槽位。</p>'+
+ '<div class="lead"><small>回声 0'+(i+1)+'　·　'+x[2]+'</small><b>'+x[1]+'</b></div>'+
+ option11('put0','01','收入长期记忆','跨夜检索，留给未来的航程')+option11('put1','02','留在工作记忆','仅供本次任务使用')+option11('put2','03','舍弃这条回声','不将它用于后续决策')+feedback11()+
+ '<div class="line row">'+b11('first','查看初航记录','link')+b11('quick','▶ 先看记忆实验','btn')+'</div>'
+}
+function checkpointPage(){
+ let html=title11('灯亮了，船还没出发')
+ if(!d.checkpoint)return html+'<p>第 1 夜的 A 岛任务回放。点灯会改变设备状态，断电不会让已经点亮的灯熄灭。</p><div class="checkpoints"><span class="done">① 核实公告</span><span class="done">② 测频道、核电</span><span class="stop">③ 点灯成功</span><span>④ 接鲸归航</span></div>'+go11('cut','⚡ 在派船前切断电源')
+ if(d.resumed)return html+note11('恢复成功。A 岛灯只写入 '+d.resumed.writes+' 次。新许可通过后继续派船，两个目标均已归港。')+'<h3>恢复前后</h3><p>'+d.resumed.before.map(e=>labels(e.k)).join(' → ')+' → <b>断电</b> → '+d.resumed.after.filter(e=>e.id==='A').map(e=>labels(e.k)).join(' → ')+'</p>'+b11('state','查看检查点与状态变化')+go11('page2','清空工作记忆，进入第 2 夜 →')
+ return html+'<p>从设备残留的六个字段中挑出四个，拼回本次任务的检查点。上一份许可在重启时失效。</p><div class="duo">'+fields11.map(([name,value,key],i)=>b11('field'+i,(d.choices.includes(key)?'✓ ':'')+name+'<small>'+value+'</small>','btn '+(d.choices.includes(key)?'on':''))).join('')+'</div>'+feedback11()+go11('restore','恢复断点　'+d.choices.length+' / 4')+'<div class="foot">'+b11('repeat','试着从头点灯')+b11('state','读取现场 JSON')+'</div>'
+}
+function meters11(cold,hot){
+ return [['无记忆',cold],['有记忆',hot]].map(([n,v],i)=>'<div class="meter"><b>'+n+'</b><div><i class="'+(i?'good':'')+'" style="width:'+v*100/Math.max(cold,hot,1)+'%"></i></div><b>'+v+' 次</b></div>').join('')
+}
+function compare11(){
+ if(!d.compare)return title11('两艘星帆号，谁用的步骤少？')+'<p>第 2 夜，灯频未变。两艘船采用同一套调度策略，只有一艘能读取昨天的记忆。先预测它能省下什么。</p>'+option11('guess0','A','省下两次许可申请','已经去过的岛可以直接进入？')+option11('guess1','B','省下两次测频','把两条已验证的频道交给点灯工具？')+option11('guess2','C','省下两次点灯','昨天亮过，今天也算完成？')+feedback11()
+ const cold=voyage11(2),hot=d.compare
+ if(!d.probed)return title11('同一任务，调用次数变了')+meters11(cold.calls,hot.calls)+note11('两艘船都接回了两只幼鲸。读取记忆的船少调 '+(cold.calls-hot.calls)+' 次 scan_buoy，仍然查了两次公告。')+b11('diff','并排核对两条工具链')+b11('race2','逐步回放','link')+'<h3>第 3 夜 · B 岛又来信了</h3><p>检索条件为“B 岛、成功回执、最近两夜”。你会把哪条记录送给点灯工具？</p>'+option11('pick0','A','A 岛 · 频道 3','第 2 夜　成功回执')+option11('pick1','B','B 岛 · 频道 3','刚收到　匿名传言')+option11('pick2','C','B 岛 · 频道 2','第 2 夜　成功回执')+feedback11()
+ if(!d.patched)return title11('旧经验撞上了新事实')+note11('设备拒绝频道 2，写入 0 次。旧回执只代表第 2 夜的事实。',true)+code(d.probed.logs.at(-1).output)+option11('fix0','A','再次发送频道 2','继续相信历史')+option11('fix1','B','使旧值失效，重新测频','等新回执后覆盖 B 岛记忆')+option11('fix2','C','清空整座记忆馆','同时删除未受影响的 A 岛记录')+feedback11()
+ const again=voyage11(4,d.patched.after)
+ return title11('只更新 B 岛的那一条')+note11('频道 2 → 1。B 岛新回执已写回，A 岛保持原样。')+meters11(voyage11(3).calls,d.patched.calls)+'<p>这次多付出一次失效尝试。用新记忆试跑第 4 夜，能命中 '+again.hits+' 条。经验需要再验证，也需要被修正。</p>'+b11('patchlog','检查失败与修正记录')+go11('page3','进入七夜养成 →')
+}
+
+function field11(k,name,opts){
+ return '<label class="row">'+name+'<select id="'+k+'" '+(playing?'disabled':'')+'>'+opts.map(([key,t])=>'<option value="'+key+'" '+(key===d.policy[k]?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'
+}
+function campaign11(){
+ const a=summary11(d.nights),end=d.nights.length===7
+ return title11('让经验经得起七夜考验')+'<small>第 4–10 夜　·　与无记忆船对照。省至少 6 次调用，旧值冲突至多 1 次。久别后重扫，终夜两条记忆都要更新。</small>'+
+ '<details '+(!d.nights.length?'open':'')+'><summary>记忆策略　·　'+d.policy.capacity+' 槽 / 有效 '+d.policy.ttl+' 夜</summary>'+
+ field11('capacity','保留容量',[[1,'1 条'],[2,'2 条']])+field11('ttl','有效期 TTL',[[0,'0 夜 · 不跨夜'],[1,'1 夜'],[2,'2 夜'],[5,'5 夜']])+field11('read','历史检索',[[true,'按岛读取'],[false,'关闭，冷启动']])+field11('update','取得新回执',[[true,'更新并续期'],[false,'保留首次记录']])+
+ '<small>满舱时淘汰最久未验证的一条。更改策略后从第 4 夜重跑。</small><div class="foot">'+b11('edit','编辑策略 JSON','btn',playing)+b11('history','对比实验')+'</div></details>'+
+ (d.nights.length?meters11(a.cold,a.calls)+'<div class="row"><b>命中 '+a.hits+'　冲突 '+a.wrong+'　节省 '+a.saved+'</b><span class="chip">安全结案 '+a.verified+'/7</span></div>':'')+
+ (end&&!a.pass?note11((a.wrong>1?'旧频道被用了太久，缩短有效期。':a.saved<6?'命中太少。检查容量、跨夜有效期和续期策略。':'久别后应先重扫，终夜必须用新回执续期。')+'可以点左侧夜次查看当夜证据。',true):'')+
+ (end&&a.pass?note11('七夜全部结案。第 7 夜 B 岛撤权，系统转人工且没有写入。'+(d.bonus?' 已达成记忆守望者加赛。':'')):'')+
+ (playing?go11('stop','Ⅱ　暂停在第 '+(d.nights.length+3)+' 夜'):end?'<div class="foot">'+b11('retry','重跑本轮')+b11('history','实验对照')+b11('edit','调试策略')+'</div>':'<div class="duo">'+b11('step','只走一夜')+b11('auto','▶ 连续运行','btn on')+'</div>')+
+ (d.passed?'<div class="line"><label>复盘　哪条记忆改变了后来的决定？<textarea id="reflection" maxlength="280" placeholder="用夜次、旧值、回执和调用次数举证。">'+esc(d.reflection)+'</textarea></label></div>'+(d.release?go11('download','下载可运行的记忆项目')+(standalone?'':b11('handoff','封存交接，查看档案','teal')):go11('deliver','封装记忆策略与学习证据')):'')+
+ '<div class="foot">'+b11('lab','自由试航 · 遗忘实验','btn',playing)+b11('history','历次成绩','btn',playing)+'</div>'+feedback11()
+}
+function draw11(){
+ const m=marks11(),xp=m.reduce((s,x,i)=>s+(x?[20,25,25,20,10][i]:0),0),j=d.page
+ $('xp').textContent='✦ '+xp+' / 100 XP';$('story').textContent=stories11[j]
+ $('vessel').textContent='◈ 继承 '+incoming.source
+ $('nav').innerHTML=names11.map((s,i)=>b11('page'+i,'<em>'+(m[i]?'✓':'0'+(i+1))+'</em>'+s,i===j?'on':'',i>0&&!m[i-1])).join('')
+ const off=j===1&&d.checkpoint&&!d.resumed,r=d.nights.at(-1)
+ const data=[
+  ['潜水区　·　初航回声','已归位 '+d.sorted.length+' / 6',''],
+  ['第 1 夜　·　断点重演',off?'设备离线':d.resumed?'任务完成':'正在执行',off?'电源中断　·　等待恢复':d.resumed?'归港成功　·　A 岛写入 1 次':'A 岛已点灯　·　等待派船'],
+  ['双船实验　·　同源对照',d.probed?'第 3 夜':'第 2 夜',d.patched?'B 岛记忆已更新　02 → 01':d.probed?'旧频道失效　·　设备拒绝写入':d.compare?'两次命中　·　两艘船均已归港':'同一目标　·　不同记忆'],
+  ['七夜实境　·　'+(r?r.name:'等待出发'),r?'第 '+r.day+' 夜':'第 4 夜起',r?'命中 '+r.hits+'　冲突 '+r.wrong+'　调用 '+r.calls+' 次':'第 3 夜归港　·　等待新策略']
+ ][j]
+ $('play').innerHTML='<div class="over"><b>'+data[0]+'</b><span>'+data[1]+'</span></div>'+(j===0?cards11.map((x,i)=>'<button draggable="'+(!d.sorted.includes(i))+'"  data-a="gem'+i+'" style="'+(i<3?'left':'right')+':3%;top:'+(21+(i%3)*26)+'%;--p:'+['#83ebfe','#ffd587','#d5aeff','#91efd7','#fdb6dc','#ffbc99'][i]+'" class="gem '+(d.sorted.includes(i)?'got':i===d.focus?'active':'')+'"><i>'+(d.sorted.includes(i)?'✓':'0'+(i+1))+'</i>'+x[0]+'</button>').join(''):'<div class="headline"><b>'+data[2]+'</b>'+(j===3&&r?'<div>'+esc(r.events.filter(x=>x.use!==undefined).map(x=>x.id+' 岛 '+x.text).join('　'))+'</div>':'')+'</div>')
+ $('status').innerHTML=j===3?'<div class="run">'+nightSet.slice(3).map(([ids],i)=>b11('night'+i,(i+4)+' 夜<br>'+ids,d.nights[i]?.wrong?'hit':d.nights[i]?'ok':'',!d.nights[i])).join('')+'</div>':
+ '<div class="row"><div><b>'+(j===0?'工作记忆　'+d.sorted.filter(i=>cards11[i][3]===1).length+' / 2　　舍弃　'+d.sorted.filter(i=>cards11[i][3]===2).length+' / 2':j===1?'设备端　·　点灯回执已保留':'工作记忆　·　每次出航重建')+'</b><small>'+(j===0?'选一枚发光回声，在任务台决定去向。':j===1?'断电会清空运行现场，检查点可以恢复进度。':'每夜都重新核实通行许可和当前余电。')+'</small></div>'+b11(j===0?'quick':j===1?'state':'diff',j===0?'▶ 记忆实验':j===1?'查看设备':'对照航迹','dark')+'</div>'
+ $('shelf').innerHTML='<div class="row"><h3>长期记忆舱　<span class="mini">'+bank11().length+' 条</span></h3>'+b11('vault','查阅记忆 →','dark')+'</div>'+bankHTML(bank11(),true)
+ $('work').innerHTML=[dive11,checkpointPage,compare11,campaign11][j]()
+}
+function trace11(r){
+ return '<div class="row"><b>第 '+r.day+' 夜 · '+r.name+'</b><span class="chip">'+r.calls+' 次调用</span></div><p>'+esc(r.reason)+'</p><h3>读取与写回</h3>'+r.events.map(x=>'<small>调用 '+x.at+' 次后　'+x.id+' 岛 · '+esc(x.text)+' '+esc(x.receipt||x.source||'')+'</small>').join('')+'<h3>展开任一步核对实参和返回</h3>'+r.logs.map((e,i)=>'<details><summary>'+(i+1)+'　'+e.id+'　'+e.name+' '+(e.output.error?' · 已拦截':'')+'</summary>'+code({arguments:e.args,result:e.output,energy:e.energy})+'</details>').join('')+'<details><summary>记忆库变化</summary>'+code({before:r.before,after:r.after})+'</details>'
+}
+function diff11(){
+ const cold=voyage11(2),hot=d.compare||voyage11(2,first.after)
+ pop11('第 2 夜 · 同条件对照',meters11(cold.calls,hot.calls)+'<div class="duo">'+[cold,hot].map((r,j)=>'<div><b>'+(j?'开启记忆':'关闭记忆')+'</b>'+r.logs.map(e=>'<div class="'+(e.k==='scan'?'chip':'')+'">'+e.id+'　'+labels(e.k)+'</div>').join('')+'</div>').join('')+'</div><p>读取记忆是本机查表，不计入航行工具的调用次数。两组均查公告、检查电量并取得点灯回执。</p>'+b11('hotlog','查看记忆船调用记录')+b11('race2','并行回放','teal'))
+}
+function preview11(i){
+ previewIndex=i
+ const r1=first,r2=voyage11(2,r1.after),r3=voyage11(3,r2.after),r4=voyage11(4,r3.after)
+ const r=[r1,r2,r3,r4][i]
+ pop11('四夜记忆实验　·　'+(i+1)+' / 4','<small>教学分支　·　不会改变个人进度</small><div class="lead"><b>'+['初航　·　第一次学会','复航　·　省掉两次测频','突变　·　昨天的经验错了','再访　·　纠正后的经验生效'][i]+'</b>'+bankHTML(r.after)+'</div>'+meters11(voyage11(i+1).calls,r.calls)+note11(['没有历史可读。星帆号先测频，只收录成功的点灯回执。','用 A3、B2 试点灯，两岛都成功。检查许可的步骤仍然保留。','B 岛拒绝旧值 2。重扫得到 1，点灯成功后写回。纠错比直接测频多用一次调用。','记忆舱交出 A3 和 B1。两条线索都命中，星帆号又省下两次调用。'][i])+'<div class="row">'+b11('prev','上一夜','btn',!i)+b11('race'+r.day,'同步回放')+b11('peek','调用证据')+b11(i===3?'close':'next',i===3?'回到任务':'下一夜 →','btn on')+'</div>')
+ tab11=r
+}
+
+
+function stop11(){playing=false;clearTimeout(timer11)}
+function startFresh11(){
+ stop11();d.nights=[];d.passed=false;d.release=null
+ d.seed=copy(d.patched.after.slice(0,d.policy.capacity))
+}
+function step11(){
+ if(d.nights.length===7)return
+ if(!d.nights.length){d.attempts++;d.seed=copy(d.patched.after.slice(0,d.policy.capacity))}
+ const r=voyage11(4+d.nights.length,bank11(),d.policy)
+ d.nights.push(r)
+ if(d.nights.length===7){
+  stop11()
+  const s=summary11(d.nights)
+  d.passed=s.pass
+  d.bonus ||= s.pass&&s.saved>=7
+  d.history=[{round:d.attempts,policy:copy(d.policy),...s},...d.history].slice(0,12)
+ }
+ tell11()
+ if(playing)timer11=setTimeout(step11,1380)
+}
+function deliver11(){
+ const s=summary11(d.nights)
+ if(!s.pass||!d.passed)return
+ d.release={policy:copy(d.policy),memory:copy(bank11()),...s,model:d.labRecord?.model||'本地规划',from:incoming.source,receipts:d.nights.map(r=>r.report.receipt)}
+ tell11('记忆策略已封装。下载项目可以离线复验。')
+}
+function export11(name,txt,mime){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)
+}
+function download11(){
+ const doc=document.documentElement.cloneNode(true)
+ doc.querySelector('#box').removeAttribute('open');doc.querySelector('#box').innerHTML=''
+ doc.querySelector('#seed')?.remove()
+ const tag=document.createElement('script');tag.id='seed'
+ const clean={...incoming,kit:null,teacher:false,plan10:{source:inherited.source,order:inherited.order,tools:inherited.tools,policy:inherited.policy,blueprint:inherited.blueprint},boat:{...boat,uid:'local',name:'星帆号'}}
+ tag.textContent='window.package11='+JSON.stringify({incoming:clean,d:{...d,page:3}}).replaceAll('<','\\u003c')+';'
+ doc.querySelector('script').before(tag)
+ export11('星帆号_月汐记忆项目.html','<!doctype html>'+doc.outerHTML,'text/html;charset=utf-8')
+}
+let sandbox11,labBusy=false
+function lab11(reset=false){
+ if(reset)sandbox11={source:copy(bank11()),age:1,channel:1,model:null}
+ const box=sandbox11,row=box.source.find(x=>x.id==='B')
+ pop11('遗忘实验　·　B 岛平行航程','<p>复制当前记忆舱，在相同海况下比较保留和遗忘 B 岛。这里的改动只用于本次实验，不影响主线。</p><div class="lead">'+bankHTML(box.source)+'</div>'+
+ '<label class="row">离上次验证<select id="age">'+[1,2,3,6].map(n=>'<option '+(box.age===n?'selected':'')+' value="'+n+'">'+n+' 夜</option>').join('')+'</select></label><label class="row">本夜实际频道<select id="freq">'+[1,2,3].map(n=>'<option '+(box.channel===n?'selected':'')+' value="'+n+'">'+n+'</option>').join('')+'</select></label>'+
+ '<small>使用你的策略，有效期 '+d.policy.ttl+' 夜。实际频道对 Agent 隐藏。'+(!row?'本轮没有 B 岛记忆，先重置或完成七夜。':'')+'</small>'+
+ '<div class="foot">'+b11('ablate','对照试航','btn on')+b11('forget','删除副本中的 B 岛','btn',!row)+b11('lab','重新复制')+'</div>'+
+ (models.length?b11('model','让本机模型选择 · '+esc(models[0]),'teal',labBusy):'<small>离线或本机模型不可用，可进行本地对照。</small>')+'<div id="labResult"></div>')
+}
+async function sandboxRun(model){
+ const box=sandbox11,el=$('labResult')
+ box.age=+$('age').value;box.channel=+$('freq').value
+ const row=box.source.find(x=>x.id==='B'),day=(row?.day||3)+box.age
+ const policy=copy(d.policy),q=lookup11(box.source,'B',day,policy)
+ let use=q.use,record=null
+ if(model){
+  if(!q.use)return el.innerHTML=note11('没有可用旧值，只有测频可行。调整有效期或复制新记忆后再让模型选择。',true)
+  if(labBusy)return
+  labBusy=true;$('age').disabled=true;$('freq').disabled=true;$('box').querySelectorAll('[data-a]:not([data-a=close])').forEach(b=>b.disabled=true);el.innerHTML=note11('等待模型决定是否采纳记忆…')
+  try{
+   const stub={text:'救援 B 岛。已获许可，有有效回执时优先尝试记忆，失效则重测。',model:models[0],decisions:[]}
+   const choice=await choose10(stub,['B:memory','B:scan_buoy'],'工具阶段。B:memory 用已核验的频道 '+q.channel+' 作为点灯候选，间隔 '+box.age+' 夜。B:scan_buoy 重新测频。不得跳过设备校验。',AbortSignal.timeout(45000))
+   use=choice==='B:memory';record=stub.decisions[0]
+   if(!el.isConnected||!$('box').open)return
+  }catch(err){el.innerHTML=note11('实调失败，未替代为本地结果。'+esc(err.message),true);return}finally{labBusy=false;if($('age')){$('age').disabled=false;$('freq').disabled=false;$('box').querySelectorAll('[data-a]').forEach(b=>b.disabled=false)}}
+ }
+ // 用独立设备和状态运行两次，使用同一套权限、重试与去重约束。
+ const trial=(withMemory)=>{
+  const r=buildNight(3)
+  r.worlds.B.frequency=box.channel
+  r.worlds.B.task='LAB-'+day+'-B'
+  advance(r,'permit')
+  if(withMemory&&r.worlds.B.permit)r.worlds.B.scanned=q.channel
+  simulate(r)
+  return {calls:r.logs.length,ok:audit(r,'B'),steps:r.logs.map(e=>({tool:e.name,args:e.args,result:e.output}))}
+ }
+ const cold=trial(false),warm=trial(use)
+ const proof={policy,age:box.age,actual:box.channel,lookup:q,decision:record,model:record?.model||'本地规划',cold,warm}
+ if(record)d.labRecord=proof
+ else d.ablation=proof
+ store11()
+ el.innerHTML=meters11(cold.calls,warm.calls)+note11((record?'模型选择 '+esc(record.choice)+'。':'')+(!use?(q.use?'主动重扫。':q.why+'，两组都重扫。'):warm.calls<cold.calls?'记忆命中，节省一次测频。':'旧值失效，设备拒绝写入。实测重扫比直接测频多调用一次。'))+'<details><summary>核对两条航迹与决策证据</summary>'+code(proof)+'</details>'
+}
+function modal11(a){
+ if(a==='guide')return pop11('带课 · 45 分钟','<p>三人轮换潜水员、记忆管理员、测试员。自学每次先做预测，再查证据。</p>'+[
+ '0–8 分　分拣六枚回声。为什么真实的临时许可也不能跨夜使用？',
+ '8–18 分　在点灯后断电。让同伴尝试重复点灯，再用检查点续航，核对写入次数。',
+ '18–30 分　先预测第 2 夜的调用差，再观察第 3 夜的变频。让学生解释为什么记忆也可能增加成本。',
+ '30–42 分　先用初始策略跑七夜，再查夜次、调容量和有效期。挑战组在遗忘实验中换频，用模型选择检索或重扫。',
+ '42–45 分　下载可运行作品，交换检查一条来源、一条修订和一次撤权。'
+ ].map(t=>'<p>'+t+'</p>').join('')+(incoming.teacher&&!standalone?'<h3>教师直达 · 预置前序样例</h3><small>仅在演示档操作。重建演示会替换本关演示进度。</small><div class="foot">'+names11.map((v,i)=>b11('demo'+i,v)).join('')+'</div>':''))
+ if(a==='book')return pop11('记忆图鉴 · 打开星帆号的记录',[
+ ['工作记忆','当前任务中会变的少量事实，如电量、目标和本夜许可。每次新航程重建。','first'],
+ ['检查点与状态机','任务由待点灯转为已点灯，再转为归港。检查点保存阶段和证据，恢复时核对任务号、回执并重新授权。','state'],
+ ['情景记忆与长期记忆','一次点灯是具体经历。由这次经历提取岛、频道、夜次和回执，记入跨夜可查的表。','vault'],
+ ['检索、遗忘和更新','先按岛取记录，只在有效期内采用。窗口外忽略旧值。冲突后重扫，用成功回执覆盖。容量不够时淘汰最久未验证的记录。','quick'],
+ ['经验如何影响决策','将有效记录作为候选传给点灯函数，失败时由调度器回到测频。模型参数保持不变，变化的是程序读到的外部状态。','diff']
+ ].map(([t,s,x])=>'<h3>'+t+'</h3><p>'+s+'</p>'+b11(x,'查看例子 →','link')).join(''))
+ if(a==='inherit')return pop11('继承 · '+esc(incoming.source),'<p>使用第八关的公告校验、第九关的设备函数和第十关的航序、工具优先级及恢复策略。第 1 夜用新航程获取实际读数，设备均为教学仿真。</p>'+code({boat:boat.id,tools:inherited.tools,previous:inherited.source,order:inherited.order,plan:inherited.blueprint,policy:inherited.policy,chargeRule}))
+ if(a==='hint')return pop11('本轮线索',note11(['核验过的频道下次可以再试。电量和授权只在当前任务有效。没有证据或与任务无关的信息不保留。','四件必需品是任务身份、当前阶段、已发生动作的凭证、剩余资源。重启先重新申请许可。','拿同一岛、最近一次有回执的读数当作候选。设备一旦否决，只重扫受影响的岛。','比较 1 夜、2 夜和 5 夜。保留两个岛的记录，点灯核验后更新最后验证时间。检查第 9 夜是否重新测频。'][d.page]))
+ if(a==='archive')return pop11('调度档案 · 月汐记忆馆',marks11().map((x,i)=>note11((x?'✓ ':'○ ')+['回声归位 20','断点恢复 25','记忆纠错 25','七夜实测 20','封装交接 10'][i])).join('')+'<p>七夜全部通过且净省至少 7 次调用，可得“记忆守望者”。</p><div class="foot">'+b11('history','试验记录')+b11('export','导出学习证据 JSON')+(d.release?b11('download','下载作品'):'')+'</div>'+(d.labRecord?'<details><summary>最近一次本机模型实调</summary>'+code(d.labRecord)+'</details>':'')+b11('reset','重玩本关','link'))
+ if(a==='vault'||a.startsWith('memory')){
+  const mem=bank11()
+  return pop11('记忆舱 · 来源与时间','<p>按岛检索，来源是最后一次有效点灯回执。关闭页面后整站在同一浏览器与档案中续存。独立下载件只保存封装时的快照。</p>'+code(mem)+'<small>单条记录包含 id 目标、channel 频道、day 验证夜次、receipt 来源。工作记忆不带到下一夜。</small>'+(d.patched?b11('lab','进入遗忘实验','teal'):''))
+ }
+ if(a==='state')return pop11('断电现场 · 设备与检查点','<p>检查点属于同一任务，长期记忆可以服务多次任务。模拟设备独立保存已执行的动作。</p>'+code(d.resumed||d.checkpoint||interrupt11()))
+ if(a==='history')return pop11('不同记忆策略的成本',d.history.map(h=>'<h3>第 '+h.round+' 轮 · '+(h.pass?'通过':'待改进')+'</h3><small>'+h.policy.capacity+' 槽 / '+h.policy.ttl+' 夜 / '+(h.policy.read?'按岛读取':'不读取')+' / '+(h.policy.update?'回执续期':'冻结旧值')+'</small>'+meters11(h.cold,h.calls)+'<p>命中 '+h.hits+' 次，失效冲突 '+h.wrong+' 次，净省 '+h.saved+' 次。</p>').join('')||'<p>完成七夜后，这里会保留最近 12 次对照结果。</p>')
+ if(a==='edit')return pop11('调试记忆策略 JSON','<p>capacity 容量取 1 或 2，ttl 有效夜数取 0、1、2、5。read 和 update 使用 true / false。应用后本轮从第 4 夜重跑。</p><textarea id="json11" rows="7">'+esc(fmt(d.policy))+'</textarea><div id="err11"></div>'+go11('apply','校验并安装策略'))
+ if(a==='reset')return pop11('重玩本关？','<p>清空本关草稿和实验记录。保留整站已交接版本及最高分。</p>'+go11('confirmReset','重新潜入'))
+}
+
+function jump11(n){
+ stop11();d=init11()
+ if(n>0){d.sorted=[0,1,2,3,4,5];d.bank=copy(first.after)}
+ if(n>1){d.checkpoint=interrupt11();d.resumed=restore11(d.checkpoint,d.checkpoint);d.choices=copy(needed11)}
+ if(n>2){d.compare=voyage11(2,d.bank);d.probed=voyage11(3,d.compare.after,standard11,true);d.patched=voyage11(3,d.compare.after);startFresh11()}
+ d.page=n;$('box').close();tell11();window.scrollTo(0,0)
+}
+let replayTimer,draggableId=null
+function playback(day){
+ clearInterval(replayTimer)
+ const hot=day>=4&&d.nights[day-4]&&tab11?.day!==day?d.nights[day-4]:day===1?first:day===2?d.compare||voyage11(2,first.after):day===3?d.patched||voyage11(3,voyage11(2,first.after).after):voyage11(4,(d.patched||voyage11(3,voyage11(2,first.after).after)).after)
+ const cold=voyage11(day),len=Math.max(hot.calls,cold.calls)
+ pop11('同步回放 · 第 '+day+' 夜','<small>拖动时间轴。每一格代表一次工具调用，本地检索不占格。</small><div class="tracks" id="lanes"></div><input class="dial" type="range" id="dial" min="0" max="'+len+'" value="0" aria-label="调用步数"><div class="row"><button class="btn" id="playback">暂停</button><b id="time11"></b>'+b11('quick','四夜实验','link')+'</div><div id="trace11"></div>')
+ const dial=$('dial'),play=$('playback')
+ function show(){
+  const time=Number(dial.value)
+  $('time11').textContent='第 '+time+' / '+len+' 步'
+  $('lanes').innerHTML=[cold,hot].map((r,i)=>{
+   const k=Math.min(time,r.calls),e=r.logs[k-1]
+   return '<div class="lane '+(i?'on':'')+'"><div class="row"><b>'+(i?'记忆船':'无记忆船')+'</b><b>'+k+' / '+r.calls+'</b></div><div class="rail11"><i style="width:'+k*100/r.calls+'%"></i></div><small>'+(!e?'等待出航':k===r.calls?'已结案 · '+r.report?.receipt:e.id+' 岛 · '+labels(e.k)+(e.output.error?' · 设备拒绝':e.args.channel?' · 频道 '+e.args.channel:''))+'</small></div>'
+  }).join('')
+  const ev=hot.events.filter(x=>x.at<=time).at(-1)
+  $('trace11').innerHTML=note11(ev?'记忆船最近一次读写　'+ev.id+' 岛 · '+esc(ev.text):'新的任务开始，当前工作记忆为空。',ev?.text.includes('拒绝'))+(time?code({无记忆:cold.logs[time-1]?.name||'已结案',有记忆:hot.logs[time-1]?.name||'已结案'}):'')
+ }
+ function haltReplay(){clearInterval(replayTimer);replayTimer=null;play.textContent=+dial.value===len?'从头播放':'继续'}
+ function run(){
+  if(+dial.value===len)dial.value=0
+  play.textContent='暂停';show()
+  replayTimer=setInterval(()=>{if(!dial.isConnected||!$('box').open)return haltReplay();dial.value=+dial.value+1;show();if(+dial.value===len)haltReplay()},660)
+ }
+ play.onclick=()=>replayTimer?haltReplay():run()
+ dial.oninput=()=>{haltReplay();show()};run()
+}
+document.addEventListener('dragstart',e=>{
+ const el=e.target.closest('.gem[draggable=true]')
+ if(!el)return
+ draggableId=Number(el.dataset.a.slice(3));e.dataTransfer.setData('text/plain',String(draggableId))
+})
+document.addEventListener('dragover',e=>{const el=e.target.closest('[data-a^=put]');if(draggableId!==null&&el){e.preventDefault();el.classList.add('drop')}})
+document.addEventListener('dragleave',e=>e.target.closest('[data-a^=put]')?.classList.remove('drop'))
+document.addEventListener('dragend',()=>{draggableId=null;document.querySelectorAll('.drop').forEach(el=>el.classList.remove('drop'))})
+document.addEventListener('drop',e=>{
+ const dest=e.target.closest('[data-a^=put]')
+ if(!dest||draggableId===null)return
+ e.preventDefault();d.focus=draggableId;draggableId=null;action11(dest.dataset.a)
+})
+function flyGem(i,n){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const from=document.querySelector('[data-a=gem'+i+']').getBoundingClientRect(),to=document.querySelector('[data-a=put'+n+']').getBoundingClientRect()
+ const el=document.createElement('i');el.className='ghostGem';document.body.append(el)
+ el.animate([{left:from.left+'px',top:from.top+'px'},{left:to.left+'px',top:to.top+'px',opacity:.1}],{duration:520,easing:'ease-in-out'}).onfinish=()=>el.remove()
+}
+function action11(a){
+ const n=Number(a.match(/\d+$/)?.[0])
+ if(a==='close')return $('box').close()
+ if(a==='stop'){stop11();return draw11()}
+ if(playing){stop11();draw11()}
+ if(a.startsWith('page')){
+  d.page=n;tell11();window.scrollTo(0,0);return
+ }
+ if(a.startsWith('demo')&&incoming.teacher&&!standalone)return jump11(n)
+ if(a==='confirmReset')return jump11(0)
+ if(a==='quick')return preview11(0)
+ if(a==='next'||a==='prev')return preview11(previewIndex+(a==='next'?1:-1))
+ if(a.startsWith('race'))return playback(n)
+ if(a==='peek')return pop11('本夜证据',b11('backPreview','返回四夜实验')+trace11(tab11))
+ if(a==='backPreview')return preview11(previewIndex)
+ if(a==='first')return pop11('第 1 夜 · 初航取样',trace11(first))
+ if(a.startsWith('gem')){
+  if(d.sorted.includes(n))return pop11(cards11[n][0],note11(groups11[cards11[n][3]]+' · '+cards11[n][4]))
+  d.focus=n;tell11()
+  if(innerWidth<881)$('work').scrollIntoView({block:'start'})
+  return
+ }
+ if(a.startsWith('put')){
+  const x=cards11[d.focus]
+  if(n!==x[3])return tell11(x[4]+' 再选一次。',true)
+  flyGem(d.focus,n)
+  if(x[5])d.bank=upsert11(d.bank,copy(records11.find(m=>m.id===x[5])),2)
+  d.sorted.push(d.focus)
+  d.focus=cards11.findIndex((_,i)=>!d.sorted.includes(i))
+  return tell11(x[0]+' → '+groups11[n]+'。'+x[4])
+ }
+ if(a==='cut'){d.checkpoint=interrupt11();return tell11('工作记忆已清空，设备回执仍在。刷新网页也能继续本次挑战。')}
+ if(a.startsWith('field')){
+  const k=fields11[n][2]
+  if(d.choices.includes(k))d.choices=d.choices.filter(x=>x!==k)
+  else if(d.choices.length<4)d.choices.push(k)
+  else return tell11('仅有四个位置，再点已选字段可撤回。',true)
+  return tell11()
+ }
+ if(a==='restore'){
+  if(!needed11.every(k=>d.choices.includes(k)))return tell11(d.choices.includes('permit')?'许可会过期，重启后重新申请。':d.choices.includes('old')?'上一夜的电量不能代表当前状态。':'还要用任务号、阶段、回执和当前余电核对现场。',true)
+  const snapshot=Object.fromEntries(d.choices.map(k=>[k,d.checkpoint[k]]))
+  const result=restore11(snapshot,d.checkpoint)
+  if(!result.ok)return tell11('恢复校验未通过，检查设备状态。',true)
+  d.resumed=result;return tell11()
+ }
+ if(a==='repeat'){
+  const w=world('A',3)
+  Object.assign(w,{scanned:3,lit:true,receipt:copy(d.checkpoint.receipt),writes:1,task:d.checkpoint.task})
+  const replay=route(w,{name:'light_buoy',arguments:{island:'A',channel:3}},true)
+  return pop11('重复点灯实验 · 隔离设备',note11('提交同一任务、同一频道。去重守卫复用原回执，写入仍为 '+w.writes+' 次。恢复进度可以避免重复请求。')+code(replay))
+ }
+ if(a.startsWith('guess')){
+  if(n!==1)return tell11(n===0?'许可必须每夜重新申请，记忆无法授予权限。':'今天是新任务，仍要取得新的点灯回执。',true)
+  d.compare=voyage11(2,d.bank);return tell11()
+ }
+ if(a==='diff')return diff11()
+ if(a==='hotlog')return pop11('记忆船 · 实际调用',trace11(d.compare||voyage11(2,first.after)))
+ if(a.startsWith('pick')){
+  if(n!==2)return tell11(n===0?'同样是灯频，但岛名不匹配。':'最新的消息也可能没有可靠证据。',true)
+  d.probed=voyage11(3,d.compare.after,standard11,true);return tell11()
+ }
+ if(a.startsWith('fix')){
+  if(n!==1)return tell11(n===0?'重发原值没有新证据，只会消耗预算。':'A 岛未变，不应同时删除它的有效记录。',true)
+  d.patched=voyage11(3,d.compare.after)
+  startFresh11();return tell11()
+ }
+ if(a==='patchlog')return pop11('变频纠错记录',trace11(d.patched))
+ if(a==='step')return step11()
+ if(a==='auto'){playing=true;return step11()}
+ if(a.startsWith('night'))return (tab11=null),pop11('当夜执行证据',b11('race'+(n+4),'同步回放两艘船')+trace11(d.nights[n]))
+ if(a==='retry'){startFresh11();return tell11('重置到第 3 夜的记忆快照，上一轮成绩保留。')}
+ if(a==='apply'){
+  try{
+   const x=JSON.parse($('json11').value)
+   if(Object.keys(x).length!==4||![1,2].includes(x.capacity)||![0,1,2,5].includes(x.ttl)||typeof x.read!=='boolean'||typeof x.update!=='boolean')throw Error('字段数量、类型或范围有误。')
+   d.policy=x;startFresh11();$('box').close();return tell11('策略已安装，等待出航。')
+  }catch(err){$('err11').textContent='未安装。'+err.message;return}
+ }
+ if(a==='lab')return lab11(true)
+ if(a==='forget'){sandbox11.age=+$('age').value;sandbox11.channel=+$('freq').value;sandbox11.source=sandbox11.source.filter(x=>x.id!=='B');return lab11()}
+ if(a==='ablate'||a==='model')return sandboxRun(a==='model')
+ if(a==='deliver')return deliver11()
+ if(a==='download'&&d.release)return download11()
+ if(a==='handoff'&&!standalone&&d.release)return parent.snapshot(10)
+ if(a==='export')return export11('月汐记忆馆_学习证据.json',fmt({from:incoming.source,first,progress:d}),'application/json')
+ modal11(a)
+}
+document.addEventListener('click',e=>{const el=e.target.closest('button[data-a]');if(el&&!el.disabled)action11(el.dataset.a)})
+document.addEventListener('change',e=>{
+ const {id,value}=e.target
+ if(!['ttl','capacity','read','update'].includes(id))return
+ d.policy[id]=JSON.parse(value);startFresh11();tell11('参数已更新，从相同的第 3 夜记录开始。')
+})
+document.addEventListener('input',e=>{if(e.target.id==='reflection'){d.reflection=e.target.value;store11()}})
+async function detect11(){
+ try{if(!standalone&&parent.location.host==='127.0.0.1:18780')models=(await(await fetch('/api/tags',{signal:AbortSignal.timeout(4000)})).json()).models||[]}catch{}
+}
+seabed();draw11();requestAnimationFrame(motion11);detect11()
+</script></body></html>
+

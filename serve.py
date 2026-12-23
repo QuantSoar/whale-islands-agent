@@ -3,6 +3,9 @@ import sys,webbrowser,json,re,math
 from urllib.parse import unquote
 from http.server import ThreadingHTTPServer
 from relay import bridge
+from tool9 import bridge9
+from mission10 import plan10
+from rag12 import generate12
 import service1,service2,service3,service4
 host='127.0.0.1:18780'
 apps=[service1,service2,service3,service4]
@@ -34,11 +37,14 @@ def radio(d):
 class Hub(service4.Game):
  def route(self):
   if self.headers.get('Host')!=host:return self.reply(403,{})
+  if self.path=='/api/rag12':return generate12(self,host)
+  if self.path=='/api/mission':return plan10(self,host)
+  if self.path=='/api/buoy':return bridge9(self,host)
   if self.path in ['/api/tags','/api/chat']:return bridge(self,host)
   path=unquote(self.path.split('?')[0])
   if self.command=='GET':
    if path in ('/','/index.html','/鲸灯群岛.html'):return self.reply(200,Path(__file__).with_name('鲸灯群岛.html').read_bytes())
-   aliases={'/dock':8,'/relay':6,'/prism':7,'/radio':5,'/鲸语电台.html':5,'/深蓝交换局.html':6,'/极光译码塔.html':7,'/潮汐检修港.html':8}
+   aliases={'/mission':10,'/forge':9,'/dock':8,'/relay':6,'/prism':7,'/radio':5,'/鲸语电台.html':5,'/深蓝交换局.html':6,'/极光译码塔.html':7,'/潮汐检修港.html':8}
    if path in aliases:
     self.send_response(302);self.send_header('Location','/#demo'+str(aliases[path]));self.end_headers();return
   if path=='/radio' and self.command=='POST':
@@ -65,3 +71,4 @@ if __name__=='__main__':
  try:server.serve_forever()
  except KeyboardInterrupt:pass
  finally:server.server_close()
+

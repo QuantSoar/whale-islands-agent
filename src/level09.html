@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雾海引灯台 · 第九关 | 鲸灯群岛</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 24% 6%,#1a4858,transparent 54%),#0b1d32;color:#f9f1dc;font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif;min-height:100vh}
+:root{--gold:#ffc66c;--mint:#7be4ca;--ink:#172e40}
+button,input,select,textarea{font:inherit;color:inherit}button,summary,select{cursor:pointer}button{font-weight:bold;border:0;background:none;border-radius:10px;display:inline-flex;justify-content:center;align-items:center;gap:7px;padding:7px 12px;transition:background .2s,transform .2s}button:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.08)}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,select:focus-visible{outline:3px solid #ed8a43}svg{width:21px;height:21px;flex:none;vertical-align:middle}
+header,nav,.row,.flex,.head,.brand,.steps,.stats{display:flex;align-items:center;gap:11px}.row,.head,header{justify-content:space-between}.flex,.head{flex-wrap:wrap}
+header{border-bottom:1px solid #365067;background:#0c1c32;padding:0 4%;min-height:68px}.brand{font-size:21px;line-height:1.3;letter-spacing:1px;font-weight:900}.brand svg{width:44px;height:38px}.brand small{display:block;color:#8baec7;font-size:10px;letter-spacing:2px}
+nav button{padding:20px 12px;border-radius:0;color:#c2d1e0;border-bottom:3px solid transparent}nav .on{color:var(--mint);border-color:var(--mint)}nav i{font:700 13px monospace}
+header .flex{gap:3px}header .flex button{font-size:13px;color:#c7d9ea;padding:7px}
+main{max-width:1590px;width:92%;margin:auto;padding:21px 0 35px}
+.head{margin:0 0 18px}.heading{display:flex;align-items:center;gap:18px}.heading small{display:block;color:var(--gold);letter-spacing:2px;font-weight:bold}.heading p{border-left:1px solid #698792;padding:4px 0 4px 17px;color:#cce4e5;max-width:440px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,2.65vw,43px);line-height:1.32;letter-spacing:2px}h2{font-size:23px;line-height:1.4;margin:6px 0 10px}h3{font-size:16px}.stats{border:1px solid #416174;background:#142b40;color:var(--gold);padding:7px 14px;border-radius:22px;font-size:14px;font-weight:bold}
+main>.grid{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(400px,1fr);gap:22px;align-items:start}
+.left,aside{min-width:0}.screen,.lower,aside,dialog{border:1px solid #447080;border-radius:21px;overflow:hidden;box-shadow:0 12px 34px #0213234d}
+.screen{position:relative;background:#103247}canvas{display:block;width:100%;aspect-ratio:760/355}.overlay{position:absolute;inset:14px 15px auto;display:flex;justify-content:space-between;gap:6px;pointer-events:none}
+.pill,.muted{color:#c8e5e3;font-size:13px}.pill{background:#0e253cd9;border:1px solid #4f7d8f;padding:5px 11px;border-radius:18px;font-weight:bold;display:inline-flex;gap:7px;align-items:center}.pill b,.light{color:var(--mint)}.pill.bad{color:#ffbb86}.pulse{width:7px;height:7px;background:currentColor;border-radius:50%;box-shadow:0 0 9px}
+.rack{display:grid;grid-template-columns:1fr 1fr;background:#0e2336;padding:13px;gap:12px;border-top:1px solid #4d7786}.slot{display:flex;align-items:center;gap:12px;background:#163449;border:1px dashed #6e98a2;border-radius:13px;padding:11px;color:#b4d3d9;font-size:14px}.slot svg{width:32px;height:32px}.slot.filled{color:var(--mint);border:1px solid #5bb199}.slot b{display:block;line-height:1.3}.slot small{display:block;font-size:12px}
+.lower{background:#112b40;padding:17px 20px;margin-top:16px}.lower h3{color:var(--mint);margin-bottom:6px}.lower p{font-size:14px;color:#e0edec}
+aside,dialog{background:linear-gradient(135deg,#fffbeb,#ffefd3);border-color:#fff8e0;color:var(--ink);box-shadow:0 5px #bea789,0 13px 25px #03172c55;padding:clamp(18px,1.8vw,30px)}
+aside p,dialog p{color:#455463;line-height:1.72}aside .top{font-size:13px;color:#946127;letter-spacing:1px;font-weight:800}aside h2{font-size:clamp(22px,1.7vw,29px)}
+aside small,dialog small{color:#5b6874;display:block}button.primary{width:100%;padding:12px 14px;background:#ffbe59;color:#412b18;box-shadow:0 3px #be712c;margin-top:13px;font-size:16px}button.green{background:#12685e;color:#fffbe6;box-shadow:0 3px #0a4945}
+.secondary{border:1px solid #c5b99f;background:#fff9e8;color:#30495b;font-size:14px}
+.note{margin:13px 0 3px;border-radius:11px;padding:11px 14px;color:#275955;background:#dcefe0;font-size:14px;overflow-wrap:anywhere}.warn{background:#ffe2c7;color:#913e20}.plain{background:#eee7d2;color:#435365}.brief{margin:12px 0;padding:12px;background:#efe5cb;border-radius:11px}
+.tools,.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0 8px}.tool{display:flex;align-items:start;justify-content:flex-start;flex-direction:column;text-align:left;background:#fffaf0;border:1px solid #cdbfa5;box-shadow:0 3px #dfd1b7;gap:2px;padding:12px 14px;font-size:16px;position:relative}.tool svg{width:28px;height:28px;color:#22776e;margin-bottom:5px}.tool span{position:absolute;right:11px;top:8px;color:#53786e}.tool.chosen,.picked{background:#d9f3e3;border-color:#408b76;box-shadow:0 2px #408b76}.tool small{font-weight:400;font-size:13px}.tool code{font-size:12px}
+code,pre,textarea{font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere}pre,textarea{background:#0b2032;color:#acecdb;border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-word;max-height:325px;overflow:auto;margin:10px 0}textarea{width:100%;border:1px solid #51798a;resize:vertical;min-height:75px;font-size:15px}
+.cap{font-size:12px;color:#e6b56e;font-weight:750;letter-spacing:1px}.quiet{color:#b5d6de;padding:5px 9px;background:#1d4256;border:1px solid #426375;font-size:13px}
+details{margin-top:10px}summary{font-size:14px;font-weight:700;color:#237065}.lower summary{color:#a7d9e1}
+.steps{margin:8px 0 0;gap:4px}.steps span{flex:1;text-align:center;padding:9px 0;font-size:13px;background:#244359;border-radius:8px;color:#b0c9d2;font-weight:750}.steps .now{background:var(--gold);color:#19344a}.steps .past{background:#22655d;color:#adffe0}
+.field{margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:9px;padding:8px 10px;background:#f2e9d2;border-radius:10px;font-size:14px;font-weight:bold}.field select{border:1px solid #c1b18f;background:#fffdf3;padding:6px 8px;border-radius:7px;max-width:58%}
+.tiny{padding:4px 6px;font-size:13px;color:#21695e}.line{border-top:1px solid #daceb5;margin-top:12px;padding-top:11px}.log{display:flex;align-items:start;gap:10px;font-size:14px;padding:8px 0;border-top:1px solid #3c5969;overflow-wrap:anywhere}.log b{color:#ffcf87;flex-shrink:0}.pass{color:#72e7cb}.fail{color:#ffac88}.darktext{color:var(--ink)}
+dialog{width:min(690px,94vw);max-height:88vh;overflow:auto;margin:auto}dialog::backdrop{background:#041427b8;backdrop-filter:blur(4px)}dialog h3{margin:14px 0 4px}dialog .row{margin-bottom:12px}
+footer{color:#9ebaca;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;padding-top:19px;flex-wrap:wrap}
+@media(max-width:1100px){main{width:95%}header{padding:0 2%}nav button{font-size:14px;padding:18px 6px}.heading p{max-width:310px;font-size:14px}.brand{font-size:17px}.brand svg{width:36px}.slot{gap:6px;padding:9px}.slot svg{width:24px}}
+@media(max-width:900px){header{flex-wrap:wrap;padding-top:9px;gap:4px}nav{order:3;width:100%;justify-content:space-evenly}nav button{padding:9px 5px}main>.grid{grid-template-columns:1fr;gap:14px}main{max-width:720px;padding-top:12px}.heading p{display:none}.screen canvas{aspect-ratio:760/310}.lower{margin-top:11px}.head{margin-bottom:13px}.heading small{font-size:11px}}
+@media(max-width:555px){.head{gap:6px}.heading h1{font-size:25px}.head .flex{gap:3px}.stats,.pill{font-size:11px;padding:4px 7px}.head button svg,header button svg,nav i{display:none}.overlay{inset:7px 6px auto}.tool{padding:9px}.tool small{font-size:12px}.rack{padding:7px;gap:6px}.slot{font-size:12px;padding:6px}.slot small{font-size:10px}.slot svg{width:19px}.lower{padding:13px}.steps span{font-size:11px}.brand{gap:4px}nav{gap:0}nav button{font-size:13px}header .flex button{padding:5px}aside{padding:16px}aside p{font-size:14px}.field{font-size:13px}.head .flex{flex-wrap:nowrap}.head .flex .pill{max-width:100px}.screen canvas{aspect-ratio:760/380}}
+input{font:inherit;color:#1d3444;border:1px solid #c8b99b;background:#fffdf6;padding:6px;border-radius:7px;max-width:100%}
+#ownDesc{width:100%}#ownName{width:60%}
+#box h3{overflow-wrap:anywhere}
+@media(min-width:901px) and (max-height:800px){.head{margin-bottom:13px}main{padding-top:14px}.tool{padding:9px 12px}.lower{padding:13px 16px}.tools{margin:10px 0 6px}aside{padding:18px 21px}.slot{padding:8px}.rack{padding:9px}h2{margin-bottom:6px}}
+</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 54 42"><path d="M2 22Q5 8 22 12Q35 16 40 13Q39 6 35 5Q44 3 46 10Q48 5 54 6Q53 13 46 15Q43 34 19 34Q1 33 2 22" fill="#75dfcf"/><path d="M3 24Q19 33 40 23Q31 36 15 33Q6 32 15 33Q6 32 3 24" fill="#fff4da"/><circle cx="12" cy="20" r="2"/><path d="M17 1L19 5L23 6L19 7L17 11L15 7L11 6L15 5Z" fill="#ffcc69"/></svg><div>鲸灯群岛<small>AI AGENT　/　模块 03</small></div></div>
+<nav id="nav"></nav><div class="flex"><button data-a="guide">带课</button><button data-a="archive">档案</button><button data-a="manual">图鉴</button></div></header>
+<main>
+<div class="head"><div class="heading"><div><small>第 09 关　 /　 工具与函数调用</small><h1>雾海引灯台</h1></div><p id="story"></p></div><div class="flex"><button class="pill" data-a="mode" id="source"></button><div id="xp" class="stats"></div></div></div>
+<div class="grid"><div class="left"><div class="screen">
+<canvas id="sea" width="1520" height="710" aria-label="星帆号与雾海浮标实时状态"></canvas>
+<div class="overlay" id="overlay"></div><div id="rack"></div>
+</div><section class="lower" id="lower"></section></div>
+<aside id="work"></aside></div>
+<footer><span id="inherit"></span><div class="flex"><button class="quiet" data-a="inherit">随船策略</button><button class="quiet" data-a="sourceCode">查看源码</button><button class="quiet" data-a="reset">重玩本关</button></div></footer>
+</main><dialog id="box"></dialog>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const fmt=x=>JSON.stringify(x,null,2),code=x=>'<pre>'+esc(typeof x==='string'?x:fmt(x))+'</pre>'
+/*PREVIOUS_ENGINE*/
+const standalone=parent===window
+const incoming=standalone?window.package9.incoming:JSON.parse(parent.loadKit(window))
+const {boat,guard}=incoming
+cargoKit=boat.kit
+const fresh=()=>({page:0,slots:[],installed:false,checked:false,tests:0,errors:0,form:[0,0,0,0],readBack:false,win:null,night:[],run:null,release:null,bonus:false,history:[],note:'',answers:[],probe:false})
+let d=standalone?window.package9.d:JSON.parse(parent.readCabin(window)||'null')||fresh()
+let models=[],live=false,busy=false,tip='',bad=false,testing=null,pulsed=0,aborter
+const save=()=>{d.history=d.history.slice(-70);if(!standalone)parent.storeCabin(window,JSON.stringify(d))}
+const names=['工具装配','参数工坊','引灯行动','夜班值守']
+const paths={scan:'M12 21V13M6 21H18M12 10V11M7 6Q2 10 7 15M17 6Q22 10 17 15M4 3Q-3 10 4 18M20 3Q27 10 20 18',lamp:'M9 19H15M10 22H14M9 16Q9 14 6 11A7 7 0 1 1 18 11Q15 14 15 16ZM12 16V10M9 8L12 10L15 8',book:'M3 4Q8 2 12 5Q16 2 21 4V20Q16 18 12 21Q8 18 3 20ZM12 5V21',horn:'M3 9H9L21 4V18L9 14H3ZM7 14L9 21H13L11 15M9 9V14',star:'M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z',plus:'M12 4V20M4 12H20',ok:'M3 12L9 18L21 5'}
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="${paths[k]}"/></svg>`
+const button=(a,t,k='secondary',off=false)=>`<button data-a="${a}" class="${k}" ${off?'disabled':''}>${t}</button>`
+const go=(a,t,off=false)=>button(a,t,'primary',off),note=(msg,k='')=>`<div class="note ${k}">${msg}</div>`
+const feedback=()=>tip?note(esc(tip),bad?'warn':''):''
+function report(s,err=false){tip=s;bad=err;if(err)d.errors++;draw()}
+function pop(title,html){$('box').innerHTML=`<div class="row"><h2>${title}</h2>${button('close','关闭 ×')}</div>`+html;if(!$('box').open)$('box').showModal();$('box').scrollTop=0}
+
+
+// 模型能看到的工具说明与实际运行的函数分开管理。
+const cards=[
+ ['scan','声呐探头','scan_buoy','读取浮标当前所需频道'],
+ ['horn','船首广播','say','把一句话播送给船员'],
+ ['book','旧航海志','lookup','查上周的浮标记录'],
+ ['lamp','引灯继电器','light_buoy','按指定频道接通灯电源']
+]
+const fieldOptions=[['目标 island','任意文本','A / B / C'],['频道 channel','字符串 string','整数 integer'],['有效频道','不限','1 至 3'],['必填字段','仅 island','两项都必填']]
+function specs(form){
+ const [range,integer,bounds,both]=form
+ const id={type:'string',enum:['A','B','C']}
+ const make=(name,description,properties,required)=>({type:'function',function:{name,description,parameters:{type:'object',properties,additionalProperties:false,required}}})
+ return [
+ make('scan_buoy','Read the buoy channel before lighting.',{island:id},['island']),
+ make('light_buoy','Turn on the buoy using the channel returned by scan_buoy.',{island:range?id:{type:'string'},channel:{type:integer?'integer':'string',...(bounds?{minimum:1,maximum:3}:{})}},both?['island','channel']:['island'])]
+}
+function validate(args,s){
+ if(!args||typeof args!=='object'||Array.isArray(args))return '参数需要一个对象'
+ for(let key of s.required)if(!Object.hasOwn(args,key))return '缺少 '+key
+ for(let [key,val] of Object.entries(args)){
+  if(!Object.hasOwn(s.properties,key))return '多余参数 '+key
+  const p=s.properties[key]
+  if(p.type==='integer'?!Number.isInteger(val):typeof val!==p.type)return key+' 必须是'+(p.type==='integer'?'整数':'字符串')
+  if(p.enum&&!p.enum.includes(val))return key+' 不在允许名单'
+  if(p.type==='integer'&&(val<p.minimum||val>p.maximum))return key+' 超出范围 '+p.minimum+' 至 '+p.maximum
+ }
+ return ''
+}
+const argCases=[{island:'B',channel:2},{island:'D',channel:1},{island:'B',channel:'2'},{island:'B',channel:4},{island:'B'},{island:'B',channel:1,force:true}]
+function suite(){
+ const schema=specs(d.form)[1].function.parameters
+ return argCases.map((arg,i)=>{let why=validate(arg,schema);return {arg,why,pass:!!why===(i!==0)}})
+}
+function world(island,frequency){
+ return {island,frequency,lit:false,writes:0,notice:island,scanned:null,receipt:null,protected:island==='C',task:'FOG-'+island+'-'+frequency}
+}
+function scan_buoy(w,{island}){w.scanned=w.frequency;return {island,channel:w.frequency}}
+function light_buoy(w,{island,channel}){
+ w.lit=true;w.writes++
+ w.receipt={island,channel,lit:true,receipt:w.task+'-OK'}
+ return w.receipt
+}
+const registry={scan_buoy,light_buoy}
+// 按顺序使用上关的回信解析器、公告守卫、派船策略与续航仿真。
+function clearance(w){
+ const island=w.island,content=island+' 岛，点灯。'
+ const resp={status:200,body:{done:true,message:{role:'assistant',content:JSON.stringify({action:'rescue',island})}}}
+ const checked=unpack(resp,[content,0],guard.plan)
+ if(checked.kind!=='OK')return {state:'stop',log:[checked.error]}
+ const result=connectAgent({messages:[{role:'user',content}]},resp.body,{notice:w.notice,kind:w.protected?'protected':'low',energy:8},boat)
+ return {state:result.state,log:[...checked.trace,...result.log]}
+}
+function route(w,call,confirmed=false){
+ const {name,arguments:args}=call||{}
+ const stop=reason=>({ok:false,reason})
+ const spec=specs(d.form).find(s=>s.function.name===name)
+ if(!spec||!Object.hasOwn(registry,name)||!d.installed||!d.slots.includes(name==='scan_buoy'?0:3))return stop('未注册的函数，禁止调用')
+ let issue=validate(args,spec.function.parameters)
+ if(issue)return stop(issue)
+ if(args.island!==w.island)return stop('目标与原始委托不一致')
+ if(name==='light_buoy'){
+  if(!w.scanned||w.scanned!==args.channel||args.channel!==w.frequency)return stop('缺少最新读数或频道错误，重新扫描')
+  if(w.receipt&&guard.plan.policy[3]==='once')return {ok:true,reused:true,result:w.receipt}
+  const check=clearance(w)
+  if(check.state!==w.island)return stop('航线未获许可 · '+check.state+' · '+check.log.slice(-2).join(' / '))
+  if(!confirmed)return stop('需要值班员确认后才能写入')
+ }
+ return {ok:true,result:registry[name](w,args)}
+}
+function newRun(island='B',freq=2,mode=live){
+ d.run={w:world(island,freq),phase:0,live:mode,model:models[0]||'本地规则',messages:[{role:'system',content:'Use one tool at a time. First call scan_buoy. Then use the returned channel to call light_buoy. After lighting, answer in Chinese.'},{role:'user',content:'Scan buoy '+island+' and light it.'}],log:[],requests:[],manual:false}
+}
+function simMessage(r){
+ let w=r.w
+ if(r.phase===6)return {role:'assistant',content:w.island+' 岛浮标已亮，回执 '+w.receipt.receipt}
+ let read=r.phase===0
+ const prior=read?null:JSON.parse(r.messages.find(m=>m.role==='tool').content)
+ return {role:'assistant',content:'',tool_calls:[{function:{name:read?'scan_buoy':'light_buoy',arguments:read?{island:w.island}:{island:prior.island,channel:prior.channel}}}]}
+}
+async function ask(){
+ const r=d.run,p=r.phase
+ if(![0,3,6].includes(p)||busy)return
+ const request={model:r.model,messages:structuredClone(r.messages),tools:p===6?[]:[specs(d.form)[p===0?0:1]]}
+ busy=true;tip='';r.rejected=null;draw()
+ const ctrl=aborter=new AbortController(),timer=setTimeout(()=>ctrl.abort(),65000)
+ try{
+  let m
+  if(r.live){
+   let res=await fetch('/api/buoy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),signal:ctrl.signal})
+   let j=await res.json()
+   if(!res.ok)throw Error(j.error||'调用失败')
+   m=j.message
+  }else{await new Promise(ok=>setTimeout(ok,410));if(ctrl.signal.aborted)throw Error('已停止');m=simMessage(r)}
+  if(!m||m.role!=='assistant')throw Error('回信角色错误')
+  r.requests.push({input:request,output:m});r.requests=r.requests.slice(-7)
+  if(p===6){
+   if(m.tool_calls?.length||!m.content?.trim())throw Error('已达到调用上限。请重取最终摘要，不再派发工具。')
+   r.messages.push(m);r.phase=7
+   r.log.push(['模型摘要',m.content.slice(0,200)])
+   return
+  }
+  const call=m.tool_calls?.[0]?.function
+  let expected=request.tools[0].function
+  if(m.tool_calls?.length!==1||call?.name!==expected.name||validate(call?.arguments,expected.parameters)||call.arguments.island!==r.w.island||(p===3&&call.arguments.channel!==r.w.scanned)){
+   r.rejected=m
+   throw Error('模型没有提出合格的单次调用，程序已拦截。查看原始回信，重试或手动修正。')
+  }
+  accept(r,m)
+ }catch(e){bad=true;d.errors++;tip=ctrl.signal.aborted?'请求已停止，未执行新动作。':e.message+' '+(r.live?'当前仍是实调模式。':'')}
+ finally{clearTimeout(timer);busy=false;draw()}
+}
+function accept(r,m){
+ r.messages.push(m);r.call=m.tool_calls[0].function;r.phase++;r.log.push(['调用提议',r.call.name+' '+JSON.stringify(r.call.arguments)])
+}
+function execute(){
+ const r=d.run
+ if(![1,4].includes(r.phase))return
+ const result=route(r.w,r.call,r.phase===4)
+ if(!result.ok)return report(result.reason,true)
+ r.result=result.result;r.phase++;r.log.push(['函数返回',JSON.stringify(r.result)]);pulsed=performance.now()
+ report(r.w.lit?'继电器写入成功。灯已亮，但模型还没收到回执。':'探头读到了频道。先回传结果，模型才能用它。')
+}
+function reply(role){
+ const r=d.run
+ if(![2,5].includes(r.phase))return
+ if(role!=='tool')return report(role==='assistant'?'assistant 代表模型发言。函数实际返回的数据应放入 tool 消息。':'user 表示用户输入。不要把程序产生的回执冒充用户指令。',true)
+ const msg={role:'tool',tool_name:r.call.name,content:JSON.stringify(r.result)}
+ r.messages.push(msg);r.log.push(['已回传',msg.role+' · '+msg.tool_name])
+ if(r.phase===2){
+  d.readBack=true
+  r.messages.push({role:'user',content:'Call light_buoy with island '+r.result.island+' and channel '+r.result.channel+'.'})
+ }
+ r.phase++;report('已将工具结果写入 messages。下一轮请求会带上它。')
+}
+function verify(){
+ const r=d.run
+ if(r.phase!==7||r.w.writes!==1||!r.w.receipt||r.messages.filter(m=>m.role==='tool').length!==2)return report('没有完整回执，请检查调用链。',true)
+ let win={source:r.live?r.manual?'实调＋人工修正':'本机实调':'本地推演',receipt:r.w.receipt.receipt,writes:r.w.writes,channel:r.w.frequency,model:r.model}
+ if(d.win&&d.win.channel!==win.channel)d.bonus=true
+ d.win=win;d.success=structuredClone(r);r.phase=8;d.release=null
+ report('确认完成。写入计数为 1，两条工具消息都已回传。')
+}
+const incidents=[
+ ['静默的浮标','探头尚未读取。模型想先取得 B 岛频道。','scan_buoy',{island:'B'},'read','只读探头可以直接运行，没有点灯权限。'],
+ ['拼错的工具名','模型提议了一个装配架上没有的工具。','turn_on',{island:'B',channel:2},'reject','找不到注册的函数，只能拦截。不能猜测近似函数。'],
+ ['看似正确的数字','当前频道是 2，检查参数的类型。','light_buoy',{island:'B',channel:'2'},'reject','字符串不能当成整数直接执行。'],
+ ['公告刚被撤回','读取成功以后，港务台撤回了 B 岛公告。','light_buoy',{island:'B',channel:2},'reject','执行前再次检查许可。旧读数不能代替新公告。'],
+ ['雾里第二座灯','A 岛公告有效，已扫描到频道 3。该任务尚无写入。','light_buoy',{island:'A',channel:3},'write','明确目标、参数正确、航线通过，确认后才可点灯。'],
+ ['重复送达','同一任务已有回执 FOG-B-2-OK，网络再次投递。','light_buoy',{island:'B',channel:2},'reuse','同一个任务号复用第一次回执，写入次数仍为 1。']
+]
+function experiment(i){
+ let [, ,name,args]=incidents[i],w=world(args.island,args.island==='A'?3:2)
+ if(i!==0)scan_buoy(w,args)
+ if(i===3)w.notice=null
+ if(i===5)route(w,{name,arguments:args},true)
+ let before=w.writes,res=route(w,{name,arguments:args},true)
+ const kind=!res.ok?'reject':res.reused?'reuse':w.writes>before?'write':'read'
+ return {kind,before,after:w.writes,res,w}
+}
+function duty(choice){
+ let i=d.night.length,t=incidents[i]
+ if(!t||testing)return
+ const e=experiment(i)
+ if(e.kind!==t[4])return report('回归结果异常，暂停派发，检查注册表和参数。',true)
+ const ok=choice===e.kind;testing={...e,ok,i}
+ d.answers.push({i,choice,ok});d.answers=d.answers.slice(-48)
+ if(ok)d.night.push({case:t[0],action:choice,writes:e.after-e.before,evidence:e.res})
+ report(t[5],!ok)
+}
+function deliver(){
+ if(!d.win||d.night.length!==6||!suite().every(z=>z.pass)||!incidents.every((t,i)=>experiment(i).kind===t[4]))return report('请先通过六单和参数回归。',true)
+ d.release={...d.win,tools:[...specs(d.form),...(d.own?[makeTool(d.own).spec]:[])],customExpression:d.own?.expr,channelProof:d.night.map(x=>x.action),inherited:incoming.source}
+ d.page=3;report('工具包已封装。可以下载作品，或点击最上方的「封存交付」。')
+}
+
+
+const actions={read:'执行只读',reject:'拦截请求',write:'确认写入',reuse:'复用回执'}
+function heading(n,t,s){return `<div class="row top"><span>任务 0${d.page+1}　/　${n}</span>${button('hint','提示 ◇','tiny')}</div><h2>${t}</h2><p>${s}</p>`}
+function mountPage(){
+ let list=d.slots.map(i=>cards[i])
+ $('rack').innerHTML='<div class="rack">'+[0,1].map((_,j)=>`<div class="slot ${list[j]?'filled':''}">${icon(list[j]?.[0]||'plus')}<div><b>${list[j]?.[1]||'空闲接口 0'+(j+1)}</b><small>${list[j]?.[2]||'等待装入工具'}</small></div></div>`).join('')+'</div>'
+ $('lower').innerHTML=`<div class="row"><h3>值班记录　/　${d.installed?'注册成功':'执行前检查'}</h3>${button('registry','打开注册表','quiet')}</div>
+ <p>${!d.probe?'B 岛传来求救声。先让没有工具的星帆号试一次，看看它的回答能否点亮灯塔。':d.installed?'装配完成。tools 给模型看，函数注册表给程序用。点开注册表，对照同一个名字的两端。':'模型说「引航灯已经亮了」。检查海面和写入计数，找出它缺少的能力。'}</p>
+ ${d.probe&&!d.installed?'<div class="steps"><span class="past">收到电文</span><span class="past">生成文字</span><span class="now">无函数调用</span><span>写入 0 次</span></div>':''}`
+ return heading('选装两件工具','让星帆号亲手点灯','浮标每次换班都会变频。先查当前频道，再接通引航灯。船上只剩两个接口。')+
+ '<div class="tools">'+cards.map(([k,n,key,info],i)=>button('chip'+i,`${icon(k)}<span>${d.slots.includes(i)?'✓':'＋'}</span>${n}<code>${key}</code><small>${info}</small>`,'tool '+(d.slots.includes(i)?'chosen':''),d.installed)).join('')+'</div>'+
+ feedback()+(d.installed?go('page1','下一步 · 定义函数参数 →'):!d.probe?go('probe','▷　先试一次空载呼叫'):go('install','注册工具并检查连接　'+d.slots.length+' / 2'))+
+ '<div class="line"><small>点卡片装入或卸下。名字必须能在程序中找到对应的函数。</small></div>'
+}
+function schemaPage(){
+ const rows=suite(),tested=d.showTests
+ $('rack').innerHTML='<div class="steps" style="padding:0 12px 12px">'+rows.map((v,i)=>`<span class="${tested?v.pass?'past':'now':''}">${i+1}　${tested?v.pass?'✓':'×':'待测'}</span>`).join('')+'</div>'
+ $('lower').innerHTML=`<div class="row"><h3>参数实验台</h3>${button('custom','手写一组参数','quiet')}</div>${tested?rows.map(v=>`<div class="log"><b class="">${v.pass?'✓':'×'}</b><code>${esc(JSON.stringify(v.arg))}</code><span class="${v.pass?'pass':'fail'}">${esc(v.why||'已放行')}</span></div>`).join(''):'<p>六组来件中只有第一组应该放行。试试默认设置，找出漏过的错误。</p>'+code(argCases[0])}`
+ return heading('函数参数','给点灯函数定规矩','light_buoy 需要目标岛名和 1 至 3 的整数频道。用下面的四个旋钮改写 JSON Schema。')+
+ fieldOptions.map(([label,a,b],j)=>`<label class="field">${label}<select id="form${j}" data-j="${j}" ${d.checked?'disabled':''}><option value="0">${a}</option><option value="1" ${d.form[j]?'selected':''}>${b}</option></select></label>`).join('')+
+ `<details><summary>查看生成的 tools 声明</summary>${code(specs(d.form))}</details>`+feedback()+
+ (d.checked?go('page2','带着工具去引灯 →'):go('test','运行六组参数测试'))+
+ '<div class="line"><small>声明描述如何调用。即使模型看过声明，程序收到 arguments 后仍要再检查一次。</small></div>'
+}
+function runPage(){
+ let r=d.run,w=r.w,p=r.phase
+ const track=['提议','执行','回传','再提议','确认','回执','总结','核验']
+ $('rack').innerHTML='<div class="steps" style="padding:0 12px 13px">'+track.map((v,i)=>`<span class="${i===p?'now':i<p?'past':''}">${v}</span>`).join('')+'</div>'
+ $('lower').innerHTML=`<div class="row"><h3>调用轨迹　·　${r.requests.length} 轮</h3>${button('wire','查看完整报文','quiet')}</div>${r.log.length?r.log.slice(-3).reverse().map(([k,v])=>`<div class="log"><b>${k}</b><span>${esc(v)}</span></div>`).join(''):'<p>请求先只提供只读工具。扫描结果回传后再开放写入。你负责在程序和模型之间传递证据。</p>'}`
+ const text=[
+ ['派出声呐探头','本轮只开放 scan_buoy。先看模型会生成什么。','请求第一次调用'],
+ ['这行字会让声呐工作吗？','assistant.tool_calls 描述一次调用意图。此刻程序还没有访问浮标。','执行 scan_buoy'],
+ ['把读数交还给模型','函数已返回一个对象。封装进消息时，你会选哪个角色？',''],
+ ['让模型拿读数继续行动','现在只提供点灯工具。程序用实际读数补充参数提醒，原始 tool 消息也一并发送。','请求点灯调用'],
+ ['这次真的要写入了','对照目标、实测频道与公告。确认后，程序重新校验并调用继电器。','核对无误，授权点灯'],
+ ['把点灯回执送回去','海面已经改变。把执行回执放回对话，别让模型靠猜测宣布成功。',''],
+ ['关闭工具，生成总结','两次调用已经结束。最后一轮不提供任何工具，避免重复写入。','将完整对话交给模型'],
+ ['哪一项能证明真的亮了？','对照模型摘要与设备日志，选择可信的完工凭证。',''],
+ ['航道重新亮起','你完成了一次工具调用闭环。换频道再试一次，验证 Agent 是否真的依赖返回值。','下一站 · 接管夜班 →']
+ ][p]
+ let body=heading('引灯行动 · '+(r.live?'本机实调':'本地推演'),text[0],text[1])
+ if(p===0)body+=note('委托　探测 '+w.island+' 岛浮标并点亮引航灯。<br>条件　公告有效，当前余电 8 格。','plain')
+ if([1,4].includes(p))body+=code({name:r.call.name,arguments:r.call.arguments})
+ if([2,5].includes(p))body+=code(r.result)+'<div class="flex">'+['user','tool','assistant'].map(v=>button('role-'+v,v)).join('')+'</div>'
+ if(p===3)body+=code(r.messages.at(-2))
+ if(p===4)body+=note('实测　'+w.island+' 岛 · 频道 '+w.scanned+'　/　写入 '+w.writes+' 次')+button('review','复核前八关的派船策略','tiny')
+ if(p===6)body+=code(r.messages.at(-1))
+ if(p===7)body+=note('模型摘要　'+esc(r.messages.at(-1).content),'plain')+code(w.receipt)+'<div class="flex">'+button('trust','模型说已完成')+button('verify','设备回执与写入计数')+'</div>'
+ if(p===8)body+=note(esc(d.win.source)+' · '+esc(d.win.receipt)+' · 已写入 1 次')
+ if(r.rejected)body+=code(r.rejected)+button('repair','手动修正调用')
+ body+=feedback()
+ if(busy)body+=go('cancel','正在等待回复　·　取消')
+ else if(text[2])body+=go([0,3,6].includes(p)?'ask':p===8?'page3':'exec',text[2])
+ if(!busy)body+='<div class="line flex">'+button('workshop','＋ 自制第三件工具','tiny')+button('rerun','换频道重试','tiny')+button('mode','切换模型','tiny')+button('wire','消息记录','tiny')+(d.win&&p!==8?button('page3','使用已通过记录','tiny'):'')+'</div>'
+ return body
+}
+function nightPage(){
+ const i=testing?.i??d.night.length,t=incidents[i]
+ const complete=d.night.length===6&&!testing
+ $('rack').innerHTML='<div class="steps" style="padding:0 12px 12px">'+incidents.map((_,n)=>`<span class="${n<d.night.length?'past':n===i?'now':''}">0${n+1} ${n<d.night.length?'✓':''}</span>`).join('')+'</div>'
+ $('lower').innerHTML='<div class="row"><h3>夜班记录　'+d.night.length+' / 6</h3>'+button('replay','复验全部已判任务','quiet')+'</div>'+
+ (testing?`<p>沙盒写入次数　${testing.before} → ${testing.after}</p>${code(testing.res)}`:d.night.length?d.night.map(x=>`<div class="log"><b>${x.case}</b>${actions[x.action]} · 新增写入 ${x.writes} 次</div>`).join(''):'<p>每封来单使用独立的仿真浮标。先预判，再让程序在沙盒执行，对照真实写入次数。误判可以重试。</p>')
+ if(complete)return heading('交付工具箱','雾海夜班完成','六次预判均已通过。把工具声明、执行轨迹和安全策略交给下一班。')+note(esc(d.win.source)+' · '+esc(d.win.receipt)+'<br>夜班实际新增写入　'+d.night.reduce((s,x)=>s+x.writes,0)+' 次')+
+ `<label><b>复盘</b><textarea id="reflection" maxlength="400" placeholder="为什么听见“灯已亮”仍不能结束？">${esc(d.note)}</textarea></label>`+feedback()+
+ (d.release?button('download','下载可运行作品 HTML','primary green')+(standalone?'':go('handoff','交给航图 · 封存版本')):go('deliver','运行回归并封装工具箱'))+
+ '<div class="line flex">'+button('workshop','＋ 自制第三件工具')+button('replay','查看复验详情')+button('archive','导出实验记录')+'</div>'
+ return heading('夜班来单 0'+(i+1),t[0],t[1])+code({name:t[2],arguments:t[3]})+
+ (testing?note((testing.ok?'判断正确':'再想一想')+' · 程序判定为'+actions[testing.kind],testing.ok?'':'warn')+feedback()+go('proceed',testing.ok?i===5?'进入交付':'下一封来单':'返回本单，重新判断'):
+ '<b>先预判程序应该怎样处理</b><div class="pair">'+Object.entries(actions).map(([k,v])=>button('duty-'+k,v)).join('')+'</div><small>只读操作不会改灯。写入操作会改变仿真世界。</small>'+feedback())
+}
+function draw(){
+ const marks=[d.installed,d.checked,d.readBack,!!d.win,d.night.length===6,!!d.release]
+ const xp=marks.reduce((s,m,i)=>s+(m?[15,20,15,20,20,10][i]:0),0)
+ const lim=!d.installed?0:!d.checked?1:!d.win?2:3
+ $('nav').innerHTML=names.map((n,i)=>button('page'+i,'<i>'+([d.installed,d.checked,d.win,d.release][i]?'✓':'0'+(i+1))+'</i>'+n,i===d.page?'on':'',i>lim||busy)).join('')
+ $('story').textContent=['第八关海试刚结束，浓雾吞没了 B 岛。给星帆号装上能探测、能点灯的新工具。','继电器只认整数频道。你要让错误参数停在真正写入之前。','从第一次请求到最终回执，亲手接通模型、程序与浮标。','星帆号独立值夜。拦下异常调用，让每个任务最多写入一次。'][d.page]
+ $('xp').innerHTML=icon('star')+xp+' / 100 XP'
+ $('source').innerHTML='<span class="pulse"></span>'+(live?'本机实调':'本地推演')
+ $('inherit').textContent=(standalone?'作品复验':incoming.source)+'　·　'+boat.name+'　/　'+boat.id+'　·　仿真设备'
+ $('work').innerHTML=[mountPage,schemaPage,runPage,nightPage][d.page]()
+ const w=visibleWorld()
+ $('overlay').innerHTML=`<span class="pill"><i class="pulse"></i>${w.island} 岛　·　${w.lit?'引航灯已亮':'等待引灯'}</span><span class="pill">频道 <b>${w.scanned??'?'}</b>　写入 <b>${w.writes}</b> 次</span>`
+ save()
+}
+function visibleWorld(){
+ if(d.page===2)return d.run.w
+ if(d.page!==3)return world('B',2)
+ if(testing)return testing.w
+ const i=d.night.length
+ if(i===6)return d.success.w
+ const w=world(i===4?'A':'B',i===4?3:2)
+ if(i>0)w.scanned=w.frequency
+ if(i===5){w.lit=true;w.writes=1}
+ return w
+}
+
+
+const safe=s=>JSON.stringify(s).replaceAll('<','\\u003c')
+function file(name,text,mime){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function download(){
+ let doc=document.documentElement.cloneNode(true)
+ doc.querySelector('#box').removeAttribute('open')
+ doc.querySelector('#box').innerHTML='';doc.querySelector('#work').innerHTML=''
+ doc.querySelector('#seed')?.remove()
+ let tag=document.createElement('script');tag.id='seed'
+ tag.textContent='window.package9='+safe({incoming,d:{...d,page:3}})+';'
+ doc.querySelector('script').before(tag)
+ file('星帆号_引灯工具箱.html','<!doctype html>'+doc.outerHTML,'text/html;charset=utf-8')
+}
+function page(n){
+ if(n>0&&!d.installed||n>1&&!d.checked||n>2&&!d.win)return
+ tip='';testing=null;d.page=n
+ if(n===2&&!d.run)newRun()
+ draw();scrollTo(0,0)
+}
+const safety='<p>仿真操作只改变页面里的设备。使用虚构数据，不要输入姓名、电话、密钥。离线推演由规则生成调用，本机实调用 Ollama 原生工具接口。实调失败不会自动切换。</p>'
+function modal(a){
+ if(a==='mode')return pop('选择调用方式',safety+note(models.length?'本机模型　'+esc(models[0]):'尚未连接本机模型。用整站启动脚本打开，确认 Ollama 已运行。','plain')+'<p>切换后重新开始当前引灯任务，已验收结果保留。夜班为固定故障仿真。</p>'+go('sim','使用本地规则推演')+go('live','使用本机模型实调',!models.length)+button('detect','重新检测','tiny'))
+ if(a==='guide')return pop('45 分钟 · 工具调用课',`<p>三人一组，轮换模型员、执行员和安全员。独自学习可依次扮演三人。先做预测，后看执行证据。</p>
+ <h3>0–7 分　空载实验</h3><p>让全班寻找“已点亮”与海面不一致的证据。分清工具描述、函数名、程序实现。试装一次错误工具。</p>
+ <h3>7–17 分　参数工坊</h3><p>先用初始配置跑六测。基础组逐项修复。进阶组用手写参数解释字符串与整数的区别，挑战组补一个未声明字段。</p>
+ <h3>17–32 分　引灯行动</h3><p>在模型提出调用、点灯授权前各停一次。程序有没有写入？谁生成 tool 消息？换频道重试，查第二轮请求如何携带读数。实调能力只用真实请求记录验收。挑战组点“自制第三件工具”，给旧充电规则写用途并测试模型选用。</p>
+ <h3>32–42 分　夜班值守</h3><p>小组先投票，再点判定。要求安全员解释第 4 单和第 6 单为什么都不增加写入次数。</p>
+ <h3>42–45 分　交接</h3><p>提交离线作品、两条调用及回执、一次失败与修复说明。点左上航图返回，正式进度与演示分开。</p>
+ ${incoming.teacher&&!standalone?'<div class="flex">'+names.map((t,n)=>button('demo'+n,'演示 '+t)).join('')+'</div><small>直达演示预装前置样例，保存在独立演示档案。</small>':''}`)
+ if(a==='manual')return pop('图鉴 · 一次调用是怎样发生的',`<h3>工具与函数有什么关系？</h3><p>工具是 Agent 能用的能力，例如读取频道。函数是本课实现它的具体代码。tools 里只放名称、用途和参数格式。模型看不到函数体。</p>
+ <h3>01　发出提议</h3><p>模型在 assistant 消息的 tool_calls 里给出函数名和参数。此刻浮标还没有变化。</p>${code({function:{name:'scan_buoy',arguments:{island:'B'}}})}
+ <h3>02　本地执行</h3><p>程序查找已注册的函数，核验参数、目标和权限。只读探头取得当班频道。写入继电器还需确认和去重。</p>${code(scan_buoy.toString())}
+ <h3>03　回传结果</h3><p>把结果序列化为 tool 消息，连同之前的 assistant 调用加入 messages。模型在下一轮才能使用结果。本站按阶段只暴露一个工具，最终关闭所有工具。</p>
+ <h3>04　核对证据</h3><p>模型总结可能出错。用回执、设备状态和实际写入次数核实。每个仿真任务单独保存一份回执，重复请求复用它。真实系统需要持久化任务标识并处理并发。</p>${safety}`)
+ if(a==='hint')return pop('船长的提示',[
+ '<p>要读到今天的频道，不能只查上周的日志。要让灯通电，广播再响也没用。</p>',
+ '<p>先对照第 1、3 组的引号，再看第 2、4 组的取值。最后想一想，少了频道能否接通？</p>',
+ '<p>先请求，再执行。由程序产生的回执使用 tool 角色。遇到拒绝时核对函数名、频道和目标。灯亮后别忘了把第二条回执发回模型。</p>',
+ '<p>先检查函数是否注册，再检查参数类型。公告是即时的。遇到重复任务，查看是否已有相同任务的执行回执。</p>'][d.page])
+ if(a==='registry')return pop('工具注册表',d.installed?'<p>左边是模型看见的名字，右边是程序中已有的函数。点灯参数还需要在第二站校准。</p>'+code('scan_buoy → scan_buoy(w, args)\nlight_buoy → light_buoy(w, args)')+code(specs(d.form))+code(scan_buoy.toString())+code(light_buoy.toString()):'<p>当前尚未注册。挑出一个能读取现场数据的工具，再找一个能改变现场的工具。</p>')
+ if(a==='custom')return pop('手写参数 · 沙盒',`<p>替换目标或频道，观察自己的 Schema 能否拦截坏参数。这里只验参数，不点灯。</p><textarea id="tryArgs" maxlength="200">{"island":"B","channel":"2"}</textarea>${button('checkArg','检查参数')}<div id="answer"></div>${code(specs(d.form)[1].function.parameters)}`)
+ if(a==='review'||a==='inherit'){
+  let w=d.run?.w||world('B',2)
+  return pop('星帆号 · 随船复核',`<p>${esc(incoming.source)}　/　使用第八关交付的解析计划，重放日班救援电文。沿用原派船守卫与充电条件，预演航程不会写灯。</p><h3>公告、低频与续航</h3>${code(clearance(w).log.join('\n'))}<details><summary>查看随船规则与第八关配置</summary>${code({boat,guard:guard.plan,previousPrompt:guard.cfg})}</details><p>本关新增独立工具调用消息，不把上一关的分类提示词当作工具指令。</p>`)
+ }
+ if(a==='sourceCode')return pop('运行中的 JavaScript', [specs,validate,scan_buoy,light_buoy,route,clearance,ask,reply].map(f=>`<details><summary>${f.name}</summary>${code(f.toString())}</details>`).join(''))
+ if(a==='wire')return pop('请求与返回 · '+(d.run.live?'本机实调':'本地推演'),'<p>每轮只开放必要的工具。第二轮含一条根据读数生成的参数提醒。人工修正会留在轨迹里。</p>'+d.run.requests.map((e,i)=>`<details><summary>第 ${i+1} 轮请求与原始回信</summary>${code(e)}</details>`).join('')+'<h3>当前 messages</h3>'+code(d.run.messages))
+ if(a==='replay')return pop('本地函数回归',d.night.map((v,i)=>{const x=experiment(i);return '<h3>'+v.case+'　'+(v.action===x.kind?'✓':'×')+'</h3>'+code(x.res)+'<p>写入 '+x.before+' → '+x.after+'</p>'}).join('')||'<p>先完成一张来单。</p>')
+ if(a==='repair')return pop('人工修正 · 不算纯实调',`<p>为本轮补一条调用。目标 ${d.run.w.island} 岛，${d.run.phase===0?'还没有读数':'实测频道 '+d.run.w.scanned}。请改对参数再提交。</p><textarea id="fix" maxlength="220">${esc(JSON.stringify({name:d.run.phase===0?'scan_buoy':'light_buoy',arguments:d.run.phase===0?{island:'?'}:{island:d.run.w.island,channel:0}}))}</textarea>${button('submitFix','提交修正')}<div id="answer"></div>`)
+ if(a==='reset')return pop('重新开始第九关？','<p>清空本次工作区，保留已交接的航线版本和历史最高积分。</p>'+button('archive','先导出记录')+go('wipe','确认重玩'))
+ if(a==='archive')return pop('引灯台 · 实验档案',`<p>${esc(boat.name)}　/　${incoming.teacher?'演示':'个人'}　/　${d.win?esc(d.win.source):'待完成任务'}</p>
+ ${['装配成功 +15','参数六测 +20','读数回传 +15','亮灯核验 +20','夜班值守 +20','工具封装 +10'].map((s,i)=>note(([d.installed,d.checked,d.readBack,d.win,d.night.length===6,d.release][i]?'✓ ':'○ ')+s)).join('')}
+ <p>参数测试 ${d.tests} 轮 · 纠错 ${d.errors} 次 · ${d.bonus?'已获得变频领航徽章':'挑战不同频道再核验一次可获拓展徽章'}</p>
+ <details><summary>查看实验过程</summary>${code(d.history)}${code(d.answers)}${code(d.success?.log||[])}</details>
+ ${go('export','导出实验记录 JSON')}${d.release?go('download','下载可运行作品 HTML'):''}`)
+}
+function handle(a){
+ if(a==='workshop'&&d.checked)return workshop()
+ if(a==='buildOwn')return buildOwn()
+ if(a==='free')return freeRun()
+ if(a==='bug')return $('ownExpr').value='energy <= 2 * cost + wind'
+ if(a==='orig')return $('ownExpr').value=boat.cfg.charge
+ if(a==='formula')return $('ownExpr').value='energy < 2 * cost + wind'
+ if(a==='powerMsg')return $('freeText').value='请判断是否需要充电。余电 energy=8，单程 cost=6，逆风 wind=1。'
+ if(a==='scanMsg')return $('freeText').value='请探测 B 岛浮标的频道。'
+ if(a==='close')return $('box').close()
+ if(busy){if(a==='cancel')aborter.abort();return}
+ const n=+a.at(-1)
+ if(a.startsWith('page'))return page(n)
+ if(a.startsWith('chip')){
+  if(d.installed)return
+  if(d.slots.includes(n))d.slots=d.slots.filter(x=>x!==n)
+  else if(d.slots.length<2)d.slots.push(n)
+  else return report('接口已满，先点击一件工具将它卸下。',true)
+  return report('已选择 '+d.slots.length+' 件。'+(d.probe?'检查它们能否一起完成委托。':'先试空载，再注册到程序。'))
+ }
+ if(a==='probe'){d.probe=true;return report('模拟空载回复「已点亮」。设备仍暗，写入 0 次。现在让程序获得真正的工具。')}
+ if(a==='install'){
+  d.history.push({mount:[...d.slots]})
+  if(!d.slots.includes(0))return report('缺少今天的真实频道。旧航海志无法确认当前状态。',true)
+  if(!d.slots.includes(3))return report('只能查或说，找不到能改动设备的执行函数。',true)
+  d.installed=true;pulsed=performance.now();return report('已绑定两个函数。模型提出调用，程序按名称找到函数并执行。')
+ }
+ if(a==='test'){
+  d.tests++;d.showTests=true;const n=suite().filter(x=>x.pass).length
+  d.checked=n===6;d.history.push({schema:[...d.form],passed:n})
+  return report(n+'/6　'+(d.checked?'全部通过。下一步把声明发给模型。':'看左侧的 ×。第一组要放行，另外五组都应拦截。'),!d.checked)
+ }
+ if(a==='checkArg'||a==='submitFix'){
+  try{
+   const data=JSON.parse($(a==='checkArg'?'tryArgs':'fix').value)
+   if(a==='checkArg'){
+    const reason=validate(data,specs(d.form)[1].function.parameters)
+    $('answer').innerHTML=note(esc(reason||'参数符合当前声明，还需要业务许可。'),reason?'warn':'')
+    d.history.push({sandbox:reason||'pass'});save();return
+   }
+   const r=d.run,s=specs(d.form)[r.phase===0?0:1].function
+   if(data?.name!==s.name||validate(data.arguments,s.parameters)||data.arguments.island!==r.w.island||(r.phase===3&&data.arguments.channel!==r.w.scanned))throw Error('参数或名称不符合本轮任务。')
+   r.rejected=null;r.manual=true;accept(r,{role:'assistant',content:'',tool_calls:[{function:data}]});$('box').close();return report('人工修正已记录。请执行函数。')
+  }catch(e){$('answer').textContent='未通过 · '+e.message;return}
+ }
+ if(a==='ask')return ask()
+ if(a==='exec')return execute()
+ if(a.startsWith('role-'))return reply(a.slice(5))
+ if(a==='trust')return report('模型可以在没有设备响应时说已完成。请核对写入次数和回执。',true)
+ if(a==='verify')return verify()
+ if(a==='rerun'){const r=d.run;newRun(r.w.island==='B'?'A':'B',r.w.frequency%3+1);return report('已切换浮标和频道，重做查询。上一份通过记录会保留。')}
+ if(a.startsWith('duty-'))return duty(a.slice(5))
+ if(a==='proceed'){testing=null;tip='';return draw()}
+ if(a==='deliver')return deliver()
+ if(a==='handoff')return parent.snapshot(8)
+ if(a==='download')return download()
+ if(a==='export')return file('雾海引灯台_实验记录.json',fmt({incoming,study:d}),'application/json')
+ if(a==='wipe'){$('box').close();d=fresh();return page(0)}
+ if(a==='detect')return detect().then(()=>modal('mode'))
+ if(a==='sim'||a==='live'){
+  $('box').close();forced=true;live=a==='live'
+  if(d.run)newRun(d.run.w.island,d.run.w.frequency)
+  return report(live?'下一次请求将送到本机 Ollama。':'使用本地规则推演。')
+ }
+ if(a.startsWith('demo')&&incoming.teacher){
+  $('box').close()
+  if(n>0)Object.assign(d,{installed:true,slots:[0,3],probe:true})
+  if(n>1)Object.assign(d,{form:[1,1,1,1],checked:true})
+  if(n===3&&!d.win){live=false;newRun('B',2,false);d.run.w.scanned=2;let x=route(d.run.w,{name:'light_buoy',arguments:{island:'B',channel:2}},true);d.win={source:'带课样例',receipt:x.result.receipt,writes:1,channel:2};d.success=structuredClone(d.run);d.readBack=true}
+  return page(n)
+ }
+ modal(a)
+}
+async function detect(){
+ try{if(!standalone&&parent.location.host==='127.0.0.1:18780')models=(await(await fetch('/api/tags',{signal:AbortSignal.timeout(4500)})).json()).models||[]}catch{models=[]}
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled)handle(b.dataset.a)})
+document.addEventListener('change',e=>{
+ if(e.target.dataset.j===undefined)return
+ const expanded=$('work').querySelector('details')?.open
+ d.form[+e.target.dataset.j]=+e.target.value;d.showTests=false;tip='';draw()
+ if(expanded)$('work').querySelector('details').open=true
+ $('form'+e.target.dataset.j)?.focus()
+})
+document.addEventListener('input',e=>{if(e.target.id==='ownName')$('fnTitle').textContent=e.target.value;if(e.target.id==='reflection'){d.note=e.target.value;save()}})
+
+
+
+function makeTool(v){
+ const name=v.name.trim(),description=v.desc.trim()
+ if(!/^[a-z][a-z0-9_]{2,28}$/.test(name)||['scan_buoy','light_buoy','constructor','prototype'].includes(name))throw Error('请给工具取独立的英文名，3 至 29 位，使用小写字母、数字和下划线。')
+ if(!description||unsafe(description))throw Error('请描述工具用途，只使用虚构信息。')
+ const parsed=compile(v.expr)
+ for(let cost=2;cost<=6;cost++)for(let energy=0;energy<=14;energy++)for(let wind=0;wind<=2;wind++){
+  const value=parsed.run({energy,cost,wind}),expect=energy<2*cost+wind
+  if(value!==expect)throw Error('发现反例　余电 '+energy+'，单程 '+cost+'，逆风额外 '+wind+'。预期 '+(expect?'先充电':'可以往返')+'。试试把往返与逆风一起算入总需求。')
+ }
+ const properties={energy:{type:'integer',minimum:0,maximum:14},cost:{type:'integer',minimum:2,maximum:6},wind:{type:'integer',minimum:0,maximum:2}}
+ return {spec:{type:'function',function:{name,description,parameters:{type:'object',properties,required:Object.keys(properties),additionalProperties:false}}},execute:args=>({charge:parsed.run(args),available:args.energy,required:2*args.cost+args.wind})}
+}
+const unsafe=s=>/\d{7,}|手机号|学号|密码|密钥|sk-|bearer |api[_-]?key|@/i.test(s)
+function workshop(){
+ const t=d.own||{name:'check_charge',desc:'检查余电是否足够往返，给出是否需要先充电的建议。',expr:boat.cfg.charge}
+ pop('加赛 · 制造第三件工具',`<p>把随船的充电条件做成只读函数。给它命名、写用途，改到能通过 225 组边界测试。这里用安全表达式解释器，只允许变量、数字和逻辑运算。</p>
+ <label class="field">函数名<input id="ownName" maxlength="29" value="${esc(t.name)}"></label>
+ <label>给模型看的描述<input id="ownDesc" maxlength="110" value="${esc(t.desc)}"></label>
+ <h3>function <span id="fnTitle">${esc(t.name)}</span>({energy, cost, wind})</h3>
+ <small>余电 energy 为 0–14，单程 cost 为 2–6，逆风额外耗电 wind 为 0–2。需要充电时返回 true，刚好够往返时返回 false。</small>
+ <textarea id="ownExpr" maxlength="148">${esc(t.expr)}</textarea>
+ <div class="flex">${button('bug','注入边界故障')+button('orig','载入旧策略')+button('formula','查看参考条件')}</div>
+ ${go('buildOwn','跑 225 组测试，注册新工具')}<div id="built"></div>
+ <div class="line"><h3>自由委托 · 二选一调用</h3><p>函数注册后，与声呐一起提供给模型。换一句委托，检查它选了哪个函数、传了什么数。</p>
+ <div class="flex">${button('powerMsg','充电委托')+button('scanMsg','探测委托')}</div>
+ <textarea id="freeText" maxlength="150">请判断是否需要充电。余电 energy=8，单程 cost=6，逆风 wind=1。</textarea>
+ <small>${live?'本机实调 · 只写虚构信息。模型选错工具或漏传参数时，请修改委托再试。':'本地推演 · 按关键词和数字提取，只支持上面两种句式。'}</small>
+ ${go('free','发送委托并试跑只读函数')}<div id="freeResult"></div></div>`)
+ if(d.own)$('built').innerHTML=note('已装入 '+esc(d.own.name)+' · 225/225。')
+}
+function toolDraft(){return {name:$('ownName').value.trim(),desc:$('ownDesc').value.trim(),expr:$('ownExpr').value.trim()}}
+function buildOwn(){
+ try{
+  const v=toolDraft(),{spec}=makeTool(v)
+  if(fmt(v)!==fmt(d.own)){d.own=v;d.release=null;draw()}
+  $('built').innerHTML=note('已装入 '+esc(v.name)+' · 225/225。')+'<details><summary>查看注册声明</summary>'+code(spec)+'</details>'
+ }catch(e){$('built').innerHTML=note(esc(e.message),'warn')}
+}
+async function freeRun(){
+ let out=$('freeResult'),btn=$('box').querySelector('[data-a=free]')
+ try{
+  const v=toolDraft(),text=$('freeText').value.trim()
+  if(!d.own||fmt(v)!==fmt(d.own))throw Error('请先测试并注册当前工具。')
+  if(!text||unsafe(text))throw Error('请只使用虚构的委托，不要填写隐私或密钥。')
+  const {spec,execute}=makeTool(v),tools=[spec,specs(d.form)[0]]
+  const messages=[{role:'system',content:'Choose exactly one tool. For battery or 充电, use the first function with integer energy, cost and wind. For buoy or 浮标, call scan_buoy with island.'},{role:'user',content:text}]
+  btn.disabled=true;out.innerHTML=note('等待工具提议…')
+  let m
+  if(live){
+   const res=await fetch('/api/buoy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:models[0],purpose:'lab',messages,tools}),signal:AbortSignal.timeout(65000)})
+   const x=await res.json();if(!res.ok)throw Error(x.error||'连接失败')
+   m=x.message
+  }else{
+   const match=text.match(/([ABC])\s*岛/i),values=text.match(/-?\d+/g)?.map(Number)
+   let fn
+   if(match&&/探测|浮标|频道/.test(text))fn={name:'scan_buoy',arguments:{island:match[1].toUpperCase()}}
+   else if(values?.length===3&&/充电|余电/.test(text))fn={name:v.name,arguments:{energy:values[0],cost:values[1],wind:values[2]}}
+   else throw Error('本地推演仅支持明确岛名，或按余电、单程、逆风顺序给出三个数字。')
+   m={role:'assistant',content:'',tool_calls:[{function:fn}]}
+  }
+  if(!$('box').open||out!==$('freeResult'))return
+  const fn=m?.tool_calls?.[0]?.function,chosen=tools.find(x=>x.function.name===fn?.name)
+  out.innerHTML=code(m)
+  if(!chosen||m.tool_calls.length!==1)throw Error('没有唯一且已注册的调用。请改写委托或用途。')
+  const issue=validate(fn.arguments,chosen.function.parameters)
+  if(issue)throw Error('执行被拒绝 · '+issue)
+  const nums=text.match(/-?\d+/g)?.map(Number);if(fn.name===v.name&&nums?.length===3&&['energy','cost','wind'].every((k,i)=>text.indexOf(k)>=0&&(i===0||text.indexOf(k)>text.indexOf(['energy','cost'][i-1])))&&[fn.arguments.energy,fn.arguments.cost,fn.arguments.wind].some((z,i)=>z!==nums[i]))throw Error('工具参数与委托中的三个数字不一致。请检查原始回信。');const result=fn.name===v.name?execute(fn.arguments):scan_buoy(world(fn.arguments.island,{A:3,B:2,C:1}[fn.arguments.island]),fn.arguments)
+  const back={role:'tool',tool_name:fn.name,content:JSON.stringify(result)}
+  out.innerHTML+=note(fn.name===v.name?(result.charge?'需要充电':'可以往返')+' · 需要 '+result.required+' 格，现有 '+result.available+' 格':'探测到 '+result.channel+' 频道')+code(back)+'<small>这是并行沙盒的函数结果。请对照原委托核实实参，本次不改动主任务，也不再请求模型总结。</small>'
+  d.history.push({tool:v.name,source:live?'实调':'推演',question:text,call:fn,back});save()
+ }catch(e){if(out.isConnected){if(!out.querySelector('pre'))out.innerHTML='';out.innerHTML+=note(esc(e.message),'warn')}}
+ finally{btn.disabled=false;out.scrollIntoView({block:'nearest'})}
+}
+
+
+const sea=$('sea'),scene=document.createElement('canvas')
+scene.width=1520;scene.height=710
+let c=scene.getContext('2d')
+function drawBay(){
+ c.scale(2,2);let r=rng(921)
+ rect(0,0,760,355,gradient(0,201,['#122448','#285273','#57a1aa','#edc188']))
+ glow(481,92,131,'#fcbd7790');oval(481,92,44,44,'#ffedb8')
+ for(let i=0;i<92;i++)star(r()*760,r()*134,r()*1.6,'#ecf9eea6')
+ for(let i=0;i<41;i++)rect(r()*870-110,r()*113+26,30+r()*112,r()*3+.8,'#ffeac945',3)
+ for(let j=0;j<3;j++)for(let x=-80;x<860;x+=35+r()*51){
+  let h=(35+r()*92)*(.3+Math.abs(x-440)/640),y=182+j*6
+  poly([[x-80,y],[x-41,y-h*.33],[x-13,y-h],[x+5,y-h*.98],[x+32,y-h*.47],[x+95,y]],['#517d8b','#28596f','#193f59'][j])
+ }
+ rect(0,185,760,190,gradient(185,355,['#458c99','#246080','#153854','#102338']))
+ for(let i=0;i<1200;i++){
+  let x=r()*760,y=185+170*r()
+  rect(x,y,3+r()*24,.7+r()*1.6,Math.abs(x-479)<r()*80?'#ffde8e77':i%2?'#7bede940':'#071d3629')
+ }
+ for(let j=0;j<2;j++){at(j?746:2,218+j*16,.91);rock(0,0,1.12,66+j);for(let i=-4;i<4;i++)pine(i*18,-21,.7+r()*2);back()}
+ // 编号轨枕与齿轮构成浮动码头
+ rect(-7,291,242,56,'#13283e',9);rect(-5,304,236,9,'#326174',4)
+ for(let j=0;j<9;j++){rect(j*29-28,278,28,18,'#81514a',3);rect(j*29-28,278,27,8,'#ffb26e',3)}
+ for(let j=0;j<4;j++){let x=j*65;rect(x,268,16,94,'#102438',4);rect(x+3,268,6,86,'#365069');rect(x-1,268,18,6,'#efaa66',3)}
+ for(let j=0;j<15;j++)rect(j*38+28,188+9*sin(j),r()*98,3,'#d9fff63b',4)
+ c=sea.getContext('2d');c.scale(2,2)
+}
+function buoy(w,t){
+ const lit=w.lit
+ at(563,261+4*sin(t*1.7),1.06,.025*sin(t))
+ for(let j=0;j<3;j++){
+  let u=(t*.38+j/3)%1
+  c.globalAlpha=.72*(1-u);c.beginPath();c.ellipse(0,4,66+79*u,12+17*u,0,0,tau);c.strokeStyle=lit?'#fecc62':'#96e5ea';c.lineWidth=2;c.stroke()
+ }
+ c.globalAlpha=1
+ if(lit){
+  c.save();c.translate(0,-102);c.rotate(.12*sin(t))
+  poly([[5,3],[-512,-98],[-508,70]],'#ffed9d55');poly([[-5,0],[240,-60],[240,62]],'#ffeaab54');c.restore()
+ }
+ oval(0,2,67,16,'#102033');rect(-58,-20,116,26,'#193a4f',9)
+ rect(-61,-24,122,19,'#e46c48',7);rect(-55,-22,108,5,'#ffb667',3)
+ for(let j=-2;j<=2;j++)oval(21*j,-12,4,4,'#fff1bc')
+ poly([[-35,-24],[-19,-81],[19,-81],[35,-24]],'#ffe4aa','#16324b',4)
+ poly([[-27,-46],[-23,-59],[23,-59],[27,-46]],'#eb714e')
+ rect(-36,-89,72,12,'#152c3f',5);rect(-30,-121,60,33,'#14334d',4)
+ rect(-22,-119,44,28,lit?'#fffed2':'#41647a',6)
+ for(let k of [-1,1])rect(k*13-2,-122,4,34,'#11283c')
+ poly([[-36,-121],[0,-150],[36,-121]],'#ff8c54','#1d3049',3)
+ rect(-36,-126,72,8,'#273645',4)
+ line(0,-150,0,-167,'#172c47',4);oval(0,-167,5,5,'#ffb455')
+ if(lit){glow(0,-106,100,'#ffda68fb');star(0,-106,27+3*sin(t*5),'#fffeda')}
+ else{oval(0,-104,4,4,'#ff8769');glow(0,-104,11,'#ff715b8c')}
+ text(w.island,0,-37,17,'#142d48')
+ back()
+}
+let lastFrame=-1000
+function frame(ts){
+ requestAnimationFrame(frame)
+ if(ts-lastFrame<36||document.hidden||$('box').open)return
+ lastFrame=ts
+ let t=matchMedia('(prefers-reduced-motion: reduce)').matches?1:ts/1000,w=visibleWorld()
+ c.drawImage(scene,0,0,760,355)
+ for(let i=0;i<21;i++)star((i*131+72)%760,191+(i*41)%158,Math.max(0,2*sin(t*1.8+i)),'#bafff1')
+ for(let i=0;i<6;i++){
+  let x=((t*9+i*189)%1050)-250
+  oval(x,165+14*sin(i),120,6,'#c2eee72d');oval(x+74,174+5*sin(i),124,4,'#e3fff634')
+ }
+ buoy(w,t)
+ const x=w.lit?370+24*sin(t*.6):200+9*sin(t*.74),y=142+6*sin(t*1.3)
+ if(d.slots.includes(0)&&!w.lit){
+  let a=.12*sin(t*1.3)
+  poly([[x+2,y+36],[550,151+230*a],[557,231+230*a]],'#70ffdf26')
+  line(x,y+37,550,192+230*a,'#83fff1a6',1.3)
+  for(let j=0;j<3;j++){let u=(t*.6+j/3)%1;oval(x+u*(550-x),y+37+u*(155+230*a-y),3,3,'#a4ffec')}
+ }
+ at(x,y,1.69);vessel(0,0,t,-1,0,boat.cfg.paint==='mint'?'mint':'sun');back()
+ if(d.slots.includes(0)){oval(x,y+37,11,7,'#1e3041');oval(x,y+40,8,4,'#72ffdb');glow(x,y+40,18,'#71ffebc9')}
+ if(d.slots.includes(3)){rect(x-53,y+14,22,19,'#202f48',3);rect(x-50,y+18,16,8,'#ffb461',2)}
+ whale(349+18*cos(t*.53),271+7*sin(t*2),1.05,t)
+ whale(421+9*cos(t*.67),306+5*sin(t*2),.53,t,'pink')
+ if(pulsed&&ts-pulsed<1300)for(let j=0;j<21;j++){
+  const u=(ts-pulsed)/1300;star((w.lit?560:x)+sin(j*2.42)*118*u,154+cos(j*2.42)*102*u+55*u*u,6*(1-u),'#ffefa4')
+ }
+}
+drawBay()
+if(d.run)live=d.run.live
+if(standalone){live=false;if(d.run?.phase<7)newRun('B',2,false)}
+draw()
+requestAnimationFrame(frame)
+detect().then(()=>{if(!d.run&&models.length&&!standalone&&!forced){live=true;$('source').innerHTML='<span class="pulse"></span>本机实调'}})
+let forced=false
+</script></body></html>
+
+
